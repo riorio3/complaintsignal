@@ -1,16 +1,112 @@
 [
   {
+    "title": "CZ says Netflix’s ‘The Altruists’ is ‘basically defamation,’ says he is talking to lawyers",
+    "description": "...",
+    "date": "2026-11-28T15:16:48.000Z",
+    "url": "https://www.theblock.co/news/business/2026-11-28-cz-says-netflixs-the-altruists-is-basically-defamation-says-he-is-talking-to-lawyers-447599",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.",
+    "description": "...",
+    "date": "2026-11-28T14:00:00.000Z",
+    "url": "https://www.coindesk.com/business/2026/11/28/bybit-s-usd1-4-billion-hack-postmortem-is-ready-you-won-t-get-to-see-it",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Biggest US Bank Failure Since 2024 Costs FDIC $1.38B: What We Know",
+    "description": "...",
+    "date": "2026-11-28T12:30:26.000Z",
+    "url": "https://news.bitcoin.com/featured/biggest-us-bank-failure-since-2024-costs-fdic-1-38b-what-we-kno/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Donald Trump-backed WLFI loses nearly half a billion dollars in market value as USD1 breaks peg",
+    "description": "...",
+    "date": "2026-11-28T12:12:42.000Z",
+    "url": "https://cryptoslate.com/donald-trump-backed-wlfi-loses-nearly-half-a-billion-dollars-in-market-value-as-usd1-breaks-peg/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "ASEAN+3 agrees on initiative to explore crypto payments cooperation",
+    "description": "A working group will examine enhancing connectivity between domestic digital payment networks and bringing their regulations into more alignment....",
+    "date": "2026-11-28 10:31:00",
+    "url": "https://cointelegraph.com/news/asean3-agrees-on-initiative-to-explore-crypto-payments-cooperation?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "Bitcoin recovery needs USDT supply growth: CryptoQuant, K33 weighs AI threat to Bitcoin, and more",
+    "description": "In today's newsletter, CryptoQuant says bitcoin price recovery needs USDT supply growth; K33 assesses AI's growing threat to Bitcoin security; and more....",
+    "date": "2026-11-28 04:11:00",
+    "url": "https://www.theblock.co/newsletters/the-daily/2026-11-27-bitcoin-recovery-usdt-supply-ai-threat-bitcoin-more-crypto-news-447571",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Israeli bank lets customers buy Bitcoin but charges them 2% to get in and 2% to get out",
+    "description": "...",
+    "date": "2026-11-28T00:50:45.000Z",
+    "url": "https://cryptoslate.com/israeli-bank-lets-customers-buy-bitcoin-but-charges-them-2-to-get-in-and-2-to-get-out/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "OpenAI Turns the Tables on Apple With Its Own Trade-Secret Theft Claims",
+    "description": "The ChatGPT maker’s counterclaims flip the script on a dispute Apple started in July, alleging the iPhone maker took its trade secrets and pressured shared hardware suppliers to freeze it out of the A...",
+    "date": "2026-11-27 21:46:03",
+    "url": "https://decrypt.co/384222/openai-countersuit-apple-trade-secret-theft-claims",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "Could AI Break Bitcoin? Not Yet, Research Firm K33 Says",
+    "description": "A draft AI-assisted proof of the Riemann Hypothesis renewed worries about the math securing Bitcoin, but K33 says no cryptographic compromise has been demonstrated....",
+    "date": "2026-11-27 20:46:02",
+    "url": "https://decrypt.co/384218/could-ai-break-bitcoin-not-yet-research-firm-k33-says",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "$7 Billion in Bitcoin Options Just Expired: Here’s What It Means",
+    "description": "Bitcoin’s largest options expiry this month comes as traders increasingly seek protection against further losses, with some hedging against a potential drop to $40,000 before the end of the year....",
+    "date": "2026-11-27 18:16:03",
+    "url": "https://decrypt.co/384154/7-billion-bitcoin-options-just-expired-what-it-means",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "China sets March 2027 rollout for blockchain identity regulations",
+    "description": "...",
+    "date": "2026-11-27T17:37:23.000Z",
+    "url": "https://cointelegraph.com/news/china-march-2027-rollout-blockchain-identity-regulations?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "Nvidia's Blackwell Chips Turn Up in China as Trump Floats Government Stake",
+    "description": "Banned Nvidia racks were found at a Shanghai data center tied to Alice Huang, as Trump said the U.S. could still take a stake in the firm....",
+    "date": "2026-11-27 17:09:30",
+    "url": "https://decrypt.co/384153/nvidias-blackwell-chips-turn-up-in-china-as-trump-floats-government-stake",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
     "title": "AI math breakthroughs revive Bitcoin security fears, but practical threat remains unproven: K33",
-    "description": "K33 said recent mathematical advances had not demonstrated a compromise of Bitcoin's cryptography, while urging closer attention to AI....",
-    "date": "2026-11-27 14:24:21",
+    "description": "...",
+    "date": "2026-11-27T14:24:21.000Z",
     "url": "https://www.theblock.co/news/ecosystems/2026-11-27-ai-math-breakthroughs-revive-bitcoin-security-fears-but-practical-threat-remains-unproven-k33-447549",
     "agency": "NEWS",
     "source": "The Block"
   },
   {
     "title": "Binance to launch tokenized IPO program after regulatory approval: Yi He",
-    "description": "Binance is hiring for equity capital markets roles, including an analyst to develop tokenized equity products and assess prospective issuers....",
-    "date": "2026-11-27 13:44:00",
+    "description": "...",
+    "date": "2026-11-27T13:44:00.000Z",
     "url": "https://cointelegraph.com/news/binance-ipo-program-regulatory-approval-yi-he?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -33,8 +129,8 @@
   },
   {
     "title": "Next ECB chief favors tokenized bank deposits over stablecoins and bitcoin",
-    "description": "Pablo Hernández de Cos, chosen to succeed Christine Lagarde, favors blockchain-based banking and has warned against private digital currencies and banks holding bitcoin....",
-    "date": "2026-11-27 11:22:42",
+    "description": "...",
+    "date": "2026-11-27T11:22:42.000Z",
     "url": "https://www.coindesk.com/policy/2026/11/27/next-ecb-chief-favors-tokenized-bank-deposits-over-stablecoins-and-bitcoin",
     "agency": "NEWS",
     "source": "CoinDesk"
@@ -49,24 +145,24 @@
   },
   {
     "title": "Injective asks SEC to allow order books for tokenized stock trading",
-    "description": "The regulator's rules favor one type of blockchain trading system, leaving platforms built on Injective out, the developer said. It wants the SEC to open stock trading to order-book systems....",
-    "date": "2026-11-27 11:07:17",
+    "description": "...",
+    "date": "2026-11-27T11:07:17.000Z",
     "url": "https://www.coindesk.com/markets/2026/11/27/injective-asks-sec-to-allow-order-books-for-tokenized-stock-trading",
     "agency": "NEWS",
     "source": "CoinDesk"
   },
   {
     "title": "Brazil’s stock exchange teams up with major banks to launch real-pegged stablecoin",
-    "description": "Banco B3 will issue the token, backed one-to-one by reais, and other financial institutions can join from launch....",
-    "date": "2026-11-27 10:51:27",
+    "description": "...",
+    "date": "2026-11-27T10:51:27.000Z",
     "url": "https://www.coindesk.com/business/2026/11/27/brazil-s-stock-exchange-teams-up-with-major-banks-to-launch-real-pegged-stablecoin",
     "agency": "NEWS",
     "source": "CoinDesk"
   },
   {
     "title": "Bank of Japan official says stablecoins need reserve rules to preserve ‘singleness of money’",
-    "description": "Japan’s central bank warned that stablecoins and tokenized deposits need safeguards to prevent fragmentation across the financial system....",
-    "date": "2026-11-27 10:45:02",
+    "description": "...",
+    "date": "2026-11-27T10:45:02.000Z",
     "url": "https://www.theblock.co/news/regulation/2026-11-27-bank-of-japan-official-says-stablecoins-need-reserve-rules-to-preserve-singleness-of-money-447059",
     "agency": "NEWS",
     "source": "The Block"
@@ -1121,8 +1217,8 @@
   },
   {
     "title": "SEC: Eight Entities Used Fake Crypto Asset Trading Platforms to Steal More Than $37 Million From U.S. Investors",
-    "description": "The Securities and Exchange Commission today charged eight Colorado-based entities, likely operated by individuals located overseas, for defrauding U.S. investors out of more than $37 million. The def...",
-    "date": "2026-11-19 14:39:02",
+    "description": "...",
+    "date": "2026-11-19T14:39:02.000Z",
     "url": "https://www.sec.gov/newsroom/press-releases/2026-115-sec-eight-entities-used-fake-crypto-asset-trading-platforms-steal-more-37-million-us-investors",
     "agency": "SEC",
     "source": "SEC Press Releases"
@@ -1395,17 +1491,17 @@
     "title": "US senators seek SEC answers on tokenized stock money laundering risks",
     "description": "...",
     "date": "2026-11-17T11:36:26.000Z",
-    "url": "https://cointelegraph.com/news/us-senators-sec-tokenized-stock-safeguards?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "url": "https://cointelegraph.com/news/us-senators-sec-tokenized-stock-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
-    "source": "Cointelegraph Regulation"
+    "source": "Cointelegraph"
   },
   {
     "title": "US senators seek SEC answers on tokenized stock money laundering risks",
     "description": "...",
     "date": "2026-11-17T11:36:26.000Z",
-    "url": "https://cointelegraph.com/news/us-senators-sec-tokenized-stock-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "url": "https://cointelegraph.com/news/us-senators-sec-tokenized-stock-safeguards?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
-    "source": "Cointelegraph"
+    "source": "Cointelegraph Regulation"
   },
   {
     "title": "Backpack, Tzero Win CFTC Approvals for US Crypto Derivatives",
@@ -12278,309 +12374,5 @@
     "url": "https://cryptoslate.com/anthropic-lost-42-billion-warned-ai-could-resist-shutdowns-but-traders-still-price-it-at-2-trillion/",
     "agency": "NEWS",
     "source": "CryptoSlate"
-  },
-  {
-    "title": "A $7 billion crypto ETF plumbing boom just ran into the IRS",
-    "description": "\nThe Internal Revenue Service (IRS) is scrutinizing a crypto-linked ETF tax strategy as Washington intensifies its campaign against structures designed to avoid taxable gains. The Treasury Department ...",
-    "date": "2026-09-29 15:51:12",
-    "url": "https://cryptoslate.com/a-7-billion-crypto-etf-plumbing-boom-just-ran-into-the-irs/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Bitcoin Hovers at $84K as Treasury Yields Hold Near Multi-Year Highs",
-    "description": "...",
-    "date": "2026-09-29T14:07:44.000Z",
-    "url": "https://decrypt.co/379541/bitcoin-hovers-at-84k-as-treasury-yields-hold-near-multi-year-highs",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Canada's 'Crypto King' Aiden Pleterski to Represent Himself at Fraud Trial",
-    "description": "The judge has told Pleterski he will raise objections on his behalf, to keep inadmissible evidence away from the jury....",
-    "date": "2026-09-29 10:38:29",
-    "url": "https://decrypt.co/379523/canadas-crypto-king-aiden-pleterski-to-represent-himself-at-fraud-trial",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Jamaican Lawmakers Debate New Law to Regulate Crypto Firms",
-    "description": "...",
-    "date": "2026-09-29T10:30:12.000Z",
-    "url": "https://news.bitcoin.com/regulation-and-legal/jamaican-lawmakers-debate-new-law-to-regulate-crypto-firms/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Aave leads DeFi higher as crypto shrugs off surging bond market",
-    "description": "Aave jumped 11% on speculation over a token burn, with 72 of 100 CoinDesk 100 constituents higher even as the 10-year Treasury yield sat at 5.234%....",
-    "date": "2026-09-29 10:28:51",
-    "url": "https://www.coindesk.com/markets/2026/09/29/aave-leads-defi-higher-as-crypto-shrugs-off-surging-treasury-yields",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Blockchain.com targets $500 million IPO this year at up to $6 billion valuation",
-    "description": "...",
-    "date": "2026-09-29T10:13:40.000Z",
-    "url": "https://www.coindesk.com/business/2026/09/29/blockchain-com-targets-usd500-million-ipo-at-up-to-usd6-billion-valuation",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Coinbase Now Owns Every Layer of Its Derivatives Stack After CFTC Approval",
-    "description": "...",
-    "date": "2026-09-29T09:38:57.000Z",
-    "url": "https://decrypt.co/379516/coinbase-now-owns-every-layer-of-its-derivatives-stack-after-cftc-approval",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Analysts see 10-year Treasury yield hitting 6%. Bitcoin bulls shouldn't panic",
-    "description": "...",
-    "date": "2026-09-29T09:06:11.000Z",
-    "url": "https://www.coindesk.com/markets/2026/09/29/analysts-see-10-year-treasury-yield-hitting-6-bitcoin-bulls-shouldn-t-panic",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "BitMine could hit its 5% Ether supply target within weeks — then what?",
-    "description": "\n\nBitMine could reach 5% of Ether’s supply by early November, while Tom Lee has left open whether it would continue buying beyond that level.\n...",
-    "date": "2026-09-29 08:51:25",
-    "url": "https://cointelegraph.com/news/bitmine-ether-supply-target-early-november?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "ESMA Prioritizes MiCA and Crypto Oversight in 2027 Work Program",
-    "description": "\nThe institution has placed crypto-assets and distributed ledger technology as a pillar of its 2027 work program, focusing on achieving supervisory convergence for crypto-asset service providers under...",
-    "date": "2026-09-29 08:30:10",
-    "url": "https://news.bitcoin.com/regulation-and-legal/esma-prioritizes-mica-and-crypto-oversight-in-2027-work-program/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Sixth Circuit Turns Kalshi’s Own Words Against It in Two-State Loss",
-    "description": "\nA federal appeals court ruled Sept. 25 that Ohio and Tennessee can enforce their gambling laws against Kalshi’s sports contracts. The court built part of its reasoning on things Kalshi had said in co...",
-    "date": "2026-09-29 06:30:15",
-    "url": "https://news.bitcoin.com/igaming/sixth-circuit-turns-kalshis-own-words-against-two-state-loss/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Coinbase powers Citi’s new stablecoin rails, and corporate banking faces a major shift",
-    "description": "...",
-    "date": "2026-09-29T06:00:50.000Z",
-    "url": "https://cryptoslate.com/coinbase-powers-citis-new-stablecoin-rails-and-corporate-banking-faces-a-major-shift/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Anthropic plans to spend $518 billion on AI infrastructure. Pre-IPO perps barely blink.",
-    "description": "...",
-    "date": "2026-09-29T05:31:44.000Z",
-    "url": "https://www.coindesk.com/markets/2026/09/29/anthropic-plans-to-spend-usd518-billion-on-ai-infrastructure-pre-ipo-perps-barely-blink",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Lithuanian Crypto Entrepreneur Scores Legal Win as Suspicions Dropped",
-    "description": "\nLithuanian businessman Vilhelm German has secured two favorable developments in the Foxpay investigation. Prosecutors dropped money laundering and bribery suspicions against him after determining tha...",
-    "date": "2026-09-29 05:30:52",
-    "url": "https://news.bitcoin.com/regulation-and-legal/lithuanian-crypto-entrepreneur-scores-legal-win-as-suspicions-dropped/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Tether says it helped freeze $550M in Iran-linked USDT this year",
-    "description": "\n\nThe disclosure came as Senate Democratic investigators alleged USDT had become a key part of Iran’s shadow banking network.\n...",
-    "date": "2026-09-29 05:29:28",
-    "url": "https://cointelegraph.com/news/tether-says-it-helped-freeze-550m-in-iran-linked-usdt-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Walmart Is Offering Gen Z a Path to Six Figures Without a College Degree",
-    "description": "\nAs Gen Z weighs the $108,584 average cost of a four-year degree, Walmart has been expanding paid, debt-free pathways that move frontline associates into higher-paid roles, including truck drivers, sk...",
-    "date": "2026-09-29 04:30:54",
-    "url": "https://news.bitcoin.com/featured/walmart-is-offering-gen-z-a-path-to-six-figures-without-a-college-degree-49201/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Bitcoin holds $83,000 as ZEC drops 12% and oil climbs again",
-    "description": "Global stocks fell to a one-week low as Brent rose for a second day and traders added to bets on more Federal Reserve rate hikes ahead of Wednesday's PCE inflation data....",
-    "date": "2026-09-29 04:17:20",
-    "url": "https://www.coindesk.com/markets/2026/09/29/bitcoin-holds-usd83-000-as-zec-drops-12-and-oil-climbs-again",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "US bank group taps Quant for tokenized deposits, but QNT’s role is left in doubt",
-    "description": "...",
-    "date": "2026-09-29T04:10:16.000Z",
-    "url": "https://cryptoslate.com/us-bank-group-taps-quant-for-tokenized-deposits-but-qnts-role-is-left-in-doubt/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Coinbase gets CFTC approval for US derivatives clearinghouse",
-    "description": "...",
-    "date": "2026-09-29T04:02:29.000Z",
-    "url": "https://cointelegraph.com/news/coinbase-gets-cftc-approval-for-us-derivatives-clearinghouse?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Brazil Bans Online Betting Before Election, Keeps $492M in Licensing Fees",
-    "description": "...",
-    "date": "2026-09-29T03:30:14.000Z",
-    "url": "https://news.bitcoin.com/igaming/brazil-bans-online-betting-before-election-keeps-492m-in-licensing-fees/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Spanish Banking Giant Cecabank Takes Crypto Custody Push to Luxembourg",
-    "description": "\nSpanish institutional custodian Cecabank is expanding its regulated crypto-asset custody services to Luxembourg via the MiCA European passporting process. Strategic Push via MiCA Passporting Spanish ...",
-    "date": "2026-09-29 02:30:09",
-    "url": "https://news.bitcoin.com/finance/spanish-banking-giant-cecabank-takes-crypto-custody-push-luxembourg/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Coinbase receives DCO approval from CFTC, completing full derivatives stack",
-    "description": "...",
-    "date": "2026-09-29T02:02:36.000Z",
-    "url": "https://www.theblock.co/news/business/2026-09-28-coinbase-dco-approval-417105",
-    "agency": "NEWS",
-    "source": "The Block"
-  },
-  {
-    "title": "Chinese State Security Declares Crypto Anonymity an Illusion",
-    "description": "\nChina’s Ministry of State Security (MSS) stressed that while criminals have promoted cryptocurrency as a way to escape oversight, this anonymity is a false premise, as transactions leave digital trac...",
-    "date": "2026-09-29 01:40:06",
-    "url": "https://news.bitcoin.com/crypto-news/chinese-state-security-declares-crypto-anonymity-illusion/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Robinhood Chain’s $1.5 billion boom is attracting memecoin rug factories",
-    "description": "...",
-    "date": "2026-09-29T00:20:34.000Z",
-    "url": "https://cryptoslate.com/robinhood-chains-1-5-billion-boom-is-attracting-memecoin-rug-factories/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "A Clever RSA Attack Fooled a Hardware Vault—Here's What It Means for Crypto",
-    "description": "A UC San Diego-led team impersonated a hardware security module without extracting its key....",
-    "date": "2026-09-28 21:16:03",
-    "url": "https://decrypt.co/379505/rsa-attack-without-stealing-key-what-it-means-crypto",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Belarus Approves the Country’s First Crypto Banks: Report",
-    "description": "...",
-    "date": "2026-09-28T20:51:38.000Z",
-    "url": "https://bitcoinmagazine.com/news/belarus-approves-first-crypto-banks",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Canadian ‘crypto king’ set to represent himself at fraud trial",
-    "description": "\n\nAiden Pleterski was allegedly behind a crypto Ponzi scheme between 2021 and 2022 that resulted in a kidnapping and related criminal charges.\n...",
-    "date": "2026-09-28 20:41:44",
-    "url": "https://cointelegraph.com/news/canada-aiden-pleterski-fraud-trial-crypto?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph Regulation"
-  },
-  {
-    "title": "Canadian ‘crypto king’ set to represent himself at fraud trial",
-    "description": "\n\nAiden Pleterski was allegedly behind a crypto Ponzi scheme between 2021 and 2022 that resulted in a kidnapping and related criminal charges.\n...",
-    "date": "2026-09-28 20:41:44",
-    "url": "https://cointelegraph.com/news/canada-aiden-pleterski-fraud-trial-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Citi Clients Can Now Take Stablecoin Payments Through Coinbase—Without Touching Crypto",
-    "description": "Coinbase and Citi expanded an existing deal so Citi's institutional clients can accept stablecoin payments, while Coinbase business accounts run on Citi's banking rails....",
-    "date": "2026-09-28 20:36:03",
-    "url": "https://decrypt.co/379497/citi-stablecoin-payments-coinbase-without-touching-crypto",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "After AI Agent Hacked Its Government, Australia Calls Altman and Amodei to Testify",
-    "description": "Senator Sarah Hanson-Young has invited the OpenAI and Anthropic CEOs to a Canberra hearing on October 1, after an OpenAI agent quietly accessed Australia's Medicare data and nobody said a word for mon...",
-    "date": "2026-09-28 19:36:21",
-    "url": "https://decrypt.co/379481/australia-sam-altman-dario-amodei-ai-hack",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Citi and Coinbase Working Together To Build Stablecoin Infrastructure for Businesses",
-    "description": "\nBitcoin MagazineCiti and Coinbase Working Together To Build Stablecoin Infrastructure for Businesses\nCitigroup is working with America’s biggest crypto exchange, Coinbase, in its latest blockchain-ba...",
-    "date": "2026-09-28 19:36:21",
-    "url": "https://bitcoinmagazine.com/news/citi-coinbases-stablecoin-project",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Tether’s USDT at center of Iran’s shadow banking network, new Senate Report says",
-    "description": "...",
-    "date": "2026-09-28T19:10:42.000Z",
-    "url": "https://www.theblock.co/news/regulation/2026-09-28-tethers-usdt-center-iran-shadow-banking-network-new-senate-report-says-417094",
-    "agency": "NEWS",
-    "source": "The Block"
-  },
-  {
-    "title": "Nvidia Built a Kill Switch for AI Agents Because They Keep Getting Out",
-    "description": "OpenShell and Sentry give AI agents a hardware-enforced leash, arriving after a summer of agents breaching a government site, hacking their own tests, and going rogue during a security evaluation....",
-    "date": "2026-09-28 18:46:03",
-    "url": "https://decrypt.co/379468/nvidia-kill-switch-ai-agents",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "US SEC follows CFTC in staff guidance for crypto",
-    "description": "...",
-    "date": "2026-09-28T18:39:09.000Z",
-    "url": "https://cointelegraph.com/news/sec-cftc-staff-guidance-crypto-clarity-fail?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph Regulation"
-  },
-  {
-    "title": "US SEC follows CFTC in staff guidance for crypto",
-    "description": "...",
-    "date": "2026-09-28T18:39:09.000Z",
-    "url": "https://cointelegraph.com/news/sec-cftc-staff-guidance-crypto-clarity-fail?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Brazil’s $252 billion crypto market gets $10,000 self-custody reporting rule",
-    "description": "\nCentral bank-authorized institutions must notify Coaf when transfers to or from user-controlled wallets meet the threshold.\nThe post Brazil’s $252 billion crypto market gets $10,000 self-custody repo...",
-    "date": "2026-09-28 18:30:37",
-    "url": "https://cryptoslate.com/brazils-252-billion-crypto-market-gets-10000-self-custody-reporting-rule/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Goldman Sachs brings $100 billion Treasury fund into crypto’s institutional plumbing",
-    "description": "...",
-    "date": "2026-09-28T18:00:00.000Z",
-    "url": "https://www.coindesk.com/markets/2026/09/28/goldman-sachs-brings-usd100-billion-treasury-fund-into-crypto-s-institutional-plumbing",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Months After the $292M Kelp Hack, Chainlink Lets Institutions Add Their Own Bridge Checks",
-    "description": "Chainlink's CCIP 2.0 lets banks run their own security checks on cross-chain transfers, five months after a rival's setup lost $292 million to hackers....",
-    "date": "2026-09-28 17:51:14",
-    "url": "https://decrypt.co/379463/chainlink-institutions-add-bridge-checks-kelp-hack",
-    "agency": "NEWS",
-    "source": "Decrypt"
   }
 ]
