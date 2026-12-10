@@ -2,228 +2,233 @@ import { useMemo, useState } from 'react';
 import { useRegulatoryNews } from '../hooks/useRegulatoryNews';
 import regulatoryActions from '../data/regulatoryActions.json';
 
-const AGENCY_COLORS = {
-  SEC: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-  DOJ: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
-  CFTC: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-  NYAG: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200',
-  FTC: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
-  CFPB: 'bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200',
-  OFAC: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200',
-  NEWS: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
-};
+const AGENCIES = ['ALL', 'SEC', 'DOJ', 'CFTC', 'NYAG', 'FTC', 'CFPB', 'OFAC'];
 
-const ITEMS_PER_PAGE = 10;
+function badgeClass(agency) {
+  switch (agency) {
+    case 'SEC': return 'cs-badge-sec';
+    case 'CFPB': return 'cs-badge-cfpb';
+    case 'DOJ': return 'cs-badge-doj';
+    case 'CFTC': return 'cs-badge-cftc';
+    case 'NYAG': return 'cs-badge-nyag';
+    case 'FTC': return 'cs-badge-ftc';
+    case 'OFAC': return 'cs-badge-ofac';
+    default: return 'cs-badge-news';
+  }
+}
 
-function NewsItem({ item, formatDate }) {
-  return (
-    <div className="flex items-start gap-1.5 sm:gap-3 p-1.5 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50">
-      <div className="flex-shrink-0 w-14 sm:w-20 text-[9px] sm:text-xs font-medium text-gray-700 dark:text-gray-200">
-        {formatDate(item.date)}
-      </div>
-      <div className="flex-1 min-w-0 overflow-x-auto">
-        <div className="flex items-center gap-1 sm:gap-2 mb-0.5 sm:mb-1 whitespace-nowrap">
-          <span className={`inline-flex flex-shrink-0 px-1 sm:px-2 py-0.5 text-[9px] sm:text-xs font-medium rounded ${AGENCY_COLORS[item.agency] || 'bg-gray-100 text-gray-800 dark:bg-gray-600 dark:text-gray-200'}`}>
-            {item.agency}
-          </span>
-          <span className="text-[10px] sm:text-sm font-medium text-gray-900 dark:text-white">
-            {item.target}
-          </span>
-        </div>
-        <p className="text-[9px] sm:text-sm text-gray-600 dark:text-gray-300 line-clamp-2 sm:line-clamp-none whitespace-nowrap sm:whitespace-normal">
-          {item.description}
-        </p>
-        {item.url && (
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[9px] sm:text-xs text-blue-600 dark:text-blue-400 hover:underline mt-0.5 sm:mt-1 inline-block"
-          >
-            Source →
-          </a>
-        )}
-      </div>
-    </div>
-  );
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 export function RegulatoryTimeline() {
-  const [selectedAgency, setSelectedAgency] = useState('all');
-  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
-  const [showHistorical, setShowHistorical] = useState(false);
+  const [activeTab, setActiveTab] = useState('enforcement');
+  const [selectedAgency, setSelectedAgency] = useState('ALL');
+  const [newsLimit, setNewsLimit] = useState(9);
 
-  const { news: liveNews, loading, lastUpdated } = useRegulatoryNews(60000);
+  const { news } = useRegulatoryNews(300000);
 
-  const agencies = useMemo(() => {
-    const agencySet = new Set([
-      ...regulatoryActions.map(a => a.agency),
-      ...liveNews.map(n => n.agency)
-    ]);
-    return ['all', ...Array.from(agencySet).sort()];
-  }, [liveNews]);
+  // Separate genuine agency-tagged / enforcement-related items from general crypto news
+  const { enforcementFeed, cryptoNewsFeed } = useMemo(() => {
+    const enf = [];
+    const general = [];
 
-  // Live/cached news feed — strictly chronological
-  const newsItems = useMemo(() => {
-    const items = liveNews.map(item => ({
-      date: item.date,
-      agency: item.agency,
-      target: item.title,
-      description: item.description,
-      url: item.url,
+    for (const item of news) {
+      const agency = item.inferredAgency || item.agency || 'NEWS';
+      if (agency !== 'NEWS') {
+        enf.push({ ...item, displayAgency: agency });
+      } else {
+        general.push({ ...item, displayAgency: 'NEWS' });
+      }
+    }
+
+    // Also include curated enforcement actions as fallback/enrichment so every agency pill has depth
+    const curatedMapped = regulatoryActions.map((a) => ({
+      title: `${a.agency} — ${a.target}: ${a.action}`,
+      description: a.description,
+      date: a.date,
+      url: a.url,
+      displayAgency: a.agency,
+      source: `${a.agency} Official`,
     }));
 
-    return items
-      .filter(item => selectedAgency === 'all' || item.agency === selectedAgency)
-      .sort((a, b) => new Date(b.date) - new Date(a.date));
-  }, [liveNews, selectedAgency]);
+    const combinedEnf = [...enf, ...curatedMapped].sort(
+      (a, b) => new Date(b.date) - new Date(a.date)
+    );
 
-  // Historical notable enforcement actions — separate section
-  const historicalItems = useMemo(() => {
-    return regulatoryActions
-      .filter(item => selectedAgency === 'all' || item.agency === selectedAgency)
-      .sort((a, b) => new Date(b.date) - new Date(a.date));
-  }, [selectedAgency]);
+    return { enforcementFeed: combinedEnf, cryptoNewsFeed: general };
+  }, [news]);
 
-  const visibleNews = newsItems.slice(0, visibleCount);
-  const hasMoreNews = newsItems.length > visibleCount;
+  const filteredEnforcement = useMemo(
+    () =>
+      enforcementFeed.filter(
+        (item) => selectedAgency === 'ALL' || item.displayAgency === selectedAgency
+      ),
+    [enforcementFeed, selectedAgency]
+  );
 
-  const formatDate = (dateStr) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    });
-  };
-
-  const formatTime = (date) => {
-    if (!date) return '';
-    return date.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
+  const sortedNotableCases = useMemo(
+    () => [...regulatoryActions].sort((a, b) => new Date(b.date) - new Date(a.date)),
+    []
+  );
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 sm:p-6">
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
-        <div>
-          <h3 className="text-base sm:text-lg font-medium text-gray-900 dark:text-white">
-            Regulatory Actions
-          </h3>
-          <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-            SEC, DOJ, CFTC enforcement + crypto news
-            {lastUpdated && (
-              <span className="block sm:inline sm:ml-2 text-xs text-gray-400">
-                Updated {formatTime(lastUpdated)}
-              </span>
-            )}
-          </p>
-        </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <select
-            value={selectedAgency}
-            onChange={(e) => {
-              setSelectedAgency(e.target.value);
-              setVisibleCount(ITEMS_PER_PAGE);
-            }}
-            className="text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-md px-1 sm:px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+    <section className="cs-section-card" aria-label="Regulatory Enforcement and Crypto News">
+      <div className="cs-section-head-row">
+        <h2 className="cs-section-heading">Regulatory Enforcement &amp; Crypto News</h2>
+        <div className="cs-tabs-bar" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'enforcement'}
+            className={`cs-tab-btn${activeTab === 'enforcement' ? ' active' : ''}`}
+            onClick={() => setActiveTab('enforcement')}
           >
-            {agencies.map(agency => (
-              <option key={agency} value={agency}>
-                {agency === 'all' ? 'All' : agency}
-              </option>
-            ))}
-          </select>
+            Enforcement Actions
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'cases'}
+            className={`cs-tab-btn${activeTab === 'cases' ? ' active' : ''}`}
+            onClick={() => setActiveTab('cases')}
+          >
+            Notable Cases ({sortedNotableCases.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'news'}
+            className={`cs-tab-btn${activeTab === 'news' ? ' active' : ''}`}
+            onClick={() => setActiveTab('news')}
+          >
+            Crypto News ({cryptoNewsFeed.length})
+          </button>
         </div>
       </div>
 
-      {/* Loading State */}
-      {loading && newsItems.length === 0 && (
-        <div className="flex items-center justify-center py-4">
-          <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-          <span className="ml-2 text-xs sm:text-sm text-gray-600 dark:text-gray-300">Fetching latest news...</span>
+      {activeTab === 'enforcement' && (
+        <div>
+          <div className="cs-agency-pills" role="group" aria-label="Filter by Agency">
+            {AGENCIES.map((ag) => (
+              <button
+                key={ag}
+                type="button"
+                className={`cs-agency-pill${selectedAgency === ag ? ' active' : ''}`}
+                onClick={() => setSelectedAgency(ag)}
+              >
+                {ag === 'ALL' ? 'All Agencies' : ag}
+              </button>
+            ))}
+          </div>
+
+          <div className="cs-news-grid">
+            {filteredEnforcement.slice(0, 6).map((item, idx) => (
+              <article key={`${item.url || item.title}-${idx}`} className="cs-news-card">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <span className={`cs-agency-badge ${badgeClass(item.displayAgency)}`}>
+                      {item.displayAgency}
+                    </span>
+                    <span style={{ fontSize: 11, color: 'var(--ink-muted)' }}>{item.source}</span>
+                  </div>
+                  <h3 className="cs-news-title">{item.title}</h3>
+                  {item.description && <p className="cs-news-desc">{item.description}</p>}
+                </div>
+                <div className="cs-news-foot">
+                  <span>{formatDate(item.date)}</span>
+                  {item.url && (
+                    <a
+                      className="cs-read-link"
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Source ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       )}
 
-      {/* Live News Feed */}
-      <div className="space-y-2 sm:space-y-3">
-        {visibleNews.length === 0 && !loading ? (
-          <p className="text-center text-gray-600 dark:text-gray-300 py-6 sm:py-8 text-[10px] sm:text-sm">
-            No recent regulatory news found
-          </p>
-        ) : (
-          visibleNews.map((item, index) => (
-            <NewsItem key={`${item.url || item.target}-${index}`} item={item} formatDate={formatDate} />
-          ))
-        )}
-
-        {/* Show More / Collapse buttons */}
-        {hasMoreNews && (
-          <button
-            onClick={() => setVisibleCount(prev => prev + ITEMS_PER_PAGE)}
-            className="w-full py-2 text-xs sm:text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium transition-colors"
-          >
-            Show more ({newsItems.length - visibleCount} remaining)
-          </button>
-        )}
-        {visibleCount > ITEMS_PER_PAGE && (
-          <button
-            onClick={() => setVisibleCount(ITEMS_PER_PAGE)}
-            className="w-full py-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 font-medium transition-colors"
-          >
-            Collapse
-          </button>
-        )}
-      </div>
-
-      {/* Notable Historical Actions — collapsible */}
-      {historicalItems.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-          <button
-            onClick={() => setShowHistorical(!showHistorical)}
-            className="flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors mb-2"
-          >
-            <svg
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${showHistorical ? 'rotate-90' : ''}`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-            Notable Enforcement Actions ({historicalItems.length})
-          </button>
-          {showHistorical && (
-            <div className="space-y-2 sm:space-y-3">
-              {historicalItems.map((item, index) => (
-                <NewsItem key={`hist-${item.date}-${index}`} item={item} formatDate={formatDate} />
-              ))}
+      {activeTab === 'cases' && (
+        <div className="cs-cases-grid">
+          {sortedNotableCases.map((c, idx) => (
+            <div key={`${c.target}-${idx}`} className="cs-case-card">
+              <div>
+                <div className="cs-case-top">
+                  <span className="cs-case-name">{c.target}</span>
+                  <span className="cs-case-status">
+                    {c.agency} · {c.action}
+                  </span>
+                </div>
+                <p className="cs-case-desc">{c.description}</p>
+              </div>
+              <div className="cs-news-foot">
+                <span>{formatDate(c.date)}</span>
+                {c.url && (
+                  <a
+                    className="cs-read-link"
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Filing ↗
+                  </a>
+                )}
+              </div>
             </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'news' && (
+        <div>
+          <div className="cs-news-grid">
+            {cryptoNewsFeed.slice(0, newsLimit).map((item, idx) => (
+              <article key={`${item.url || item.title}-${idx}`} className="cs-news-card">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <span className="cs-agency-badge cs-badge-news">{item.source || 'NEWS'}</span>
+                    <span style={{ fontSize: 11, color: 'var(--ink-muted)' }}>{formatDate(item.date)}</span>
+                  </div>
+                  <h3 className="cs-news-title">{item.title}</h3>
+                  {item.description && <p className="cs-news-desc">{item.description}</p>}
+                </div>
+                <div className="cs-news-foot">
+                  <span>Crypto Regulation Feed</span>
+                  {item.url && (
+                    <a
+                      className="cs-read-link"
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Read ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {cryptoNewsFeed.length > newsLimit && (
+            <button
+              type="button"
+              className="cs-show-more-btn"
+              onClick={() => setNewsLimit((prev) => prev + 9)}
+            >
+              Show more ({(cryptoNewsFeed.length - newsLimit).toLocaleString()} remaining)
+            </button>
           )}
         </div>
       )}
-
-      {/* Agency Legend */}
-      <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-        <div className="flex flex-wrap gap-2">
-          {Object.keys(AGENCY_COLORS).map(agency => (
-            <button
-              key={agency}
-              onClick={() => {
-                setSelectedAgency(selectedAgency === agency ? 'all' : agency);
-                setVisibleCount(ITEMS_PER_PAGE);
-              }}
-              className={`inline-flex px-2 py-1 text-xs rounded transition-opacity ${AGENCY_COLORS[agency]} ${
-                selectedAgency !== 'all' && selectedAgency !== agency ? 'opacity-50' : ''
-              }`}
-            >
-              {agency}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

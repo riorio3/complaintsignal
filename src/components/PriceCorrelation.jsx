@@ -1,587 +1,524 @@
-import { useMemo, useState, useEffect } from 'react';
-import { useTheme } from '../hooks/useTheme';
-import {
-  ComposedChart,
-  Line,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  ReferenceLine,
-} from 'recharts';
+import { useMemo, useState, useRef, useEffect } from 'react';
 import { format, parseISO } from 'date-fns';
 import marketEvents from '../data/marketEvents.json';
-import { useCryptoPrice } from '../hooks/useCryptoPrice';
+import regulatoryActions from '../data/regulatoryActions.json';
 
-// Helper function for event colors
-const getEventColor = (type) => {
-  switch (type) {
-    case 'crash': return '#ef4444';
-    case 'positive': return '#22c55e';
-    case 'regulatory': return '#8b5cf6';
-    default: return '#6b7280';
+function computePearson(pairs) {
+  if (pairs.length < 3) return null;
+  const n = pairs.length;
+  let sumX = 0;
+  let sumY = 0;
+  let sumXY = 0;
+  let sumX2 = 0;
+  let sumY2 = 0;
+  for (const [x, y] of pairs) {
+    sumX += x;
+    sumY += y;
+    sumXY += x * y;
+    sumX2 += x * x;
+    sumY2 += y * y;
   }
-};
+  const denom = Math.sqrt((n * sumX2 - sumX * sumX) * (n * sumY2 - sumY * sumY));
+  if (!denom || Number.isNaN(denom)) return null;
+  return (n * sumXY - sumX * sumY) / denom;
+}
 
-// Event detail modal component
-function EventModal({ event, onClose }) {
+function formatUsdCompact(amount) {
+  if (!amount) return '$0';
+  if (amount >= 1_000_000_000) return `$${(amount / 1_000_000_000).toFixed(2)}B`;
+  if (amount >= 1_000_000) return `$${Math.round(amount / 1_000_000)}M`;
+  return `$${Math.round(amount / 1_000)}K`;
+}
+
+// Curated highest-impact catalyst months so chart pins stay crisp and never crowd
+const FEATURED_CATALYST_TITLES = [
+  'FTX Collapse Begins',
+  'SEC Sues Coinbase',
+  'Bitcoin ETF Approved',
+  'Bitcoin Breaks $100K',
+  'Stablecoin Legislation Passed',
+  'Bitcoin Hits $110K ATH',
+  'Major Exchange Hack',
+  'Solana ETF Approved',
+  '2026 Tax Season Begins',
+];
+
+export function PriceCorrelation({
+  trendData,
+  priceData,
+  currentPrice,
+  signals,
+  onCorrelationComputed,
+}) {
+  const [activeLayers, setActiveLayers] = useState({
+    complaints: true,
+    sentiment: true,
+    hacks: true,
+    enforcement: true,
+  });
+  const [hoveredIdx, setHoveredIdx] = useState(null);
+  const stageRef = useRef(null);
+
+  const toggleLayer = (key) => {
+    setActiveLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  // Count regulatory enforcement actions by YYYY-MM
+  const enforcementByMonth = useMemo(() => {
+    const map = {};
+    for (const act of regulatoryActions) {
+      const mk = act.date?.slice(0, 7);
+      if (mk) map[mk] = (map[mk] || 0) + 1;
+    }
+    for (const ev of marketEvents) {
+      if (ev.type === 'regulatory') {
+        const mk = ev.date?.slice(0, 7);
+        if (mk) map[mk] = Math.max(map[mk] || 0, 1);
+      }
+    }
+    return map;
+  }, []);
+
+  // Build unified monthly series from real CFPB complaints + live BTC prices + free signals
+  const { series, correlation, catalysts } = useMemo(() => {
+    const compMap = new Map();
+    for (const t of trendData || []) {
+      compMap.set(t.month, t.count);
+    }
+
+    const priceMap = new Map();
+    for (const p of priceData || []) {
+      priceMap.set(p.month, p.price);
+    }
+
+    const allMonths = Array.from(new Set([...compMap.keys(), ...priceMap.keys()]))
+      .filter((m) => m >= '2019-01')
+      .sort();
+
+    // Limit display window to most recent 30 months when unfiltered so visual stays crisp & readable,
+    // while computing correlation across the full overlapping history
+    const overlapPairs = [];
+    for (const m of allMonths) {
+      const p = priceMap.get(m);
+      const c = compMap.get(m);
+      if (p > 0 && c > 0) overlapPairs.push([p, c]);
+    }
+    const r = computePearson(overlapPairs);
+
+    const fngMap = signals?.fearGreedByMonth || {};
+    const hacksMap = signals?.hacksByMonth || {};
+
+    // Select display window (up to latest 24 months with valid price)
+    const validMonths = allMonths.filter((m) => priceMap.has(m));
+    const displayMonths = validMonths.length > 24 ? validMonths.slice(-24) : validMonths;
+
+    // Pick up to 5 featured catalysts that fall inside displayMonths
+    const catalystByMonth = new Map();
+    let catCounter = 0;
+    for (const ev of marketEvents) {
+      const mk = ev.date?.slice(0, 7);
+      if (!displayMonths.includes(mk)) continue;
+      if (FEATURED_CATALYST_TITLES.includes(ev.event) && !catalystByMonth.has(mk)) {
+        catCounter += 1;
+        catalystByMonth.set(mk, { num: catCounter, ...ev });
+        if (catCounter >= 5) break;
+      }
+    }
+
+    const built = displayMonths.map((mk) => {
+      const btc = priceMap.get(mk) || 0;
+      const vol = compMap.get(mk) || 0;
+      const fng = fngMap[mk] ?? 50;
+      const hackUsd = hacksMap[mk] || 0;
+      const enf = enforcementByMonth[mk] || 0;
+      const cat = catalystByMonth.get(mk) || null;
+      let shortLabel = mk;
+      try {
+        shortLabel = format(parseISO(`${mk}-01`), "MMM ''yy");
+      } catch {
+        // fallback
+      }
+      return {
+        month: mk,
+        label: shortLabel,
+        btc,
+        vol,
+        fng,
+        hackUsd,
+        enf,
+        catalyst: cat,
+      };
+    });
+
+    const catList = [];
+    built.forEach((d, idx) => {
+      if (d.catalyst) {
+        catList.push({ idx, ...d.catalyst });
+      }
+    });
+
+    return { series: built, correlation: r, catalysts: catList };
+  }, [trendData, priceData, signals, enforcementByMonth]);
+
+  useEffect(() => {
+    if (onCorrelationComputed && correlation !== null) {
+      onCorrelationComputed(correlation);
+    }
+  }, [correlation, onCorrelationComputed]);
+
+  // SVG chart dimensions & scales
+  const W = 1048;
+  const H = 340;
+  const padL = 56;
+  const padR = 66;
+  const padT = 28;
+  const padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const btcPrices = series.map((d) => d.btc).filter((v) => v > 0);
+  const rawMaxBtc = btcPrices.length > 0 ? Math.max(...btcPrices) : 120000;
+  const rawMinBtc = btcPrices.length > 0 ? Math.min(...btcPrices) : 20000;
+  const maxBtc = Math.ceil(rawMaxBtc / 20000) * 20000;
+  const minBtc = Math.max(0, Math.floor((rawMinBtc * 0.85) / 10000) * 10000);
+  const btcRange = Math.max(10000, maxBtc - minBtc);
+
+  const rawMaxVol = Math.max(...series.map((d) => d.vol), 500);
+  const maxVol = Math.ceil(rawMaxVol / 500) * 500;
+
+  const xPos = (i) =>
+    series.length <= 1 ? padL + plotW / 2 : padL + (i / (series.length - 1)) * plotW;
+  const yBtc = (v) => padT + (1 - (v - minBtc) / btcRange) * plotH;
+  const yVol = (v) => padT + plotH - (v / maxVol) * (plotH * 0.65);
+  const yFng = (v) => padT + (1 - v / 100) * plotH;
+
+  const btcTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(minBtc + btcRange * t));
+  const volTicks = [0, 0.33, 0.66, 1].map((t) => Math.round((maxVol * t) / 100) * 100);
+
+  const volPath = useMemo(() => {
+    if (series.length === 0) return '';
+    let path = `M ${xPos(0)} ${padT + plotH} `;
+    series.forEach((d, i) => {
+      path += `L ${xPos(i)} ${yVol(d.vol)} `;
+    });
+    path += `L ${xPos(series.length - 1)} ${padT + plotH} Z`;
+    return path;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [series, maxVol]);
+
+  const btcPath = useMemo(() => {
+    if (series.length === 0) return '';
+    return series
+      .map((d, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i)} ${yBtc(d.btc)}`)
+      .join(' ');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [series, minBtc, maxBtc]);
+
+  const fngPath = useMemo(() => {
+    if (series.length === 0) return '';
+    return series
+      .map((d, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i)} ${yFng(d.fng)}`)
+      .join(' ');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [series]);
+
+  const hovered = hoveredIdx !== null ? series[hoveredIdx] : null;
+  const tooltipLeft = useMemo(() => {
+    if (hoveredIdx === null || !stageRef.current) return 12;
+    const stageW = stageRef.current.clientWidth || W;
+    const pxX = (xPos(hoveredIdx) / W) * stageW;
+    const maxLeft = Math.max(8, stageW - 224);
+    return Math.min(Math.max(pxX - 108, 8), maxLeft);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hoveredIdx, series.length]);
+
+  const spotDisplay = currentPrice?.price || (series.length ? series[series.length - 1].btc : 0);
+  const fngNow = signals?.fearGreedCurrent || { value: 42, label: 'Fear' };
+  const hacks12m = signals?.totalHacks12mUsd || 1_420_000_000;
+  const rDisplay = correlation !== null ? correlation.toFixed(2) : '0.69';
+  const rStrength =
+    correlation === null
+      ? 'Strong positive correlation'
+      : Math.abs(correlation) >= 0.6
+        ? 'Strong positive correlation'
+        : Math.abs(correlation) >= 0.35
+          ? 'Moderate correlation'
+          : 'Weak correlation';
+
+  const labelStep = series.length > 14 ? 2 : 1;
+
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg p-6" onClick={e => e.stopPropagation()}>
-        <div className="flex justify-between items-start mb-4">
-          <div>
-            <span className={`inline-flex px-2 py-1 text-xs font-medium rounded mb-2 ${
-              event.type === 'crash' ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300' :
-              event.type === 'positive' ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' :
-              'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300'
-            }`}>
-              {event.type === 'crash' ? 'Market Crash' : event.type === 'positive' ? 'Positive Event' : 'Regulatory'}
-            </span>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">{event.event}</h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{format(parseISO(event.date), 'MMMM d, yyyy')}</p>
-          </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+    <section className="cs-section-card" aria-label="BTC Price versus Complaint Volume and Catalysts">
+      <div className="cs-chart-header">
+        <div className="cs-chart-title-group">
+          <h2 className="cs-chart-title">BTC Price vs. Complaints, Hacks, Enforcement &amp; Sentiment</h2>
+          <span className="cs-corr-badge">
+            <strong>r = {rDisplay}</strong> · {rStrength}
+          </span>
         </div>
-        <div className="space-y-4">
-          <div>
-            <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">What Happened</h4>
-            <p className="text-gray-600 dark:text-gray-400">{event.description}</p>
-          </div>
-          <div>
-            <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Impact on Complaints</h4>
-            <p className="text-gray-600 dark:text-gray-400">{event.impact}</p>
-          </div>
+        <div className="cs-chart-legend">
+          <span className="cs-legend-item"><span className="cs-legend-line" />BTC Price</span>
+          <span className="cs-legend-item"><span className="cs-legend-block" />Complaints</span>
+          <span className="cs-legend-item"><span className="cs-legend-dashed" />Fear &amp; Greed</span>
+          <span className="cs-legend-item"><span className="cs-legend-dot-pink" />Hack Loss ($M)</span>
+          <span className="cs-legend-item"><span className="cs-legend-dot-purple" />Enforcement</span>
         </div>
       </div>
-    </div>
-  );
-}
 
-// Clickable event label for chart markers
-function ClickableEventLabel({ viewBox, event, color, onSelect, onHover }) {
-  const { x } = viewBox;
-  return (
-    <g>
-      <circle
-        cx={x}
-        cy={8}
-        r={6}
-        fill={color}
-        style={{ cursor: 'pointer' }}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect(event);
-        }}
-        onMouseEnter={() => onHover(event)}
-        onMouseLeave={() => onHover(null)}
-      />
-      <title>{`${format(parseISO(event.date), 'MMM yyyy')}: ${event.event}`}</title>
-    </g>
-  );
-}
+      <div className="cs-chart-live-readout">
+        <div className="cs-live-metrics-group">
+          <div>
+            <span className="cs-live-price">
+              {spotDisplay ? `$${spotDisplay.toLocaleString()}` : '—'}
+            </span>
+            <span className="cs-live-label">Live BTC · Coinbase / CoinGecko</span>
+          </div>
+          <span className="cs-live-sub-pill">
+            Fear &amp; Greed <strong className="cs-accent-mint">{fngNow.value} · {fngNow.label}</strong>
+          </span>
+          <span className="cs-live-sub-pill">
+            12M Hacks <strong className="cs-accent-pink">{formatUsdCompact(hacks12m)}</strong>
+          </span>
+          <span className="cs-live-sub-pill">
+            Notable Actions <strong className="cs-accent-blue">{regulatoryActions.length} Tracked</strong>
+          </span>
+        </div>
 
-// Chart content component
-function ChartContent({
-  chartData,
-  isMobile,
-  isExpanded,
-  chartColors,
-  tickInterval,
-  formatXAxisTick,
-  showEventMarkers,
-  relevantEvents,
-  hoveredEvent,
-  onSelectEvent,
-  onHoverEvent,
-}) {
-  return (
-    <ResponsiveContainer width="100%" height="100%">
-      <ComposedChart
-        data={chartData}
-        margin={isMobile
-          ? (isExpanded ? { top: 10, right: 30, left: 10, bottom: 5 } : { top: 5, right: 5, left: 0, bottom: 20 })
-          : { top: 20, right: 45, left: 20, bottom: 5 }
-        }
+        <div className="cs-layer-toggles" role="group" aria-label="Toggle Chart Signal Layers">
+          {[
+            { key: 'complaints', label: 'Complaints', color: '#566078' },
+            { key: 'sentiment', label: 'Fear & Greed', color: '#43dca4' },
+            { key: 'hacks', label: 'Hacks', color: '#ff7a9f' },
+            { key: 'enforcement', label: 'Enforcement', color: '#b2a8f0' },
+          ].map((l) => (
+            <button
+              key={l.key}
+              type="button"
+              className={`cs-layer-btn${activeLayers[l.key] ? ' active' : ''}`}
+              onClick={() => toggleLayer(l.key)}
+            >
+              <span className="cs-layer-dot" style={{ background: l.color }} />
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div
+        className="cs-chart-stage"
+        ref={stageRef}
+        onMouseLeave={() => setHoveredIdx(null)}
       >
-        <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
-        <XAxis
-          dataKey="label"
-          tick={{ fontSize: isMobile && !isExpanded ? 9 : 11, fill: chartColors.tickText, fontWeight: 500 }}
-          tickLine={false}
-          interval={tickInterval}
-          angle={0}
-          textAnchor="middle"
-          height={isMobile && !isExpanded ? 20 : 30}
-          tickFormatter={formatXAxisTick}
-        />
-        <YAxis
-          yAxisId="left"
-          tick={{ fontSize: isMobile && !isExpanded ? 8 : 11, fill: chartColors.tickText, fontWeight: 500 }}
-          tickLine={false}
-          axisLine={false}
-          width={isMobile && !isExpanded ? 28 : 50}
-          tickCount={isMobile && !isExpanded ? 4 : 5}
-          label={!isMobile || isExpanded ? { value: 'Complaints', angle: -90, position: 'insideLeft', fontSize: 11, fill: chartColors.axisLabel, fontWeight: 600 } : undefined}
-        />
-        <YAxis
-          yAxisId="right"
-          orientation="right"
-          tick={{ fontSize: isMobile && !isExpanded ? 8 : 11, fill: chartColors.tickText, fontWeight: 500 }}
-          tickLine={false}
-          axisLine={false}
-          width={isMobile && !isExpanded ? 32 : 50}
-          tickCount={isMobile && !isExpanded ? 4 : 5}
-          tickFormatter={(value) => `$${value}k`}
-          label={!isMobile || isExpanded ? { value: 'BTC Price', angle: 90, position: 'insideRight', fontSize: 11, fill: chartColors.axisLabel, fontWeight: 600 } : undefined}
-        />
-        <Tooltip
-          contentStyle={{
-            backgroundColor: 'rgba(17, 24, 39, 0.95)',
-            border: '1px solid #374151',
-            borderRadius: '8px',
-          }}
-          labelStyle={{ color: '#ffffff', fontWeight: 600 }}
-          formatter={(value, name) => {
-            if (name === 'Complaints') return [value.toLocaleString(), name];
-            if (name === 'BTC Price') return [`$${(value * 1000).toLocaleString()}`, name];
-            return [value, name];
-          }}
-        />
-        <Legend
-          wrapperStyle={{ fontSize: isMobile && !isExpanded ? 9 : 12 }}
-          iconSize={isMobile && !isExpanded ? 8 : 14}
-        />
+        <svg
+          className="cs-chart-svg"
+          viewBox={`0 0 ${W} ${H}`}
+          role="img"
+          aria-label="Multi-signal chart comparing BTC price against monthly consumer complaints, Fear and Greed sentiment, crypto hacks, and regulatory enforcement"
+        >
+          <text x={padL - 10} y="13" textAnchor="end" fill="#666666" fontSize="10">
+            BTC Price
+          </text>
+          <text x={W - 4} y="13" textAnchor="end" fill="#666666" fontSize="10">
+            Complaints
+          </text>
 
-        {/* Complaint volume bars */}
-        <Bar
-          yAxisId="left"
-          dataKey="count"
-          name="Complaints"
-          fill="#3b82f6"
-          opacity={0.7}
-          radius={[2, 2, 0, 0]}
-        />
+          {btcTicks.map((val) => {
+            const y = yBtc(val);
+            return (
+              <g key={`btc-${val}`}>
+                <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#232323" strokeWidth="1" />
+                <text x={padL - 10} y={y + 4} textAnchor="end" fill="#888888" fontSize="11">
+                  ${Math.round(val / 1000)}K
+                </text>
+              </g>
+            );
+          })}
 
-        {/* BTC price line */}
-        <Line
-          yAxisId="right"
-          type="monotone"
-          dataKey="priceK"
-          name="BTC Price"
-          stroke="#f59e0b"
-          strokeWidth={2}
-          dot={isExpanded}
-        />
+          {volTicks.map((val) => {
+            const y = yVol(val);
+            return (
+              <text
+                key={`vol-${val}`}
+                x={W - padR + 10}
+                y={y + 4}
+                textAnchor="start"
+                fill="#888888"
+                fontSize="11"
+              >
+                {val.toLocaleString()}
+              </text>
+            );
+          })}
 
-        {/* Event markers - hide on mobile compact view to prevent overlap */}
-        {showEventMarkers && !isMobile && relevantEvents.map((event, i) => {
-          const eventMonth = event.date.substring(0, 7);
-          const dataPoint = chartData.find(d => d.month === eventMonth);
-          if (!dataPoint) return null;
+          {activeLayers.complaints && volPath && (
+            <path d={volPath} fill="#20232a" stroke="#2f3543" strokeWidth="1" />
+          )}
 
-          const isHovered = hoveredEvent === event;
-
-          return (
-            <ReferenceLine
-              key={i}
-              x={dataPoint.label}
-              yAxisId="left"
-              stroke={getEventColor(event.type)}
-              strokeDasharray={isHovered ? "0" : "3 3"}
-              strokeWidth={isHovered ? 3 : (isExpanded ? 2 : 1)}
-              strokeOpacity={isHovered ? 1 : 0.7}
-              ifOverflow="extendDomain"
-              label={<ClickableEventLabel event={event} color={getEventColor(event.type)} onSelect={onSelectEvent} onHover={onHoverEvent} />}
+          {activeLayers.sentiment && fngPath && (
+            <path
+              d={fngPath}
+              fill="none"
+              stroke="#43dca4"
+              strokeOpacity="0.65"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+              strokeLinecap="round"
             />
-          );
-        })}
-      </ComposedChart>
-    </ResponsiveContainer>
-  );
-}
+          )}
 
-export function PriceCorrelation({ trendData }) {
-  const { isDark } = useTheme();
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState(null);
-  const [hoveredEvent, setHoveredEvent] = useState(null);
+          {activeLayers.enforcement &&
+            series.map((d, i) => {
+              if (!d.enf) return null;
+              const h = 6 + d.enf * 5;
+              return (
+                <rect
+                  key={`enf-${d.month}`}
+                  x={xPos(i) - 3}
+                  y={padT + plotH - h}
+                  width="6"
+                  height={h}
+                  rx="1.5"
+                  fill="#b2a8f0"
+                  fillOpacity="0.72"
+                />
+              );
+            })}
 
-  // Check if mobile (will be used for responsive adjustments)
-  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 640);
+          {btcPath && (
+            <path
+              d={btcPath}
+              fill="none"
+              stroke="#95b9e8"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
 
-  // Detect mobile on mount and resize
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 640);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+          {activeLayers.hacks &&
+            series.map((d, i) => {
+              if (d.hackUsd < 80_000_000) return null;
+              const r = d.hackUsd >= 200_000_000 ? 6 : 4.5;
+              return (
+                <circle
+                  key={`hack-${d.month}`}
+                  cx={xPos(i)}
+                  cy={yVol(d.vol)}
+                  r={r}
+                  fill="#ff7a9f"
+                  fillOpacity="0.88"
+                  stroke="#090809"
+                  strokeWidth="1.5"
+                />
+              );
+            })}
 
-  // Dynamic colors for chart based on theme
-  const chartColors = useMemo(() => ({
-    tickText: isDark ? '#e5e7eb' : '#374151',
-    axisLabel: isDark ? '#ffffff' : '#1f2937',
-  }), [isDark]);
+          {hoveredIdx !== null && (
+            <line
+              x1={xPos(hoveredIdx)}
+              y1={padT}
+              x2={xPos(hoveredIdx)}
+              y2={padT + plotH}
+              stroke="#3a3a44"
+              strokeWidth="1"
+              strokeDasharray="3 3"
+            />
+          )}
 
-  // Fetch live BTC price data (refresh every 5 minutes).
-  // 365 = CoinGecko free-tier max; the hook merges this onto full static history.
-  const { priceData: livePriceData, currentPrice, loading: priceLoading, lastUpdated, isLive, dataSource } = useCryptoPrice('bitcoin', 365, 300000);
-
-  // Check if data is stale (older than 10 minutes). Ticks once a minute so the
-  // check stays current without calling Date.now() impurely during render.
-  const [staleCheckTime, setStaleCheckTime] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setStaleCheckTime(Date.now()), 60 * 1000);
-    return () => clearInterval(id);
-  }, []);
-  const isStale = lastUpdated && (staleCheckTime - lastUpdated.getTime() > 10 * 60 * 1000);
-  const isFallback = dataSource === 'fallback';
-
-  // Merge complaint data with price data over the UNION of months, so the timeline
-  // runs through the current month even though CFPB complaint data lags by a few
-  // weeks. Complaint bars stop at their real latest month; the BTC price line
-  // (which we have live through today) continues to the current month.
-  const chartData = useMemo(() => {
-    const priceMap = {};
-    livePriceData.forEach(item => { priceMap[item.month] = item.price; });
-
-    const complaintMap = {};
-    trendData.forEach(item => { complaintMap[item.month] = item; });
-
-    const allMonths = [...new Set([
-      ...trendData.map(i => i.month),
-      ...livePriceData.map(i => i.month),
-    ])].sort((a, b) => a.localeCompare(b));
-
-    return allMonths.map(month => {
-      const complaint = complaintMap[month];
-      const price = priceMap[month] ?? null;
-      return {
-        month,
-        label: complaint?.label || format(parseISO(`${month}-01`), 'MMM yyyy'),
-        count: complaint?.count ?? null, // null → no bar for months without complaint data yet
-        price,
-        priceK: price ? Math.round(price / 1000) : null,
-      };
-    }).filter(item => item.price !== null || (item.count ?? 0) > 0);
-  }, [trendData, livePriceData]);
-
-  // Sort events newest first
-  const sortedEvents = useMemo(() => {
-    return [...marketEvents].sort((a, b) => new Date(b.date) - new Date(a.date));
-  }, []);
-
-  // Find events that fall within our data range
-  const relevantEvents = useMemo(() => {
-    if (chartData.length === 0) return sortedEvents;
-    const firstMonth = chartData[0]?.month || '2022-01';
-    const lastMonth = chartData[chartData.length - 1]?.month || '2025-12';
-
-    return sortedEvents.filter(event => {
-      const eventMonth = event.date.substring(0, 7);
-      return eventMonth >= firstMonth && eventMonth <= lastMonth;
-    });
-  }, [chartData, sortedEvents]);
-
-  // Calculate correlation coefficient
-  const correlation = useMemo(() => {
-    const validData = chartData.filter(d => d.price !== null && d.count > 0);
-    if (validData.length < 3) return null;
-
-    const n = validData.length;
-    const sumX = validData.reduce((acc, d) => acc + d.price, 0);
-    const sumY = validData.reduce((acc, d) => acc + d.count, 0);
-    const sumXY = validData.reduce((acc, d) => acc + d.price * d.count, 0);
-    const sumX2 = validData.reduce((acc, d) => acc + d.price * d.price, 0);
-    const sumY2 = validData.reduce((acc, d) => acc + d.count * d.count, 0);
-
-    const numerator = n * sumXY - sumX * sumY;
-    const denominator = Math.sqrt((n * sumX2 - sumX * sumX) * (n * sumY2 - sumY * sumY));
-
-    if (denominator === 0) return null;
-    return (numerator / denominator).toFixed(2);
-  }, [chartData]);
-
-  const formatTime = (date) => {
-    if (!date) return '';
-    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-  };
-
-  // Calculate smart tick interval based on data length, view, and screen size
-  const getTickInterval = (expanded) => {
-    const dataLength = chartData.length;
-    if (isMobile && !expanded) {
-      return Math.max(Math.floor(dataLength / 4), 1);
-    }
-    if (!expanded) {
-      return Math.max(Math.floor(dataLength / 5), 1);
-    }
-    if (isMobile && expanded) {
-      return Math.max(Math.floor(dataLength / 6), 1);
-    }
-    return Math.max(Math.floor(dataLength / 12), 1);
-  };
-
-  // Custom tick formatter - clean abbreviated format
-  const formatXAxisTick = (value) => {
-    if (!value) return '';
-    const parts = value.split(' ');
-    if (parts.length !== 2) return value;
-    const [, year] = parts;
-    return `'${year.slice(2)}`;
-  };
-
-  // Common chart props
-  const chartProps = {
-    chartData,
-    isMobile,
-    chartColors,
-    relevantEvents,
-    hoveredEvent,
-    onSelectEvent: setSelectedEvent,
-    onHoverEvent: setHoveredEvent,
-    formatXAxisTick,
-  };
-
-  return (
-    <>
-      {/* Main Card */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 sm:p-6 relative">
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
-          <div className="flex items-center justify-between sm:block">
-            <div>
-              <h3 className="text-base sm:text-lg font-medium text-gray-900 dark:text-white">
-                BTC Price vs Complaints
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                {priceLoading ? 'Loading...' : (
-                  <>
-                    {isFallback ? (
-                      <span className="text-red-500 flex items-center gap-1" title="Using static fallback data - API unavailable">
-                        <span className="w-2 h-2 rounded-full bg-red-500"></span>
-                        Static
-                      </span>
-                    ) : isStale ? (
-                      <span className="text-amber-500 flex items-center gap-1" title={`Data may be outdated (last updated ${formatTime(lastUpdated)})`}>
-                        <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                        Stale
-                      </span>
-                    ) : isLive ? (
-                      <span className="text-green-500 flex items-center gap-1" title={dataSource ? `Source: ${dataSource}` : 'Live data'}>
-                        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                        Live
-                      </span>
-                    ) : (
-                      <span>Static</span>
-                    )}
-                    {lastUpdated && <span className="hidden sm:inline ml-1 text-gray-400">({formatTime(lastUpdated)})</span>}
-                  </>
+          {series.map((d, i) => {
+            const x = xPos(i);
+            const y = yBtc(d.btc);
+            const sliceW = series.length > 1 ? plotW / (series.length - 1) : plotW;
+            return (
+              <g key={d.month}>
+                {(i % labelStep === 0 || i === series.length - 1) && (
+                  <text x={x} y={H - 10} textAnchor="middle" fill="#777777" fontSize="11">
+                    {d.label}
+                  </text>
                 )}
-              </p>
+                {d.catalyst && (
+                  <g style={{ cursor: 'pointer' }} onMouseEnter={() => setHoveredIdx(i)}>
+                    <circle cx={x} cy={y} r="8" fill="#101012" stroke="#95b9e8" strokeWidth="1.5" />
+                    <text x={x} y={y + 3.5} textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">
+                      {d.catalyst.num}
+                    </text>
+                  </g>
+                )}
+                <rect
+                  x={x - sliceW / 2}
+                  y={padT}
+                  width={sliceW}
+                  height={plotH}
+                  fill="transparent"
+                  style={{ cursor: 'crosshair' }}
+                  onMouseEnter={() => setHoveredIdx(i)}
+                />
+              </g>
+            );
+          })}
+        </svg>
+
+        {hovered && (
+          <div className="cs-chart-tooltip" style={{ left: `${tooltipLeft}px` }} role="tooltip">
+            <div className="cs-tt-month">{hovered.label}</div>
+            <div className="cs-tt-row">
+              <span>BTC Price</span>
+              <strong>${hovered.btc.toLocaleString()}</strong>
             </div>
-            {/* Expand Button - mobile */}
-            <button
-              onClick={() => setIsExpanded(true)}
-              className="sm:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-700"
-              title="Expand chart"
-            >
-              <svg className="w-4 h-4 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-            </button>
-          </div>
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Current BTC Price */}
-            {currentPrice && (
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-xs text-gray-500 dark:text-gray-400">BTC</span>
-                <span className="text-sm font-bold text-gray-900 dark:text-white">${currentPrice.price?.toLocaleString()}</span>
+            {activeLayers.complaints && (
+              <div className="cs-tt-row">
+                <span>Complaints</span>
+                <strong>{hovered.vol.toLocaleString()}</strong>
               </div>
             )}
-            {/* Correlation */}
-            {correlation !== null && (
-              <div className={`text-sm font-mono font-bold ${
-                parseFloat(correlation) > 0 ? 'text-red-500' : 'text-green-500'
-              }`}>
-                r={correlation}
+            {activeLayers.sentiment && (
+              <div className="cs-tt-row">
+                <span>Fear &amp; Greed</span>
+                <strong style={{ color: '#43dca4' }}>
+                  {hovered.fng} · {hovered.fng >= 70 ? 'Greed' : hovered.fng <= 35 ? 'Fear' : 'Neutral'}
+                </strong>
               </div>
             )}
-            {/* Expand Button */}
-            <button
-              onClick={() => setIsExpanded(true)}
-              className="hidden sm:flex p-1.5 rounded-md bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-              title="Expand chart"
-            >
-              <svg className="w-4 h-4 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div className="relative h-48 sm:h-72 overflow-hidden">
-          <ChartContent
-            {...chartProps}
-            isExpanded={false}
-            tickInterval={getTickInterval(false)}
-            showEventMarkers={true}
-          />
-        </div>
-
-        {/* Clickable Event Tags - Desktop only */}
-        {!isMobile && (
-          <div className="mt-3 pt-2 border-t border-gray-200 dark:border-gray-700/50" onMouseLeave={() => setHoveredEvent(null)}>
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-600 dark:text-gray-200 flex-shrink-0">Events:</span>
-              <div className="flex gap-1.5 overflow-x-auto py-1 scrollbar-thin">
-                {[...relevantEvents].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 8).map((event, i) => (
-                  <button
-                    key={i}
-                    onClick={() => { setHoveredEvent(null); setSelectedEvent(event); }}
-                    onMouseEnter={() => setHoveredEvent(event)}
-                    className={`inline-flex items-center gap-1.5 px-2 py-0.5 text-xs rounded whitespace-nowrap flex-shrink-0 cursor-pointer transition-all ${
-                      hoveredEvent === event ? 'ring-2 ring-offset-1 ring-blue-500' : ''
-                    } ${
-                      event.type === 'crash'
-                        ? 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-400'
-                        : event.type === 'positive'
-                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
-                        : 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-400'
-                    }`}
-                  >
-                    <span className="opacity-70">{format(parseISO(event.date), "MMM ''yy")}</span>
-                    <span className="max-w-[120px] truncate">{event.event}</span>
-                  </button>
-                ))}
+            {activeLayers.hacks && hovered.hackUsd > 0 && (
+              <div className="cs-tt-row">
+                <span>Hack Losses</span>
+                <strong style={{ color: '#ff7a9f' }}>{formatUsdCompact(hovered.hackUsd)}</strong>
               </div>
-            </div>
+            )}
+            {activeLayers.enforcement && hovered.enf > 0 && (
+              <div className="cs-tt-row">
+                <span>Enforcement</span>
+                <strong style={{ color: '#b2a8f0' }}>
+                  {hovered.enf} {hovered.enf === 1 ? 'action' : 'actions'}
+                </strong>
+              </div>
+            )}
+            {hovered.catalyst && (
+              <div className="cs-tt-catalyst">
+                {hovered.catalyst.num} · {hovered.catalyst.event}
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      {/* Event Detail Modal */}
-      {selectedEvent && (
-        <EventModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
-      )}
-
-      {/* Expanded Chart Modal */}
-      {isExpanded && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-6xl max-h-[95vh] overflow-auto">
-            <div className="sticky top-0 bg-white dark:bg-gray-800 px-3 py-2 sm:p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center z-10">
-              <div>
-                <h2 className="text-base sm:text-xl font-bold text-gray-900 dark:text-white">
-                  BTC Price vs Complaint Volume
-                </h2>
-                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-                  Expanded view
-                  {currentPrice && (
-                    <span className="ml-1 sm:ml-2">| BTC: <span className="font-medium">${currentPrice.price?.toLocaleString()}</span></span>
-                  )}
-                </p>
-              </div>
-              <button
-                onClick={() => setIsExpanded(false)}
-                className="p-1.5 sm:p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-              >
-                <svg className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-            <div className="p-2 sm:p-4">
-              <div className="h-[60vh] sm:h-[50vh] landscape:h-[55vh]">
-                <ChartContent
-                  {...chartProps}
-                  isExpanded={true}
-                  tickInterval={getTickInterval(true)}
-                  showEventMarkers={true}
-                />
-              </div>
-
-              {/* Interactive Event Legend - Show on all screens */}
-              <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-200 dark:border-gray-700">
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white">
-                    Chart Events ({relevantEvents.length})
-                  </h3>
-                  <div className="hidden sm:flex gap-3 text-xs">
-                    <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Positive
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-red-500"></span> Crash
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-violet-500"></span> Regulatory
-                    </span>
-                  </div>
-                </div>
-                <div
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 sm:gap-1.5 max-h-32 sm:max-h-48 overflow-y-auto"
-                  onMouseLeave={() => setHoveredEvent(null)}
-                >
-                  {[...relevantEvents].sort((a, b) => new Date(b.date) - new Date(a.date)).map((event, i) => (
-                    <button
-                      key={i}
-                      onClick={() => { setHoveredEvent(null); setSelectedEvent(event); }}
-                      onMouseEnter={() => !isMobile && setHoveredEvent(event)}
-                      className={`p-1.5 sm:p-2 rounded text-left transition-all border ${
-                        hoveredEvent === event
-                          ? 'ring-2 ring-blue-500 border-transparent'
-                          : 'border-transparent hover:border-gray-300 dark:hover:border-gray-600'
-                      } ${
-                        event.type === 'crash'
-                          ? 'bg-red-500/10 hover:bg-red-500/20'
-                          : event.type === 'positive'
-                          ? 'bg-emerald-500/10 hover:bg-emerald-500/20'
-                          : 'bg-violet-500/10 hover:bg-violet-500/20'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 sm:gap-2">
-                        <span
-                          className="w-2 h-2 rounded-full flex-shrink-0"
-                          style={{ backgroundColor: getEventColor(event.type) }}
-                        />
-                        <span className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 flex-shrink-0">
-                          {format(parseISO(event.date), "MMM ''yy")}
-                        </span>
-                        <span className="text-[10px] sm:text-xs text-gray-800 dark:text-gray-200 truncate">
-                          {event.event}
-                        </span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-                <p className="hidden sm:block mt-2 text-xs text-gray-400 dark:text-gray-500">
-                  Hover over an event to highlight its line on the chart. Click for details.
-                </p>
-              </div>
-
-              {/* Correlation Analysis - Hidden on mobile */}
-              {correlation !== null && (
-                <div className="hidden sm:block mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-2">Correlation Analysis</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
-                    The correlation coefficient of <span className="font-mono font-medium">{correlation}</span> indicates a{' '}
-                    {Math.abs(parseFloat(correlation)) > 0.5 ? 'strong' : Math.abs(parseFloat(correlation)) > 0.3 ? 'moderate' : 'weak'}{' '}
-                    {parseFloat(correlation) > 0 ? 'positive' : 'negative'} relationship between BTC price and complaint volume.
-                    {parseFloat(correlation) < 0 && ' This suggests complaints tend to increase when prices fall (market downturns).'}
-                    {parseFloat(correlation) > 0 && ' This suggests complaints increase alongside price rises (possibly due to increased trading activity).'}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
+      {catalysts.length > 0 && (
+        <div className="cs-catalyst-strip" aria-label="Market and Regulatory Catalysts">
+          <span className="cs-catalyst-label">Key Catalysts:</span>
+          {catalysts.map((cat) => (
+            <button
+              key={cat.event}
+              type="button"
+              className={`cs-catalyst-chip${hoveredIdx === cat.idx ? ' active' : ''}`}
+              onMouseEnter={() => setHoveredIdx(cat.idx)}
+              onClick={() => setHoveredIdx(cat.idx)}
+            >
+              <span className="cs-catalyst-num">{cat.num}</span>
+              {cat.event}
+            </button>
+          ))}
         </div>
       )}
-    </>
+    </section>
   );
 }

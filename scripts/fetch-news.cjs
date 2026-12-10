@@ -1,14 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * Regulatory News Fetcher
+ * Regulatory News & Official Enforcement Fetcher
  *
- * Fetches all RSS sources via rss2json + feed2json, applies the same
- * crypto/regulation keyword filters as the client hook, then merges into
- * src/data/recentNews.json (deduped by url/title, pruned to 60 days).
- *
- * Run daily via GitHub Actions so the JSON accumulates a history that
- * RSS feeds alone can't provide. Usage: node scripts/fetch-news.cjs
+ * Fetches official federal feeds (SEC, CFTC, CFPB, FTC) plus regulatory crypto news
+ * via rss2json + feed2json, deduplicates cleanly by normalized URL & title,
+ * and merges into src/data/recentNews.json (pruned to 60 days).
  */
 
 const fs = require('fs');
@@ -21,6 +18,10 @@ const MAX_AGE_DAYS = 60;
 
 const NEWS_SOURCES = [
   { name: 'SEC Press Releases', url: 'https://www.sec.gov/news/pressreleases.rss', agency: 'SEC', filterCrypto: true },
+  { name: 'SEC Litigation Releases', url: 'https://www.sec.gov/rss/litigation/litreleases.xml', agency: 'SEC', filterCrypto: true },
+  { name: 'CFTC Enforcement', url: 'https://www.cftc.gov/RSS/RSSENF/rssenf.xml', agency: 'CFTC', filterCrypto: true },
+  { name: 'CFPB Newsroom', url: 'https://www.consumerfinance.gov/about-us/newsroom/feed/', agency: 'CFPB', filterCrypto: true },
+  { name: 'FTC Press Releases', url: 'https://www.ftc.gov/feeds/press-release.xml', agency: 'FTC', filterCrypto: true },
   { name: 'Cointelegraph Regulation', url: 'https://cointelegraph.com/rss/tag/regulation', agency: 'NEWS', filterRegulation: true },
   { name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', agency: 'NEWS', filterRegulation: true },
   { name: 'Decrypt', url: 'https://decrypt.co/feed', agency: 'NEWS', filterRegulation: true },
@@ -45,13 +46,33 @@ const REGULATION_KEYWORDS = [
   'lawsuit', 'enforcement', 'fine', 'penalty', 'charged', 'indicted',
   'settlement', 'court', 'judge', 'ruling', 'ban', 'crackdown',
   'investigation', 'subpoena', 'compliance', 'license', 'approved',
-  'senator', 'congress', 'bill', 'law', 'legislation', 'hearing',
+  'senator', 'congress', 'bill', 'law', 'legislation', 'hearing', 'hack', 'exploit',
 ];
 
 const matchesAny = (text, keywords) => {
   const t = text.toLowerCase();
   return keywords.some((k) => t.includes(k));
 };
+
+function normalizeUrl(url) {
+  if (!url) return '';
+  try {
+    const u = new URL(url);
+    return `${u.origin}${u.pathname}`.replace(/\/+$/, '').toLowerCase();
+  } catch {
+    return String(url).split('?')[0].toLowerCase();
+  }
+}
+
+function normalizeTitle(title) {
+  return String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function cleanDescription(raw) {
+  const stripped = String(raw || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const sliced = stripped.slice(0, 200).replace(/\.+$/, '').trim();
+  return stripped.length > 200 ? `${sliced}…` : stripped;
+}
 
 async function fetchProxy(proxyUrl, source) {
   try {
@@ -70,8 +91,7 @@ async function fetchProxy(proxyUrl, source) {
       })
       .map((item) => ({
         title: item.title,
-        description:
-          (item.description || item.content || '').replace(/<[^>]*>/g, '').slice(0, 200) + '...',
+        description: cleanDescription(item.description || item.content || ''),
         date: item.pubDate || item.date_published,
         url: item.link || item.url,
         agency: source.agency,
@@ -94,15 +114,21 @@ function loadExisting() {
 }
 
 function mergeAndPrune(existing, incoming) {
-  const seen = new Map();
-  for (const item of incoming) seen.set(item.url || item.title, item);
-  for (const item of existing) {
-    const key = item.url || item.title;
-    if (!seen.has(key)) seen.set(key, item);
+  const seenUrls = new Set();
+  const seenTitles = new Set();
+  const deduped = [];
+  for (const item of [...incoming, ...existing]) {
+    if (!item?.title) continue;
+    const uKey = normalizeUrl(item.url);
+    const tKey = normalizeTitle(item.title);
+    if ((uKey && seenUrls.has(uKey)) || (tKey && seenTitles.has(tKey))) continue;
+    if (uKey) seenUrls.add(uKey);
+    if (tKey) seenTitles.add(tKey);
+    deduped.push({ ...item, description: cleanDescription(item.description) });
   }
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - MAX_AGE_DAYS);
-  return [...seen.values()]
+  return deduped
     .filter((item) => new Date(item.date) >= cutoff)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 }

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { CalendarPicker } from './CalendarPicker';
+import { useState, useEffect, useRef } from 'react';
+import { formatCompanyDisplay } from '../utils/companyNames';
 
 const DATE_RANGES = [
   { label: 'All Time', value: 'all' },
@@ -17,90 +17,151 @@ function getDateFrom(range) {
   return now.toISOString().slice(0, 10);
 }
 
+function CustomDropdown({ id, label, value, options, onSelect }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
+
+  const currentOpt = options.find((o) => o.value === value) || options[0];
+
+  return (
+    <div className={`cs-select-wrap${open ? ' open' : ''}`} ref={wrapRef} id={id}>
+      <button
+        type="button"
+        className="cs-filter-select"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={label}
+        onClick={() => setOpen((prev) => !prev)}
+      >
+        {currentOpt ? currentOpt.buttonLabel : label}
+      </button>
+      <svg
+        className="cs-icon cs-select-chevron"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+      {open && (
+        <div className="cs-dropdown-menu" role="listbox" aria-label={label}>
+          {options.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              role="option"
+              aria-selected={opt.value === value}
+              className={`cs-dropdown-option${opt.value === value ? ' selected' : ''}`}
+              onClick={() => {
+                onSelect(opt.value);
+                setOpen(false);
+              }}
+            >
+              <span>{opt.menuLabel}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Filters({ filters, setFilters, companies, issues }) {
   const [rangeMode, setRangeMode] = useState('all');
 
   const handleChange = (key, value) => {
-    setFilters(prev => ({ ...prev, [key]: value }));
+    setFilters((prev) => ({ ...prev, [key]: value }));
   };
 
   const handleRange = (range) => {
     setRangeMode(range);
     if (range === 'custom') return;
     const dateFrom = getDateFrom(range);
-    setFilters(prev => ({ ...prev, dateFrom, dateTo: undefined }));
+    setFilters((prev) => ({ ...prev, dateFrom, dateTo: undefined }));
   };
 
-  const activeFiltersCount = Object.values(filters).filter(v => v && v !== 'all').length;
+  const companyOptions = [
+    {
+      value: 'all',
+      buttonLabel: `Company: All (${companies.length})`,
+      menuLabel: `All Companies (${companies.length})`,
+    },
+    ...companies.map((raw) => {
+      const { brand } = formatCompanyDisplay(raw);
+      const short = brand.length > 26 ? `${brand.slice(0, 26)}…` : brand;
+      return {
+        value: raw,
+        buttonLabel: `Company: ${short}`,
+        menuLabel: brand,
+      };
+    }),
+  ];
+
+  const issueOptions = [
+    {
+      value: 'all',
+      buttonLabel: `Issue: All CFPB Issues (${issues.length})`,
+      menuLabel: `All CFPB Issues (${issues.length})`,
+    },
+    ...issues.map((iss) => {
+      const short = iss.length > 28 ? `${iss.slice(0, 28)}…` : iss;
+      return {
+        value: iss,
+        buttonLabel: `Issue: ${short}`,
+        menuLabel: iss,
+      };
+    }),
+  ];
+
+  const activeFiltersCount = Object.values(filters).filter((v) => v && v !== 'all').length;
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow mb-4 sm:mb-6">
-      <div className="flex flex-wrap items-center gap-2 px-3 py-2.5 sm:px-4 sm:py-3">
-        <select
+    <div className="cs-filter-bar" role="region" aria-label="Global Filters">
+      <div className="cs-filter-selects">
+        <CustomDropdown
+          id="companyDropdown"
+          label="Filter by Company"
           value={filters.company || 'all'}
-          onChange={e => handleChange('company', e.target.value)}
-          className="flex-1 min-w-[140px] rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-xs sm:text-sm py-1.5 px-2 border bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-        >
-          <option value="all">All Companies</option>
-          {companies.map(company => (
-            <option key={company} value={company}>
-              {company.length > 30 ? `${company.substring(0, 30)}...` : company}
-            </option>
-          ))}
-        </select>
+          options={companyOptions}
+          onSelect={(val) => handleChange('company', val)}
+        />
 
-        <select
+        <CustomDropdown
+          id="issueDropdown"
+          label="Filter by CFPB Issue"
           value={filters.issue || 'all'}
-          onChange={e => handleChange('issue', e.target.value)}
-          className="flex-1 min-w-[140px] rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-xs sm:text-sm py-1.5 px-2 border bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-        >
-          <option value="all">All Issues</option>
-          {issues.map(issue => (
-            <option key={issue} value={issue}>
-              {issue.length > 30 ? `${issue.substring(0, 30)}...` : issue}
-            </option>
-          ))}
-        </select>
-
-        <div className="flex items-center rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden">
-          {DATE_RANGES.map(r => (
-            <button
-              key={r.value}
-              onClick={() => handleRange(r.value)}
-              className={`px-2.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
-                rangeMode === r.value
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
-              }`}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
-
-        {rangeMode === 'custom' && (
-          <>
-            <CalendarPicker
-              label=""
-              placeholder="From"
-              value={filters.dateFrom || ''}
-              onChange={v => handleChange('dateFrom', v || undefined)}
-            />
-            <CalendarPicker
-              label=""
-              placeholder="To"
-              value={filters.dateTo || ''}
-              onChange={v => handleChange('dateTo', v || undefined)}
-            />
-          </>
-        )}
+          options={issueOptions}
+          onSelect={(val) => handleChange('issue', val)}
+        />
 
         {filters.state && (
-          <span className="flex items-center gap-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400 bg-blue-50 dark:bg-blue-900/30 px-2.5 py-1.5 rounded-md">
-            <span className="font-medium text-blue-600 dark:text-blue-400">{filters.state}</span>
+          <span className="cs-active-chip">
+            State: <strong>{filters.state}</strong>
             <button
+              type="button"
+              aria-label={`Clear state filter ${filters.state}`}
               onClick={() => handleChange('state', null)}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 ml-0.5"
             >
               ✕
             </button>
@@ -109,12 +170,50 @@ export function Filters({ filters, setFilters, companies, issues }) {
 
         {activeFiltersCount > 0 && (
           <button
-            onClick={() => { setFilters({}); setRangeMode('all'); }}
-            className="px-2.5 py-1.5 text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+            type="button"
+            className="cs-agency-pill"
+            onClick={() => {
+              setFilters({});
+              setRangeMode('all');
+            }}
           >
             Reset ({activeFiltersCount})
           </button>
         )}
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        {rangeMode === 'custom' && (
+          <>
+            <input
+              type="date"
+              className="cs-date-input"
+              aria-label="Start date"
+              value={filters.dateFrom || ''}
+              onChange={(e) => handleChange('dateFrom', e.target.value || undefined)}
+            />
+            <input
+              type="date"
+              className="cs-date-input"
+              aria-label="End date"
+              value={filters.dateTo || ''}
+              onChange={(e) => handleChange('dateTo', e.target.value || undefined)}
+            />
+          </>
+        )}
+
+        <div className="cs-segmented" role="group" aria-label="Timeframe">
+          {DATE_RANGES.map((r) => (
+            <button
+              key={r.value}
+              type="button"
+              className={`cs-seg-btn${rangeMode === r.value ? ' active' : ''}`}
+              onClick={() => handleRange(r.value)}
+            >
+              {r.label}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

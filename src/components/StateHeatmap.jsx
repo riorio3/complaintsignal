@@ -1,167 +1,190 @@
-import { memo, useMemo } from 'react';
-import { ComposableMap, Geographies, Geography } from 'react-simple-maps';
-import { scaleThreshold } from 'd3-scale';
+import { useMemo, useState, useRef } from 'react';
 
-const geoUrl = 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json';
-
-// State FIPS to abbreviation mapping
-const stateAbbrToFips = {
-  AL: '01', AK: '02', AZ: '04', AR: '05', CA: '06', CO: '08', CT: '09',
-  DE: '10', FL: '12', GA: '13', HI: '15', ID: '16', IL: '17', IN: '18',
-  IA: '19', KS: '20', KY: '21', LA: '22', ME: '23', MD: '24', MA: '25',
-  MI: '26', MN: '27', MS: '28', MO: '29', MT: '30', NE: '31', NV: '32',
-  NH: '33', NJ: '34', NM: '35', NY: '36', NC: '37', ND: '38', OH: '39',
-  OK: '40', OR: '41', PA: '42', RI: '44', SC: '45', SD: '46', TN: '47',
-  TX: '48', UT: '49', VT: '50', VA: '51', WA: '53', WV: '54', WI: '55',
-  WY: '56', DC: '11'
+const STATE_NAMES = {
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California',
+  CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia',
+  HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa',
+  KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland',
+  MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri',
+  MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey',
+  NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio',
+  OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+  SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont',
+  VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
 };
 
-const fipsToStateAbbr = Object.fromEntries(
-  Object.entries(stateAbbrToFips).map(([abbr, fips]) => [fips, abbr])
-);
-
-// Green to Red color scale (green = low complaints, red = high complaints)
-const COLOR_SCALE = [
-  '#22c55e', // green-500 (lowest)
-  '#84cc16', // lime-500
-  '#eab308', // yellow-500
-  '#f97316', // orange-500
-  '#ef4444', // red-500 (highest)
+const TILE_COORDS = [
+  ['AK', 0, 0], ['ME', 10, 0],
+  ['VT', 9, 1], ['NH', 10, 1],
+  ['WA', 1, 2], ['ID', 2, 2], ['MT', 3, 2], ['ND', 4, 2], ['MN', 5, 2], ['WI', 6, 2], ['MI', 7, 2], ['NY', 9, 2], ['MA', 10, 2],
+  ['OR', 1, 3], ['NV', 2, 3], ['WY', 3, 3], ['SD', 4, 3], ['IA', 5, 3], ['IL', 6, 3], ['IN', 7, 3], ['OH', 8, 3], ['PA', 9, 3], ['NJ', 10, 3], ['CT', 11, 3],
+  ['CA', 1, 4], ['UT', 2, 4], ['CO', 3, 4], ['NE', 4, 4], ['MO', 5, 4], ['KY', 6, 4], ['WV', 7, 4], ['VA', 8, 4], ['MD', 9, 4], ['DE', 10, 4], ['RI', 11, 4],
+  ['AZ', 2, 5], ['NM', 3, 5], ['KS', 4, 5], ['AR', 5, 5], ['TN', 6, 5], ['NC', 7, 5], ['SC', 8, 5],
+  ['OK', 4, 6], ['LA', 5, 6], ['MS', 6, 6], ['AL', 7, 6], ['GA', 8, 6],
+  ['HI', 0, 7], ['TX', 4, 7], ['FL', 8, 7],
 ];
 
-// Fixed thresholds for cleaner legend
-const THRESHOLDS = [100, 500, 1000, 2000];
+const TILE_SIZE = 35;
+const TILE_GAP = 4;
 
-function StateHeatmap({ data, selectedState, onStateClick }) {
-  // Group complaints by state
-  const stateData = useMemo(() => {
+function getStateColor(val, maxVal) {
+  if (!val || maxVal <= 0) return '#151820';
+  const ratio = val / maxVal;
+  if (ratio >= 0.65) return '#8bb8eb';
+  if (ratio >= 0.38) return '#4b86c9';
+  if (ratio >= 0.2) return '#285994';
+  if (ratio >= 0.08) return '#1b3a63';
+  return '#151820';
+}
+
+export default function StateHeatmap({ data, selectedState, onStateClick }) {
+  const [hovered, setHovered] = useState(null);
+  const wrapRef = useRef(null);
+
+  const { stateCounts, maxCount, totalUs, avgPerState, topStates, top5Share } = useMemo(() => {
     const counts = {};
-    data.forEach(complaint => {
-      const state = complaint.state;
-      if (state && state.length === 2) {
-        counts[state] = (counts[state] || 0) + 1;
+    let total = 0;
+    for (const c of data || []) {
+      const st = c.state;
+      if (st && STATE_NAMES[st]) {
+        counts[st] = (counts[st] || 0) + 1;
+        total += 1;
       }
-    });
-    return counts;
+    }
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const max = entries.length > 0 ? entries[0][1] : 1;
+    const top5 = entries.slice(0, 5);
+    const top5Sum = top5.reduce((acc, [, v]) => acc + v, 0);
+    return {
+      stateCounts: counts,
+      maxCount: max,
+      totalUs: total,
+      avgPerState: Math.round(total / 50),
+      topStates: top5,
+      top5Share: total > 0 ? Math.round((top5Sum / total) * 100) : 0,
+    };
   }, [data]);
 
-  // Create color scale with fixed thresholds
-  const colorScale = useMemo(() => {
-    return scaleThreshold()
-      .domain(THRESHOLDS)
-      .range(COLOR_SCALE);
-  }, []);
-
-  const getStateColor = (stateAbbr) => {
-    const count = stateData[stateAbbr] || 0;
-    if (count === 0) return '#d1d5db'; // gray-300 for no data
-    return colorScale(count);
+  const handleSelect = (code) => {
+    if (!onStateClick) return;
+    onStateClick(selectedState === code ? null : code);
   };
 
-  // Get top 5 states for legend
-  const topStates = useMemo(() => {
-    return Object.entries(stateData)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5);
-  }, [stateData]);
-
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 sm:p-6 lg:h-full flex flex-col">
-      <div className="flex justify-between items-start gap-2 mb-3 sm:mb-4">
-        <div>
-          <h3 className="text-base sm:text-lg font-medium text-gray-900 dark:text-white">Complaints by State</h3>
-          <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-200">Tap a state to filter</p>
-        </div>
-        {selectedState && (
-          <button
-            onClick={() => onStateClick(null)}
-            className="text-xs sm:text-sm text-blue-600 dark:text-blue-400 active:text-blue-800 flex-shrink-0"
+    <div className="cs-section-card" style={{ marginTop: 0 }}>
+      <div className="cs-card-eyebrow">Geographic Concentration</div>
+      <h2 className="cs-card-heading">Complaints by State</h2>
+
+      <div className="cs-map-wrap" ref={wrapRef}>
+        <svg
+          className="cs-us-map-svg"
+          viewBox="0 0 480 324"
+          role="img"
+          aria-label="United States 50-state complaint concentration map"
+        >
+          {TILE_COORDS.map(([code, col, row]) => {
+            const val = stateCounts[code] || 0;
+            const x = 6 + col * (TILE_SIZE + TILE_GAP);
+            const y = 6 + row * (TILE_SIZE + TILE_GAP);
+            const fill = getStateColor(val, maxCount);
+            const isSelected = selectedState === code;
+            const isLightFill = maxCount > 0 && val / maxCount >= 0.38;
+            const textFill = isLightFill ? '#090809' : '#c4c8d4';
+            return (
+              <g
+                key={code}
+                onClick={() => handleSelect(code)}
+                onMouseEnter={(e) => {
+                  const wrapRect = wrapRef.current?.getBoundingClientRect();
+                  const tileRect = e.currentTarget.getBoundingClientRect();
+                  if (wrapRect) {
+                    setHovered({
+                      code,
+                      name: STATE_NAMES[code],
+                      val,
+                      left: Math.min(Math.max(tileRect.left - wrapRect.left, 4), wrapRect.width - 150),
+                      top: Math.max(tileRect.top - wrapRect.top - 32, 0),
+                    });
+                  }
+                }}
+                onMouseLeave={() => setHovered(null)}
+              >
+                <rect
+                  className="cs-state-tile"
+                  x={x}
+                  y={y}
+                  width={TILE_SIZE}
+                  height={TILE_SIZE}
+                  rx="4"
+                  fill={fill}
+                  stroke={isSelected ? '#43dca4' : '#252525'}
+                  strokeWidth={isSelected ? 2 : 1}
+                />
+                <text
+                  x={x + TILE_SIZE / 2}
+                  y={y + TILE_SIZE / 2 + 4}
+                  textAnchor="middle"
+                  fill={textFill}
+                  fontSize="10"
+                  fontWeight="700"
+                  pointerEvents="none"
+                >
+                  {code}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+
+        {hovered && (
+          <div
+            className="cs-map-tooltip"
+            style={{ left: `${hovered.left}px`, top: `${hovered.top}px` }}
           >
-            Clear ({selectedState})
-          </button>
+            <strong>{hovered.name} ({hovered.code})</strong> · {hovered.val.toLocaleString()} complaints
+          </div>
         )}
       </div>
 
-      <div className="relative flex-grow flex items-center">
-        <ComposableMap projection="geoAlbersUsa" className="w-full h-auto">
-          <Geographies geography={geoUrl}>
-            {({ geographies }) =>
-              geographies.map(geo => {
-                const stateAbbr = fipsToStateAbbr[geo.id];
-                const isSelected = selectedState === stateAbbr;
-                const count = stateData[stateAbbr] || 0;
-
-                return (
-                  <Geography
-                    key={geo.rsmKey}
-                    geography={geo}
-                    fill={getStateColor(stateAbbr)}
-                    stroke={isSelected ? '#1d4ed8' : '#fff'}
-                    strokeWidth={isSelected ? 2 : 0.5}
-                    style={{
-                      default: { outline: 'none' },
-                      hover: {
-                        fill: '#fbbf24',
-                        outline: 'none',
-                        cursor: 'pointer'
-                      },
-                      pressed: { outline: 'none' },
-                    }}
-                    onClick={() => onStateClick(stateAbbr === selectedState ? null : stateAbbr)}
-                    data-tooltip-id="state-tooltip"
-                    data-tooltip-content={`${stateAbbr}: ${count.toLocaleString()} complaints`}
-                  />
-                );
-              })
-            }
-          </Geographies>
-        </ComposableMap>
-      </div>
-
-      {/* Color Legend */}
-      <div className="mt-3 sm:mt-4 border-t dark:border-gray-700 pt-3 sm:pt-4">
-        <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Volume:</p>
-        <div className="flex items-center gap-0.5 sm:gap-1 mb-2 sm:mb-3">
-          <span className="text-xs font-medium text-gray-600 dark:text-gray-300 mr-1">Low</span>
-          {COLOR_SCALE.map((color, i) => (
-            <div
-              key={i}
-              className="flex-1 h-3 sm:h-4 first:rounded-l-sm last:rounded-r-sm"
-              style={{ backgroundColor: color }}
-            />
-          ))}
-          <span className="text-xs font-medium text-gray-600 dark:text-gray-300 ml-1">High</span>
-        </div>
-        <div className="flex items-center justify-between text-xs font-medium text-gray-600 dark:text-gray-400 ml-6 mr-6">
+      <div className="cs-map-legend-row">
+        <div className="cs-legend-scale">
           <span>0</span>
-          {THRESHOLDS.map((t) => (
-            <span key={t}>{t.toLocaleString()}</span>
-          ))}
-          <span>{THRESHOLDS[THRESHOLDS.length - 1].toLocaleString()}+</span>
+          <span className="cs-legend-grad" aria-hidden="true" />
+          <span>{maxCount.toLocaleString()}+</span>
+        </div>
+        <div>
+          US Average: <strong style={{ color: 'var(--ink-primary)', fontWeight: 400 }}>{avgPerState.toLocaleString()} / state</strong>
         </div>
       </div>
 
-      {/* Top States */}
-      <div className="mt-4 border-t dark:border-gray-700 pt-4">
-        <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Top States:</p>
-        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-          {topStates.map(([state, count]) => (
+      <div className="cs-top-states-title">
+        Top 5 States · {top5Share}% of {totalUs.toLocaleString()} US filings (tap to filter)
+      </div>
+
+      <div className="cs-state-list">
+        {topStates.map(([code, count]) => {
+          const pct = maxCount > 0 ? Math.round((count / maxCount) * 100) : 0;
+          return (
             <button
-              key={state}
-              onClick={() => onStateClick(state === selectedState ? null : state)}
-              className={`w-full text-center px-2 py-1 text-xs rounded ${
-                state === selectedState
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-              }`}
+              key={code}
+              type="button"
+              className="cs-state-row-btn"
+              onClick={() => handleSelect(code)}
             >
-              {state}: {count.toLocaleString()}
+              <div className="cs-state-row-head">
+                <span>
+                  {STATE_NAMES[code]} ({code})
+                  {selectedState === code ? ' · Active' : ''}
+                </span>
+                <span>{count.toLocaleString()}</span>
+              </div>
+              <div className="cs-bar-track">
+                <div className="cs-bar-fill-blue" style={{ width: `${pct}%` }} />
+              </div>
             </button>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </div>
   );
 }
-
-export default memo(StateHeatmap);
