@@ -177,9 +177,16 @@ export function Dashboard() {
       <header className="cs-topbar">
         <div className="cs-brand-group">
           <span className="cs-brand-mark" aria-hidden="true">
-            <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
-              <rect x="4" y="1" width="2" height="6.5" rx="1" fill="#ffffff" />
-              <circle cx="5" cy="10" r="1.2" fill="#ffffff" />
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <rect x="1" y="1" width="30" height="30" rx="7" fill="#111318" stroke="#2e3545" strokeWidth="2" />
+              <path
+                d="M5.5 18.5H10.5L13.5 10.5L17.5 22L20.5 14.5L23 18.5H26.5"
+                stroke="#95b9e8"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="25.5" cy="18.5" r="2.3" fill="#43dca4" />
             </svg>
           </span>
           <div className="cs-brand-text">

@@ -1,4 +1,4 @@
-import { useMemo, useState, useRef, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { format, parseISO } from 'date-fns';
 import marketEvents from '../data/marketEvents.json';
 import regulatoryActions from '../data/regulatoryActions.json';
@@ -57,7 +57,6 @@ export function PriceCorrelation({
     enforcement: true,
   });
   const [hoveredIdx, setHoveredIdx] = useState(null);
-  const stageRef = useRef(null);
 
   const toggleLayer = (key) => {
     setActiveLayers((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -95,8 +94,6 @@ export function PriceCorrelation({
       .filter((m) => m >= '2019-01')
       .sort();
 
-    // Limit display window to most recent 30 months when unfiltered so visual stays crisp & readable,
-    // while computing correlation across the full overlapping history
     const overlapPairs = [];
     for (const m of allMonths) {
       const p = priceMap.get(m);
@@ -108,11 +105,9 @@ export function PriceCorrelation({
     const fngMap = signals?.fearGreedByMonth || {};
     const hacksMap = signals?.hacksByMonth || {};
 
-    // Select display window (up to latest 24 months with valid price)
     const validMonths = allMonths.filter((m) => priceMap.has(m));
     const displayMonths = validMonths.length > 24 ? validMonths.slice(-24) : validMonths;
 
-    // Pick up to 5 featured catalysts that fall inside displayMonths
     const catalystByMonth = new Map();
     let catCounter = 0;
     for (const ev of marketEvents) {
@@ -222,15 +217,9 @@ export function PriceCorrelation({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [series]);
 
-  const hovered = hoveredIdx !== null ? series[hoveredIdx] : null;
-  const tooltipLeft = useMemo(() => {
-    if (hoveredIdx === null || !stageRef.current) return 12;
-    const stageW = stageRef.current.clientWidth || W;
-    const pxX = (xPos(hoveredIdx) / W) * stageW;
-    const maxLeft = Math.max(8, stageW - 224);
-    return Math.min(Math.max(pxX - 108, 8), maxLeft);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hoveredIdx, series.length]);
+  // Active point for the non-blocking header scrub bar (defaults to latest month)
+  const activePoint = hoveredIdx !== null ? series[hoveredIdx] : series[series.length - 1] || null;
+  const isScrubbing = hoveredIdx !== null;
 
   const spotDisplay = currentPrice?.price || (series.length ? series[series.length - 1].btc : 0);
   const fngNow = signals?.fearGreedCurrent || { value: 42, label: 'Fear' };
@@ -246,6 +235,12 @@ export function PriceCorrelation({
           : 'Weak correlation';
 
   const labelStep = series.length > 14 ? 2 : 1;
+  const shouldShowXLabel = (i) => {
+    if (i === series.length - 1) return true;
+    // Avoid crowding the penultimate label right next to the final label
+    if (labelStep > 1 && i === series.length - 2) return false;
+    return i % labelStep === 0;
+  };
 
   return (
     <section className="cs-section-card" aria-label="BTC Price versus Complaint Volume and Catalysts">
@@ -304,9 +299,63 @@ export function PriceCorrelation({
         </div>
       </div>
 
+      {/* Dedicated Non-Blocking Hover / Scrub Readout Bar (sits cleanly above the chart canvas) */}
+      {activePoint && (
+        <div
+          className={`cs-scrub-bar${isScrubbing ? ' active' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
+          <div className="cs-scrub-metrics">
+            <span className="cs-scrub-month">{activePoint.label}</span>
+            <span className="cs-scrub-item">
+              BTC <strong style={{ color: '#95b9e8' }}>${activePoint.btc.toLocaleString()}</strong>
+            </span>
+            {activeLayers.complaints && (
+              <span className="cs-scrub-item">
+                Complaints <strong>{activePoint.vol.toLocaleString()}</strong>
+              </span>
+            )}
+            {activeLayers.sentiment && (
+              <span className="cs-scrub-item">
+                Fear &amp; Greed{' '}
+                <strong style={{ color: '#43dca4' }}>
+                  {activePoint.fng} · {activePoint.fng >= 70 ? 'Greed' : activePoint.fng <= 35 ? 'Fear' : 'Neutral'}
+                </strong>
+              </span>
+            )}
+            {activeLayers.hacks && (
+              <span className="cs-scrub-item">
+                Hacks{' '}
+                <strong style={{ color: activePoint.hackUsd > 0 ? '#ff7a9f' : '#888888' }}>
+                  {activePoint.hackUsd > 0 ? formatUsdCompact(activePoint.hackUsd) : '$0'}
+                </strong>
+              </span>
+            )}
+            {activeLayers.enforcement && activePoint.enf > 0 && (
+              <span className="cs-scrub-item">
+                Enforcement{' '}
+                <strong style={{ color: '#b2a8f0' }}>
+                  {activePoint.enf} {activePoint.enf === 1 ? 'action' : 'actions'}
+                </strong>
+              </span>
+            )}
+          </div>
+
+          {activePoint.catalyst ? (
+            <span className="cs-scrub-catalyst">
+              {activePoint.catalyst.num} · {activePoint.catalyst.event}
+            </span>
+          ) : (
+            <span className="cs-scrub-hint">
+              {isScrubbing ? 'Inspecting monthly snapshot' : 'Hover chart to scrub monthly signals'}
+            </span>
+          )}
+        </div>
+      )}
+
       <div
         className="cs-chart-stage"
-        ref={stageRef}
         onMouseLeave={() => setHoveredIdx(null)}
       >
         <svg
@@ -413,32 +462,78 @@ export function PriceCorrelation({
               );
             })}
 
-          {hoveredIdx !== null && (
-            <line
-              x1={xPos(hoveredIdx)}
-              y1={padT}
-              x2={xPos(hoveredIdx)}
-              y2={padT + plotH}
-              stroke="#3a3a44"
-              strokeWidth="1"
-              strokeDasharray="3 3"
-            />
+          {/* Crisp non-blocking vertical crosshair + active point highlights */}
+          {hoveredIdx !== null && series[hoveredIdx] && (
+            <g pointerEvents="none">
+              <line
+                x1={xPos(hoveredIdx)}
+                y1={padT}
+                x2={xPos(hoveredIdx)}
+                y2={padT + plotH}
+                stroke="#4a5266"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+              <circle
+                cx={xPos(hoveredIdx)}
+                cy={yBtc(series[hoveredIdx].btc)}
+                r="5.5"
+                fill="#090809"
+                stroke="#95b9e8"
+                strokeWidth="2"
+              />
+              {activeLayers.complaints && (
+                <circle
+                  cx={xPos(hoveredIdx)}
+                  cy={yVol(series[hoveredIdx].vol)}
+                  r="4"
+                  fill="#ffffff"
+                  stroke="#090809"
+                  strokeWidth="1.5"
+                />
+              )}
+              {activeLayers.sentiment && (
+                <circle
+                  cx={xPos(hoveredIdx)}
+                  cy={yFng(series[hoveredIdx].fng)}
+                  r="3.5"
+                  fill="#43dca4"
+                  stroke="#090809"
+                  strokeWidth="1.2"
+                />
+              )}
+            </g>
           )}
 
           {series.map((d, i) => {
             const x = xPos(i);
             const y = yBtc(d.btc);
             const sliceW = series.length > 1 ? plotW / (series.length - 1) : plotW;
+            const isHovered = hoveredIdx === i;
             return (
               <g key={d.month}>
-                {(i % labelStep === 0 || i === series.length - 1) && (
-                  <text x={x} y={H - 10} textAnchor="middle" fill="#777777" fontSize="11">
+                {shouldShowXLabel(i) && (
+                  <text
+                    x={x}
+                    y={H - 10}
+                    textAnchor="middle"
+                    fill={isHovered ? '#ffffff' : '#777777'}
+                    fontWeight={isHovered ? '700' : '400'}
+                    fontSize="11"
+                  >
                     {d.label}
                   </text>
                 )}
                 {d.catalyst && (
                   <g style={{ cursor: 'pointer' }} onMouseEnter={() => setHoveredIdx(i)}>
-                    <circle cx={x} cy={y} r="8" fill="#101012" stroke="#95b9e8" strokeWidth="1.5" />
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={isHovered ? '9.5' : '8'}
+                      fill="#101012"
+                      stroke={isHovered ? '#43dca4' : '#95b9e8'}
+                      strokeWidth={isHovered ? '2' : '1.5'}
+                    />
                     <text x={x} y={y + 3.5} textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">
                       {d.catalyst.num}
                     </text>
@@ -457,49 +552,6 @@ export function PriceCorrelation({
             );
           })}
         </svg>
-
-        {hovered && (
-          <div className="cs-chart-tooltip" style={{ left: `${tooltipLeft}px` }} role="tooltip">
-            <div className="cs-tt-month">{hovered.label}</div>
-            <div className="cs-tt-row">
-              <span>BTC Price</span>
-              <strong>${hovered.btc.toLocaleString()}</strong>
-            </div>
-            {activeLayers.complaints && (
-              <div className="cs-tt-row">
-                <span>Complaints</span>
-                <strong>{hovered.vol.toLocaleString()}</strong>
-              </div>
-            )}
-            {activeLayers.sentiment && (
-              <div className="cs-tt-row">
-                <span>Fear &amp; Greed</span>
-                <strong style={{ color: '#43dca4' }}>
-                  {hovered.fng} · {hovered.fng >= 70 ? 'Greed' : hovered.fng <= 35 ? 'Fear' : 'Neutral'}
-                </strong>
-              </div>
-            )}
-            {activeLayers.hacks && hovered.hackUsd > 0 && (
-              <div className="cs-tt-row">
-                <span>Hack Losses</span>
-                <strong style={{ color: '#ff7a9f' }}>{formatUsdCompact(hovered.hackUsd)}</strong>
-              </div>
-            )}
-            {activeLayers.enforcement && hovered.enf > 0 && (
-              <div className="cs-tt-row">
-                <span>Enforcement</span>
-                <strong style={{ color: '#b2a8f0' }}>
-                  {hovered.enf} {hovered.enf === 1 ? 'action' : 'actions'}
-                </strong>
-              </div>
-            )}
-            {hovered.catalyst && (
-              <div className="cs-tt-catalyst">
-                {hovered.catalyst.num} · {hovered.catalyst.event}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {catalysts.length > 0 && (

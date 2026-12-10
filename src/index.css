@@ -130,10 +130,8 @@ body {
 }
 
 .cs-brand-mark {
-  width: 22px;
-  height: 20px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #ff7a9f 0%, #8ab8ff 52%, #43dca4 100%);
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -723,6 +721,75 @@ body {
   height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+
+.cs-scrub-bar {
+  margin-top: 12px;
+  min-height: 38px;
+  padding: 7px 12px;
+  background: #14151a;
+  border: 1px solid #262832;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  transition: border-color 150ms ease;
+}
+
+.cs-scrub-bar.active {
+  border-color: #3a4256;
+}
+
+.cs-scrub-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cs-scrub-month {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #1e212b;
+  border: 1px solid #303647;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cs-scrub-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.cs-scrub-item strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.cs-scrub-catalyst {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(67, 220, 164, 0.1);
+  border: 1px solid rgba(67, 220, 164, 0.25);
+  color: var(--data-mint);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cs-scrub-hint {
+  font-size: 11px;
+  color: var(--ink-subtle);
 }
 
 .cs-chart-stage {
