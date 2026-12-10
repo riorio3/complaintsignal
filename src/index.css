@@ -381,7 +381,12 @@ body {
   font-family: var(--font-sans);
   font-size: 12px;
   cursor: pointer;
+  outline: none;
   transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.cs-seg-btn:focus-visible {
+  box-shadow: 0 0 0 1px var(--data-btc);
 }
 
 .cs-seg-btn:hover {
@@ -389,9 +394,17 @@ body {
 }
 
 .cs-seg-btn.active {
-  background: var(--bg-chip);
-  border-color: var(--border-active);
+  background: #23252d;
+  border-color: #464a59;
   color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.cs-chart-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .cs-date-input {
@@ -404,6 +417,12 @@ body {
   font-family: var(--font-sans);
   font-size: 12px;
   color-scheme: dark;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.cs-date-input:focus {
+  border-color: var(--data-btc);
 }
 
 .cs-active-chip {
@@ -572,20 +591,20 @@ body {
 }
 
 .cs-corr-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   padding: 4px 10px;
   background: var(--bg-chip);
   border: 1px solid var(--border-chip);
   border-radius: var(--radius-pill);
   font-size: 12px;
+  line-height: 1.45;
   color: var(--ink-secondary);
 }
 
 .cs-corr-badge strong {
   color: var(--data-btc);
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .cs-chart-legend {
@@ -802,8 +821,6 @@ body {
 .cs-chart-svg {
   width: 100%;
   height: auto;
-  aspect-ratio: 1048 / 340;
-  min-height: 200px;
   display: block;
 }
 
@@ -1820,6 +1837,9 @@ table.cs-leaderboard tbody tr:hover {
   .cs-tabs-bar {
     gap: 14px;
     flex-wrap: wrap;
+  }
+  .cs-corr-badge {
+    border-radius: 10px;
   }
   .cs-modal-metrics {
     grid-template-columns: repeat(2, 1fr);

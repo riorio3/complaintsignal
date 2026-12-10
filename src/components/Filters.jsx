@@ -3,19 +3,12 @@ import { formatCompanyDisplay } from '../utils/companyNames';
 
 const DATE_RANGES = [
   { label: 'All Time', value: 'all' },
-  { label: '6M', value: '6m' },
-  { label: '1Y', value: '1y' },
+  { label: '5Y', value: '5y' },
   { label: '2Y', value: '2y' },
+  { label: '1Y', value: '1y' },
+  { label: '6M', value: '6m' },
   { label: 'Custom', value: 'custom' },
 ];
-
-function getDateFrom(range) {
-  if (range === 'all') return undefined;
-  const now = new Date();
-  const months = range === '6m' ? 6 : range === '1y' ? 12 : 24;
-  now.setMonth(now.getMonth() - months);
-  return now.toISOString().slice(0, 10);
-}
 
 function CustomDropdown({ id, label, value, options, onSelect }) {
   const [open, setOpen] = useState(false);
@@ -87,18 +80,17 @@ function CustomDropdown({ id, label, value, options, onSelect }) {
   );
 }
 
-export function Filters({ filters, setFilters, companies, issues }) {
-  const [rangeMode, setRangeMode] = useState('all');
-
+export function Filters({
+  filters,
+  setFilters,
+  timeRange,
+  onTimeRangeChange,
+  onResetAll,
+  companies,
+  issues,
+}) {
   const handleChange = (key, value) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
-  };
-
-  const handleRange = (range) => {
-    setRangeMode(range);
-    if (range === 'custom') return;
-    const dateFrom = getDateFrom(range);
-    setFilters((prev) => ({ ...prev, dateFrom, dateTo: undefined }));
   };
 
   const companyOptions = [
@@ -172,10 +164,7 @@ export function Filters({ filters, setFilters, companies, issues }) {
           <button
             type="button"
             className="cs-agency-pill"
-            onClick={() => {
-              setFilters({});
-              setRangeMode('all');
-            }}
+            onClick={onResetAll}
           >
             Reset ({activeFiltersCount})
           </button>
@@ -183,7 +172,7 @@ export function Filters({ filters, setFilters, companies, issues }) {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        {rangeMode === 'custom' && (
+        {timeRange === 'custom' && (
           <>
             <input
               type="date"
@@ -202,13 +191,14 @@ export function Filters({ filters, setFilters, companies, issues }) {
           </>
         )}
 
-        <div className="cs-segmented" role="group" aria-label="Timeframe">
+        <div className="cs-segmented" role="group" aria-label="Global Timeframe">
           {DATE_RANGES.map((r) => (
             <button
               key={r.value}
               type="button"
-              className={`cs-seg-btn${rangeMode === r.value ? ' active' : ''}`}
-              onClick={() => handleRange(r.value)}
+              aria-pressed={timeRange === r.value}
+              className={`cs-seg-btn${timeRange === r.value ? ' active' : ''}`}
+              onClick={() => onTimeRangeChange(r.value)}
             >
               {r.label}
             </button>

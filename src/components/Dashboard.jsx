@@ -22,10 +22,14 @@ import { RegulatoryTimeline } from './RegulatoryTimeline';
 import { OpenDataStack } from './OpenDataStack';
 
 function buildSparkPath(values) {
-  if (!values || values.length < 2) return 'M2 18 L196 18';
+  if (!values || values.length < 2) return 'M2 26 L196 26';
   const min = Math.min(...values);
   const max = Math.max(...values);
-  const span = Math.max(1, max - min);
+  if (max === min) {
+    const flatY = max === 0 ? 28 : 16;
+    return `M2 ${flatY} L196 ${flatY}`;
+  }
+  const span = max - min;
   return values
     .map((v, i) => {
       const x = 2 + (i / (values.length - 1)) * 194;
@@ -36,16 +40,26 @@ function buildSparkPath(values) {
 }
 
 function getSparkEndY(values) {
-  if (!values || values.length < 2) return 18;
+  if (!values || values.length < 2) return 26;
   const min = Math.min(...values);
   const max = Math.max(...values);
-  const span = Math.max(1, max - min);
+  if (max === min) return max === 0 ? 28 : 16;
+  const span = max - min;
   const last = values[values.length - 1];
   return Number((28 - ((last - min) / span) * 20).toFixed(1));
 }
 
+function computeDateFromForRange(range, anchorIso) {
+  if (range === 'all' || range === 'custom') return undefined;
+  const anchor = anchorIso ? new Date(`${anchorIso}T00:00:00Z`) : new Date();
+  const months = range === '6m' ? 6 : range === '1y' ? 12 : range === '2y' ? 24 : 60;
+  const d = new Date(Date.UTC(anchor.getUTCFullYear(), anchor.getUTCMonth() - months + 1, 1));
+  return d.toISOString().slice(0, 10);
+}
+
 export function Dashboard() {
   const [filters, setFilters] = useState({});
+  const [timeRange, setTimeRange] = useState('all');
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [historyExpanded, setHistoryExpanded] = useState(false);
   const [searchId, setSearchId] = useState('');
@@ -55,9 +69,25 @@ export function Dashboard() {
   const [issueSummary, setIssueSummary] = useState(null);
   const lookupRef = useRef(null);
 
-  const { data, loading, error, totalCount } = useComplaints(filters);
+  const { data, loading, error, totalCount, dateRange } = useComplaints(filters);
   const { priceData, currentPrice } = useCryptoPrice('bitcoin', 365, 300000);
   const { signals } = useMarketSignals();
+
+  // Single synchronized handler shared by Global Filters and BTC Chart Timeframe Adjuster
+  const handleTimeRangeChange = useCallback(
+    (nextRange) => {
+      setTimeRange(nextRange);
+      if (nextRange === 'custom') return;
+      const dateFrom = computeDateFromForRange(nextRange, dateRange?.newest);
+      setFilters((prev) => ({ ...prev, dateFrom, dateTo: undefined }));
+    },
+    [dateRange?.newest]
+  );
+
+  const handleResetAll = useCallback(() => {
+    setFilters({});
+    setTimeRange('all');
+  }, []);
 
   // Global keyboard shortcuts: ⌘K / Ctrl+K for lookup, Escape closes modals
   useEffect(() => {
@@ -134,11 +164,40 @@ export function Dashboard() {
     return ((narrativeData.length / data.length) * 100).toFixed(1);
   }, [data, narrativeData]);
 
-  // Real trailing 12-month sparkline values from trendData
-  const volumeSparkValues = useMemo(() => {
-    const recent = trendData.slice(-12).map((d) => d.count);
-    return recent.length >= 2 ? recent : [10, 12, 11, 14, 13, 12, 10];
-  }, [trendData]);
+  // Real trailing 12-month sparkline series computed dynamically from filtered data
+  const { volumeSparkValues, timelySparkValues, fraudSparkValues, narrativeSparkValues } = useMemo(() => {
+    const byMonth = {};
+    for (const c of data) {
+      if (!c.date_received) continue;
+      const mk = c.date_received.slice(0, 7);
+      if (!byMonth[mk]) {
+        byMonth[mk] = { total: 0, timely: 0, fraud: 0, narr: 0 };
+      }
+      byMonth[mk].total += 1;
+      if (c.timely === 'Yes') byMonth[mk].timely += 1;
+      if (aiClassifications[String(c.complaint_id)] === 'fraud') byMonth[mk].fraud += 1;
+      if (c.complaint_what_happened && c.complaint_what_happened.length > 50) byMonth[mk].narr += 1;
+    }
+    const months = Object.keys(byMonth).sort().slice(-12);
+    if (months.length < 2) {
+      return {
+        volumeSparkValues: [0, 0],
+        timelySparkValues: [0, 0],
+        fraudSparkValues: [0, 0],
+        narrativeSparkValues: [0, 0],
+      };
+    }
+    return {
+      volumeSparkValues: months.map((m) => byMonth[m].total),
+      timelySparkValues: months.map((m) =>
+        byMonth[m].total > 0 ? Math.round((byMonth[m].timely / byMonth[m].total) * 100) : 0
+      ),
+      fraudSparkValues: months.map((m) =>
+        byMonth[m].total > 0 ? Math.round((byMonth[m].fraud / byMonth[m].total) * 100) : 0
+      ),
+      narrativeSparkValues: months.map((m) => byMonth[m].narr),
+    };
+  }, [data]);
 
   const handleStateClick = useCallback((state) => {
     setFilters((prev) => ({ ...prev, state }));
@@ -250,6 +309,9 @@ export function Dashboard() {
       <Filters
         filters={filters}
         setFilters={setFilters}
+        timeRange={timeRange}
+        onTimeRangeChange={handleTimeRangeChange}
+        onResetAll={handleResetAll}
         companies={companies}
         issues={issues}
       />
@@ -338,9 +400,10 @@ export function Dashboard() {
                   stroke="#79a5e6"
                   strokeWidth="1.75"
                   strokeLinecap="round"
-                  d="M2 10 L40 9 L80 11 L120 9 L160 8 L196 8"
+                  strokeLinejoin="round"
+                  d={buildSparkPath(timelySparkValues)}
                 />
-                <circle cx="196" cy="8" r="2.5" fill="#79a5e6" />
+                <circle cx="196" cy={getSparkEndY(timelySparkValues)} r="2.5" fill="#79a5e6" />
               </svg>
             </article>
 
@@ -358,9 +421,10 @@ export function Dashboard() {
                   stroke="#43dca4"
                   strokeWidth="1.75"
                   strokeLinecap="round"
-                  d="M2 26 L34 22 L66 24 L98 18 L130 20 L162 13 L196 10"
+                  strokeLinejoin="round"
+                  d={buildSparkPath(fraudSparkValues)}
                 />
-                <circle cx="196" cy="10" r="2.5" fill="#43dca4" />
+                <circle cx="196" cy={getSparkEndY(fraudSparkValues)} r="2.5" fill="#43dca4" />
               </svg>
             </article>
 
@@ -378,9 +442,10 @@ export function Dashboard() {
                   stroke="#95b9e8"
                   strokeWidth="1.75"
                   strokeLinecap="round"
-                  d="M2 22 L38 20 L74 16 L110 19 L146 13 L196 11"
+                  strokeLinejoin="round"
+                  d={buildSparkPath(narrativeSparkValues)}
                 />
-                <circle cx="196" cy="11" r="2.5" fill="#95b9e8" />
+                <circle cx="196" cy={getSparkEndY(narrativeSparkValues)} r="2.5" fill="#95b9e8" />
               </svg>
             </article>
           </section>
@@ -391,6 +456,9 @@ export function Dashboard() {
             priceData={priceData}
             currentPrice={currentPrice}
             signals={signals}
+            filters={filters}
+            timeRange={timeRange}
+            onTimeRangeChange={handleTimeRangeChange}
             onCorrelationComputed={setBtcCorrelation}
           />
 

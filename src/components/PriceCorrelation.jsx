@@ -30,17 +30,31 @@ function formatUsdCompact(amount) {
   return `$${Math.round(amount / 1_000)}K`;
 }
 
-// Curated highest-impact catalyst months so chart pins stay crisp and never crowd
-const FEATURED_CATALYST_TITLES = [
+// Ranked landmark events across 2019-2026 (higher priority gets picked first when spacing pins)
+const LANDMARK_PRIORITY = [
   'FTX Collapse Begins',
-  'SEC Sues Coinbase',
   'Bitcoin ETF Approved',
-  'Bitcoin Breaks $100K',
-  'Stablecoin Legislation Passed',
   'Bitcoin Hits $110K ATH',
+  'Luna/UST Collapse',
+  'SEC Sues Coinbase',
+  'Bitcoin Breaks $100K',
+  'Bitcoin Hits $69K ATH',
+  'COVID Black Thursday',
   'Major Exchange Hack',
+  'Stablecoin Legislation Passed',
   'Solana ETF Approved',
   '2026 Tax Season Begins',
+  'Binance $4.3B Settlement',
+  'Trump Election Victory',
+  'China Crypto Crackdown',
+];
+
+const CHART_RANGES = [
+  { label: 'All', value: 'all' },
+  { label: '5Y', value: '5y' },
+  { label: '2Y', value: '2y' },
+  { label: '1Y', value: '1y' },
+  { label: '6M', value: '6m' },
 ];
 
 export function PriceCorrelation({
@@ -48,6 +62,9 @@ export function PriceCorrelation({
   priceData,
   currentPrice,
   signals,
+  filters,
+  timeRange,
+  onTimeRangeChange,
   onCorrelationComputed,
 }) {
   const [activeLayers, setActiveLayers] = useState({
@@ -57,6 +74,15 @@ export function PriceCorrelation({
     enforcement: true,
   });
   const [hoveredIdx, setHoveredIdx] = useState(null);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth <= 600
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 600);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const toggleLayer = (key) => {
     setActiveLayers((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -78,8 +104,8 @@ export function PriceCorrelation({
     return map;
   }, []);
 
-  // Build unified monthly series from real CFPB complaints + live BTC prices + free signals
-  const { series, correlation, catalysts } = useMemo(() => {
+  // Build unified monthly series STRICTLY synchronized with the active timeframe filter
+  const { series, correlation, catalysts, hacksInRangeUsd, enfInRangeCount } = useMemo(() => {
     const compMap = new Map();
     for (const t of trendData || []) {
       compMap.set(t.month, t.count);
@@ -90,43 +116,83 @@ export function PriceCorrelation({
       priceMap.set(p.month, p.price);
     }
 
-    const allMonths = Array.from(new Set([...compMap.keys(), ...priceMap.keys()]))
-      .filter((m) => m >= '2019-01')
+    const fromMonth = filters?.dateFrom ? filters.dateFrom.slice(0, 7) : '2019-01';
+    const toMonth = filters?.dateTo ? filters.dateTo.slice(0, 7) : null;
+
+    // Union of complaint months and price months within the exact selected timeframe
+    const displayMonths = Array.from(new Set([...compMap.keys(), ...priceMap.keys()]))
+      .filter((m) => m >= '2019-01' && priceMap.has(m))
+      .filter((m) => m >= fromMonth && (!toMonth || m <= toMonth))
       .sort();
 
+    // Exclude partial final MTD month (< 25 complaints) from correlation math if we have enough full months
     const overlapPairs = [];
-    for (const m of allMonths) {
+    displayMonths.forEach((m, idx) => {
       const p = priceMap.get(m);
       const c = compMap.get(m);
-      if (p > 0 && c > 0) overlapPairs.push([p, c]);
-    }
+      const isPartialFinal = idx === displayMonths.length - 1 && c < 25 && displayMonths.length > 4;
+      if (p > 0 && c > 0 && !isPartialFinal) {
+        overlapPairs.push([p, c]);
+      }
+    });
     const r = computePearson(overlapPairs);
 
     const fngMap = signals?.fearGreedByMonth || {};
     const hacksMap = signals?.hacksByMonth || {};
 
-    const validMonths = allMonths.filter((m) => priceMap.has(m));
-    const displayMonths = validMonths.length > 24 ? validMonths.slice(-24) : validMonths;
-
-    const catalystByMonth = new Map();
-    let catCounter = 0;
-    for (const ev of marketEvents) {
+    // Pick up to 6 well-spaced landmark catalysts inside the active window
+    const minSpacing = Math.max(2, Math.floor(displayMonths.length / 8));
+    const candidateEvents = [];
+    const seenMonths = new Set();
+    for (const title of LANDMARK_PRIORITY) {
+      const ev = marketEvents.find((e) => e.event === title);
+      if (!ev) continue;
       const mk = ev.date?.slice(0, 7);
-      if (!displayMonths.includes(mk)) continue;
-      if (FEATURED_CATALYST_TITLES.includes(ev.event) && !catalystByMonth.has(mk)) {
-        catCounter += 1;
-        catalystByMonth.set(mk, { num: catCounter, ...ev });
-        if (catCounter >= 5) break;
+      const idx = displayMonths.indexOf(mk);
+      if (idx === -1 || seenMonths.has(mk)) continue;
+      candidateEvents.push({ idx, mk, ev });
+      seenMonths.add(mk);
+    }
+    // Also add fallback events from marketEvents if fewer than 4 matched in a narrow window
+    if (candidateEvents.length < 4) {
+      for (const ev of marketEvents) {
+        const mk = ev.date?.slice(0, 7);
+        const idx = displayMonths.indexOf(mk);
+        if (idx === -1 || seenMonths.has(mk)) continue;
+        candidateEvents.push({ idx, mk, ev });
+        seenMonths.add(mk);
       }
     }
 
-    const built = displayMonths.map((mk) => {
+    const chosen = [];
+    for (const cand of candidateEvents) {
+      if (chosen.length >= 6) break;
+      if (chosen.every((c) => Math.abs(c.idx - cand.idx) >= minSpacing)) {
+        chosen.push(cand);
+      }
+    }
+    chosen.sort((a, b) => a.idx - b.idx);
+
+    const catalystByMonth = new Map();
+    chosen.forEach((c, order) => {
+      catalystByMonth.set(c.mk, { num: order + 1, ...c.ev });
+    });
+
+    let hacksSum = 0;
+    let enfSum = 0;
+
+    const built = displayMonths.map((mk, idx) => {
       const btc = priceMap.get(mk) || 0;
       const vol = compMap.get(mk) || 0;
       const fng = fngMap[mk] ?? 50;
       const hackUsd = hacksMap[mk] || 0;
       const enf = enforcementByMonth[mk] || 0;
       const cat = catalystByMonth.get(mk) || null;
+      const isPartial = idx === displayMonths.length - 1 && vol > 0 && vol < 25 && displayMonths.length > 4;
+
+      hacksSum += hackUsd;
+      enfSum += enf;
+
       let shortLabel = mk;
       try {
         shortLabel = format(parseISO(`${mk}-01`), "MMM ''yy");
@@ -136,12 +202,14 @@ export function PriceCorrelation({
       return {
         month: mk,
         label: shortLabel,
+        yearLabel: `'${mk.slice(2, 4)}`,
         btc,
         vol,
         fng,
         hackUsd,
         enf,
         catalyst: cat,
+        isPartial,
       };
     });
 
@@ -152,30 +220,39 @@ export function PriceCorrelation({
       }
     });
 
-    return { series: built, correlation: r, catalysts: catList };
-  }, [trendData, priceData, signals, enforcementByMonth]);
+    return {
+      series: built,
+      correlation: r,
+      catalysts: catList,
+      hacksInRangeUsd: hacksSum,
+      enfInRangeCount: enfSum,
+    };
+  }, [trendData, priceData, signals, enforcementByMonth, filters?.dateFrom, filters?.dateTo]);
 
   useEffect(() => {
-    if (onCorrelationComputed && correlation !== null) {
+    if (onCorrelationComputed) {
       onCorrelationComputed(correlation);
     }
   }, [correlation, onCorrelationComputed]);
 
-  // SVG chart dimensions & scales
-  const W = 1048;
-  const H = 340;
-  const padL = 56;
-  const padR = 66;
-  const padT = 28;
-  const padB = 34;
+  // Responsive SVG chart dimensions & dynamic scales (crisp native sizing on mobile & desktop)
+  const W = isMobile ? 420 : 1048;
+  const H = isMobile ? 260 : 340;
+  const padL = isMobile ? 40 : 56;
+  const padR = isMobile ? 42 : 66;
+  const padT = isMobile ? 24 : 28;
+  const padB = isMobile ? 28 : 34;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
+  const axisFontSize = isMobile ? 9.5 : 11;
+  const headerFontSize = isMobile ? 9 : 10;
 
   const btcPrices = series.map((d) => d.btc).filter((v) => v > 0);
   const rawMaxBtc = btcPrices.length > 0 ? Math.max(...btcPrices) : 120000;
-  const rawMinBtc = btcPrices.length > 0 ? Math.min(...btcPrices) : 20000;
+  const rawMinBtc = btcPrices.length > 0 ? Math.min(...btcPrices) : 0;
   const maxBtc = Math.ceil(rawMaxBtc / 20000) * 20000;
-  const minBtc = Math.max(0, Math.floor((rawMinBtc * 0.85) / 10000) * 10000);
+  const minBtc =
+    rawMinBtc < 15000 ? 0 : Math.max(0, Math.floor((rawMinBtc * 0.85) / 10000) * 10000);
   const btcRange = Math.max(10000, maxBtc - minBtc);
 
   const rawMaxVol = Math.max(...series.map((d) => d.vol), 500);
@@ -199,7 +276,7 @@ export function PriceCorrelation({
     path += `L ${xPos(series.length - 1)} ${padT + plotH} Z`;
     return path;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [series, maxVol]);
+  }, [series, maxVol, isMobile]);
 
   const btcPath = useMemo(() => {
     if (series.length === 0) return '';
@@ -207,7 +284,7 @@ export function PriceCorrelation({
       .map((d, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i)} ${yBtc(d.btc)}`)
       .join(' ');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [series, minBtc, maxBtc]);
+  }, [series, minBtc, maxBtc, isMobile]);
 
   const fngPath = useMemo(() => {
     if (series.length === 0) return '';
@@ -215,32 +292,61 @@ export function PriceCorrelation({
       .map((d, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i)} ${yFng(d.fng)}`)
       .join(' ');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [series]);
+  }, [series, isMobile]);
 
-  // Active point for the non-blocking header scrub bar (defaults to latest month)
-  const activePoint = hoveredIdx !== null ? series[hoveredIdx] : series[series.length - 1] || null;
-  const isScrubbing = hoveredIdx !== null;
+  const safeHoveredIdx = hoveredIdx !== null && hoveredIdx < series.length ? hoveredIdx : null;
+  const activePoint = safeHoveredIdx !== null ? series[safeHoveredIdx] : series[series.length - 1] || null;
+  const isScrubbing = safeHoveredIdx !== null;
 
   const spotDisplay = currentPrice?.price || (series.length ? series[series.length - 1].btc : 0);
   const fngNow = signals?.fearGreedCurrent || { value: 42, label: 'Fear' };
-  const hacks12m = signals?.totalHacks12mUsd || 1_420_000_000;
-  const rDisplay = correlation !== null ? correlation.toFixed(2) : '0.69';
+  const rDisplay = correlation !== null ? correlation.toFixed(2) : '—';
   const rStrength =
     correlation === null
-      ? 'Strong positive correlation'
-      : Math.abs(correlation) >= 0.6
+      ? 'Insufficient overlap'
+      : correlation >= 0.6
         ? 'Strong positive correlation'
-        : Math.abs(correlation) >= 0.35
-          ? 'Moderate correlation'
-          : 'Weak correlation';
+        : correlation >= 0.35
+          ? 'Moderate positive correlation'
+          : correlation <= -0.35
+            ? 'Inverse correlation'
+            : 'Weak / mixed correlation';
 
-  const labelStep = series.length > 14 ? 2 : 1;
-  const shouldShowXLabel = (i) => {
-    if (i === series.length - 1) return true;
-    // Avoid crowding the penultimate label right next to the final label
-    if (labelStep > 1 && i === series.length - 2) return false;
-    return i % labelStep === 0;
+  // Smart X-axis labeling: clean Year ticks for multi-year (> 28 months), clean MMM 'yy ticks for <= 28 months
+  const isMultiYear = series.length > 28;
+  const monthStep = isMobile
+    ? series.length > 18 ? 6 : series.length > 10 ? 3 : 2
+    : series.length > 18 ? 3 : series.length > 10 ? 2 : 1;
+  const getXAxisText = (d, i) => {
+    if (isMultiYear) {
+      const yr = Number(d.month.slice(0, 4));
+      if (isMobile) {
+        if (i === 0) return `'${d.month.slice(2, 4)}`;
+        if (d.month.endsWith('-01') && yr % 2 === 1) return `'${d.month.slice(2, 4)}`;
+        if (i === series.length - 1) return `'${d.month.slice(2, 4)}`;
+        return null;
+      }
+      if (d.month.endsWith('-01') || i === 0) return d.month.slice(0, 4);
+      if (i === series.length - 1 && !d.month.endsWith('-01') && !d.month.endsWith('-02')) {
+        return d.label;
+      }
+      return null;
+    }
+    if (i === series.length - 1) return d.label;
+    if (monthStep > 1 && i >= series.length - monthStep) return null;
+    return i % monthStep === 0 ? d.label : null;
   };
+
+  // Scale hack marker threshold cleanly so 8-year views spotlight mega-hacks while zoomed views show finer events
+  const hackDotThreshold = series.length > 48 ? 150_000_000 : series.length > 24 ? 100_000_000 : 50_000_000;
+  const rangeSpanText =
+    series.length > 1 ? `${series[0].label} – ${series[series.length - 1].label}` : '';
+  const hacksPillLabel =
+    timeRange === 'all'
+      ? 'All-Time Hacks'
+      : timeRange === 'custom'
+        ? 'Hacks in Range'
+        : `${timeRange.toUpperCase()} Hacks`;
 
   return (
     <section className="cs-section-card" aria-label="BTC Price versus Complaint Volume and Catalysts">
@@ -249,6 +355,7 @@ export function PriceCorrelation({
           <h2 className="cs-chart-title">BTC Price vs. Complaints, Hacks, Enforcement &amp; Sentiment</h2>
           <span className="cs-corr-badge">
             <strong>r = {rDisplay}</strong> · {rStrength}
+            {rangeSpanText ? ` (${rangeSpanText})` : ''}
           </span>
         </div>
         <div className="cs-chart-legend">
@@ -272,34 +379,55 @@ export function PriceCorrelation({
             Fear &amp; Greed <strong className="cs-accent-mint">{fngNow.value} · {fngNow.label}</strong>
           </span>
           <span className="cs-live-sub-pill">
-            12M Hacks <strong className="cs-accent-pink">{formatUsdCompact(hacks12m)}</strong>
+            {hacksPillLabel}{' '}
+            <strong className="cs-accent-pink">{formatUsdCompact(hacksInRangeUsd)}</strong>
           </span>
           <span className="cs-live-sub-pill">
-            Notable Actions <strong className="cs-accent-blue">{regulatoryActions.length} Tracked</strong>
+            Actions in Range <strong className="cs-accent-blue">{enfInRangeCount} Tracked</strong>
           </span>
         </div>
 
-        <div className="cs-layer-toggles" role="group" aria-label="Toggle Chart Signal Layers">
-          {[
-            { key: 'complaints', label: 'Complaints', color: '#566078' },
-            { key: 'sentiment', label: 'Fear & Greed', color: '#43dca4' },
-            { key: 'hacks', label: 'Hacks', color: '#ff7a9f' },
-            { key: 'enforcement', label: 'Enforcement', color: '#b2a8f0' },
-          ].map((l) => (
-            <button
-              key={l.key}
-              type="button"
-              className={`cs-layer-btn${activeLayers[l.key] ? ' active' : ''}`}
-              onClick={() => toggleLayer(l.key)}
-            >
-              <span className="cs-layer-dot" style={{ background: l.color }} />
-              {l.label}
-            </button>
-          ))}
+        <div className="cs-chart-controls-right">
+          {/* Synchronized Chart Timeframe Adjuster */}
+          <div className="cs-segmented" role="group" aria-label="Chart Timeframe Adjuster">
+            {CHART_RANGES.map((r) => (
+              <button
+                key={r.value}
+                type="button"
+                aria-pressed={timeRange === r.value}
+                className={`cs-seg-btn${timeRange === r.value ? ' active' : ''}`}
+                onClick={() => {
+                  setHoveredIdx(null);
+                  onTimeRangeChange(r.value);
+                }}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="cs-layer-toggles" role="group" aria-label="Toggle Chart Signal Layers">
+            {[
+              { key: 'complaints', label: 'Complaints', color: '#566078' },
+              { key: 'sentiment', label: 'Fear & Greed', color: '#43dca4' },
+              { key: 'hacks', label: 'Hacks', color: '#ff7a9f' },
+              { key: 'enforcement', label: 'Enforcement', color: '#b2a8f0' },
+            ].map((l) => (
+              <button
+                key={l.key}
+                type="button"
+                className={`cs-layer-btn${activeLayers[l.key] ? ' active' : ''}`}
+                onClick={() => toggleLayer(l.key)}
+              >
+                <span className="cs-layer-dot" style={{ background: l.color }} />
+                {l.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Dedicated Non-Blocking Hover / Scrub Readout Bar (sits cleanly above the chart canvas) */}
+      {/* Dedicated Non-Blocking Hover / Scrub Readout Bar */}
       {activePoint && (
         <div
           className={`cs-scrub-bar${isScrubbing ? ' active' : ''}`}
@@ -307,7 +435,9 @@ export function PriceCorrelation({
           aria-live="polite"
         >
           <div className="cs-scrub-metrics">
-            <span className="cs-scrub-month">{activePoint.label}</span>
+            <span className="cs-scrub-month">
+              {activePoint.label}{activePoint.isPartial ? ' · MTD' : ''}
+            </span>
             <span className="cs-scrub-item">
               BTC <strong style={{ color: '#95b9e8' }}>${activePoint.btc.toLocaleString()}</strong>
             </span>
@@ -364,10 +494,10 @@ export function PriceCorrelation({
           role="img"
           aria-label="Multi-signal chart comparing BTC price against monthly consumer complaints, Fear and Greed sentiment, crypto hacks, and regulatory enforcement"
         >
-          <text x={padL - 10} y="13" textAnchor="end" fill="#666666" fontSize="10">
-            BTC Price
+          <text x={padL - 8} y="13" textAnchor="end" fill="#666666" fontSize={headerFontSize}>
+            BTC
           </text>
-          <text x={W - 4} y="13" textAnchor="end" fill="#666666" fontSize="10">
+          <text x={W - 4} y="13" textAnchor="end" fill="#666666" fontSize={headerFontSize}>
             Complaints
           </text>
 
@@ -376,7 +506,7 @@ export function PriceCorrelation({
             return (
               <g key={`btc-${val}`}>
                 <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#232323" strokeWidth="1" />
-                <text x={padL - 10} y={y + 4} textAnchor="end" fill="#888888" fontSize="11">
+                <text x={padL - 8} y={y + 3.5} textAnchor="end" fill="#888888" fontSize={axisFontSize}>
                   ${Math.round(val / 1000)}K
                 </text>
               </g>
@@ -388,11 +518,11 @@ export function PriceCorrelation({
             return (
               <text
                 key={`vol-${val}`}
-                x={W - padR + 10}
-                y={y + 4}
+                x={W - padR + 8}
+                y={y + 3.5}
                 textAnchor="start"
                 fill="#888888"
-                fontSize="11"
+                fontSize={axisFontSize}
               >
                 {val.toLocaleString()}
               </text>
@@ -408,8 +538,8 @@ export function PriceCorrelation({
               d={fngPath}
               fill="none"
               stroke="#43dca4"
-              strokeOpacity="0.65"
-              strokeWidth="1.5"
+              strokeOpacity="0.6"
+              strokeWidth="1.4"
               strokeDasharray="4 4"
               strokeLinecap="round"
             />
@@ -419,12 +549,13 @@ export function PriceCorrelation({
             series.map((d, i) => {
               if (!d.enf) return null;
               const h = 6 + d.enf * 5;
+              const w = series.length > 48 ? 4 : 6;
               return (
                 <rect
                   key={`enf-${d.month}`}
-                  x={xPos(i) - 3}
+                  x={xPos(i) - w / 2}
                   y={padT + plotH - h}
-                  width="6"
+                  width={w}
                   height={h}
                   rx="1.5"
                   fill="#b2a8f0"
@@ -446,8 +577,8 @@ export function PriceCorrelation({
 
           {activeLayers.hacks &&
             series.map((d, i) => {
-              if (d.hackUsd < 80_000_000) return null;
-              const r = d.hackUsd >= 200_000_000 ? 6 : 4.5;
+              if (d.hackUsd < hackDotThreshold) return null;
+              const r = d.hackUsd >= 400_000_000 ? 6 : d.hackUsd >= 200_000_000 ? 5 : 4;
               return (
                 <circle
                   key={`hack-${d.month}`}
@@ -457,26 +588,26 @@ export function PriceCorrelation({
                   fill="#ff7a9f"
                   fillOpacity="0.88"
                   stroke="#090809"
-                  strokeWidth="1.5"
+                  strokeWidth="1.4"
                 />
               );
             })}
 
           {/* Crisp non-blocking vertical crosshair + active point highlights */}
-          {hoveredIdx !== null && series[hoveredIdx] && (
+          {safeHoveredIdx !== null && series[safeHoveredIdx] && (
             <g pointerEvents="none">
               <line
-                x1={xPos(hoveredIdx)}
+                x1={xPos(safeHoveredIdx)}
                 y1={padT}
-                x2={xPos(hoveredIdx)}
+                x2={xPos(safeHoveredIdx)}
                 y2={padT + plotH}
                 stroke="#4a5266"
                 strokeWidth="1"
                 strokeDasharray="3 3"
               />
               <circle
-                cx={xPos(hoveredIdx)}
-                cy={yBtc(series[hoveredIdx].btc)}
+                cx={xPos(safeHoveredIdx)}
+                cy={yBtc(series[safeHoveredIdx].btc)}
                 r="5.5"
                 fill="#090809"
                 stroke="#95b9e8"
@@ -484,8 +615,8 @@ export function PriceCorrelation({
               />
               {activeLayers.complaints && (
                 <circle
-                  cx={xPos(hoveredIdx)}
-                  cy={yVol(series[hoveredIdx].vol)}
+                  cx={xPos(safeHoveredIdx)}
+                  cy={yVol(series[safeHoveredIdx].vol)}
                   r="4"
                   fill="#ffffff"
                   stroke="#090809"
@@ -494,8 +625,8 @@ export function PriceCorrelation({
               )}
               {activeLayers.sentiment && (
                 <circle
-                  cx={xPos(hoveredIdx)}
-                  cy={yFng(series[hoveredIdx].fng)}
+                  cx={xPos(safeHoveredIdx)}
+                  cy={yFng(series[safeHoveredIdx].fng)}
                   r="3.5"
                   fill="#43dca4"
                   stroke="#090809"
@@ -509,19 +640,20 @@ export function PriceCorrelation({
             const x = xPos(i);
             const y = yBtc(d.btc);
             const sliceW = series.length > 1 ? plotW / (series.length - 1) : plotW;
-            const isHovered = hoveredIdx === i;
+            const isHovered = safeHoveredIdx === i;
+            const tickText = getXAxisText(d, i);
             return (
               <g key={d.month}>
-                {shouldShowXLabel(i) && (
+                {tickText && (
                   <text
                     x={x}
-                    y={H - 10}
+                    y={H - 8}
                     textAnchor="middle"
                     fill={isHovered ? '#ffffff' : '#777777'}
                     fontWeight={isHovered ? '700' : '400'}
-                    fontSize="11"
+                    fontSize={axisFontSize}
                   >
-                    {d.label}
+                    {tickText}
                   </text>
                 )}
                 {d.catalyst && (
@@ -542,7 +674,7 @@ export function PriceCorrelation({
                 <rect
                   x={x - sliceW / 2}
                   y={padT}
-                  width={sliceW}
+                  width={Math.max(sliceW, 6)}
                   height={plotH}
                   fill="transparent"
                   style={{ cursor: 'crosshair' }}
@@ -561,7 +693,7 @@ export function PriceCorrelation({
             <button
               key={cat.event}
               type="button"
-              className={`cs-catalyst-chip${hoveredIdx === cat.idx ? ' active' : ''}`}
+              className={`cs-catalyst-chip${safeHoveredIdx === cat.idx ? ' active' : ''}`}
               onMouseEnter={() => setHoveredIdx(cat.idx)}
               onClick={() => setHoveredIdx(cat.idx)}
             >

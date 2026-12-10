@@ -115,18 +115,27 @@ export function calculateMetrics(complaints) {
   let trendPercent = 0;
 
   if (complaints.length > 0) {
-    const now = new Date();
-    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-    const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
+    let latestMs = 0;
+    for (const c of complaints) {
+      if (c.date_received) {
+        const ms = Date.parse(c.date_received);
+        if (ms > latestMs) latestMs = ms;
+      }
+    }
+    const refMs = latestMs || Date.now();
+    const thirtyDaysAgo = refMs - 30 * 24 * 60 * 60 * 1000;
+    const sixtyDaysAgo = refMs - 60 * 24 * 60 * 60 * 1000;
 
     const recentComplaints = complaints.filter(c => {
-      const date = new Date(c.date_received);
-      return date >= thirtyDaysAgo;
+      if (!c.date_received) return false;
+      const ms = Date.parse(c.date_received);
+      return ms >= thirtyDaysAgo;
     }).length;
 
     const previousComplaints = complaints.filter(c => {
-      const date = new Date(c.date_received);
-      return date >= sixtyDaysAgo && date < thirtyDaysAgo;
+      if (!c.date_received) return false;
+      const ms = Date.parse(c.date_received);
+      return ms >= sixtyDaysAgo && ms < thirtyDaysAgo;
     }).length;
 
     if (previousComplaints > 0) {

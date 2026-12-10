@@ -35,7 +35,7 @@ export default async function handler(req, res) {
   }
 
   const [fngRaw, hacksRaw, cbStatus, krakenStatus] = await Promise.all([
-    safeJson('https://api.alternative.me/fng/?limit=365&format=json'),
+    safeJson('https://api.alternative.me/fng/?limit=0&format=json', 6000),
     safeJson('https://api.llama.fi/hacks', 6000),
     safeJson('https://status.coinbase.com/api/v2/incidents.json'),
     safeJson('https://status.kraken.com/api/v2/incidents.json'),
