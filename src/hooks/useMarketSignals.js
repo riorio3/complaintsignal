@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const CACHE_KEY = 'complaintsignal_signals_v3';
+const CACHE_KEY = 'complaintsignal_signals_v4';
 const CACHE_TTL = 20 * 60 * 1000;
 
 // Full 2019-2026 grounded monthly fallback baselines (overwritten live by /api/signals)
@@ -90,9 +90,21 @@ const FALLBACK_SIGNALS = {
     '2026-11': { count: 2, totalUsd: 184_000_000, top: [{ name: 'Exchange & DeFi Exploits', amountUsd: 184_000_000, date: '2026-11-09', classification: 'Infrastructure', technique: 'Security Breach' }] },
   },
   totalHacks12mUsd: 1_420_000_000,
-  recentMajorHacks: [],
+    recentMajorHacks: [],
   recentOutages: [],
 };
+
+// Populate fallback recentMajorHacks directly from hackDetailsByMonth so offline/dev stays consistent
+FALLBACK_SIGNALS.recentMajorHacks = Object.entries(FALLBACK_SIGNALS.hackDetailsByMonth)
+  .flatMap(([month, entry]) =>
+    (entry.top || []).map((h) => ({
+      ...h,
+      month,
+      dateSec: Math.floor(Date.parse(`${h.date}T00:00:00Z`) / 1000) || 0,
+      source: h.source || null,
+    }))
+  )
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 function readCache() {
   try {

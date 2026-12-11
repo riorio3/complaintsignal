@@ -1,3 +1,20 @@
+const CFPB_FRAUD_ISSUES = new Set([
+  'Fraud or scam',
+  'Unauthorized transactions or other transaction problem',
+  'Identity theft protection or other monitoring services',
+]);
+
+/**
+ * Determine whether a complaint is fraud-related, preferring AI narrative
+ * classification when present and falling back to official CFPB fraud issues
+ * so newly synced filings stay accurate immediately.
+ */
+export function isFraudComplaint(complaint, aiClassifications = {}) {
+  const aiCat = aiClassifications[String(complaint.complaint_id)];
+  if (aiCat) return aiCat === 'fraud';
+  return CFPB_FRAUD_ISSUES.has(complaint.issue);
+}
+
 /**
  * Format an ISO date or timestamp string ("YYYY-MM-DD" or "YYYY-MM-DDTHH:mm:ss...")
  * strictly by its calendar date without local-timezone day shifting.

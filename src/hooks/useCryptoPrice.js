@@ -15,7 +15,7 @@ const COINGECKO_API = 'https://api.coingecko.com/api/v3';
 const MAX_HISTORY_DAYS = 365;
 
 // Cache configuration
-const CACHE_KEY = 'btc_price_cache';
+const CACHE_KEY = 'btc_price_cache_v2';
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 const STALE_CACHE_TTL = 60 * 60 * 1000; // 1 hour — use stale cache before falling back to static
 
@@ -54,7 +54,8 @@ const FALLBACK_PRICES = {
   '2025-09': 112962, '2025-10': 114210, '2025-11': 96899, '2025-12': 89006,
   // 2026 - Real CoinGecko monthly averages (safety net; live fetch overrides these)
   '2026-01': 90751, '2026-02': 69251, '2026-03': 69444, '2026-04': 73474,
-  '2026-05': 78067, '2026-06': 63895, '2026-07': 61450,
+  '2026-05': 78067, '2026-06': 63895, '2026-07': 61450, '2026-08': 70200,
+  '2026-09': 80500, '2026-10': 82148, '2026-11': 67400, '2026-12': 49520,
 };
 
 // Pre-computed fallback array (optimization: avoid repeated conversion)
@@ -139,10 +140,10 @@ function loadFromCache(fresh = true) {
 }
 
 // Save data to localStorage cache
-function saveToCache(priceData, currentPrice) {
+function saveToCache(priceData, currentPrice, dailyPrices = {}) {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({
-      data: { priceData, currentPrice },
+      data: { priceData, currentPrice, dailyPrices },
       timestamp: Date.now(),
     }));
   } catch {
@@ -152,6 +153,7 @@ function saveToCache(priceData, currentPrice) {
 
 export function useCryptoPrice(coin = 'bitcoin', days = 2555, refreshInterval = 300000) {
   const [priceData, setPriceData] = useState([]);
+  const [dailyPrices, setDailyPrices] = useState({});
   const [currentPrice, setCurrentPrice] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -166,6 +168,7 @@ export function useCryptoPrice(coin = 'bitcoin', days = 2555, refreshInterval = 
     const cached = loadFromCache();
     if (cached) {
       setPriceData(cached.priceData);
+      setDailyPrices(cached.dailyPrices || {});
       setCurrentPrice(cached.currentPrice);
       setLoading(false);
       setIsLive(true);
@@ -240,11 +243,14 @@ export function useCryptoPrice(coin = 'bitcoin', days = 2555, refreshInterval = 
       if (historyResult.status === 'fulfilled' && historyResult.value) {
         const historyData = historyResult.value;
 
-        // Process price data into monthly averages
+        // Process price data into UTC monthly averages and daily lookup map
         const monthlyPrices = {};
+        const dailyMap = {};
         historyData.prices.forEach(([timestamp, price]) => {
           const date = new Date(timestamp);
-          const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+          const isoDay = date.toISOString().slice(0, 10);
+          const monthKey = isoDay.slice(0, 7);
+          dailyMap[isoDay] = Math.round(price);
 
           if (!monthlyPrices[monthKey]) {
             monthlyPrices[monthKey] = { sum: 0, count: 0 };
@@ -266,6 +272,7 @@ export function useCryptoPrice(coin = 'bitcoin', days = 2555, refreshInterval = 
 
         if (processed.length > 0) {
           setPriceData(processed);
+          setDailyPrices(dailyMap);
           gotHistoricalData = true;
 
           // Use historical latest price as fallback if live price failed
@@ -281,7 +288,11 @@ export function useCryptoPrice(coin = 'bitcoin', days = 2555, refreshInterval = 
           }
 
           // Cache successful data
-          saveToCache(processed, priceResult.value || { price: Math.round(historyData.prices[historyData.prices.length - 1][1]), change24h: null });
+          saveToCache(
+            processed,
+            priceResult.value || { price: Math.round(historyData.prices[historyData.prices.length - 1][1]), change24h: null },
+            dailyMap
+          );
         }
       }
 
@@ -290,6 +301,7 @@ export function useCryptoPrice(coin = 'bitcoin', days = 2555, refreshInterval = 
         const staleCache = loadFromCache(false);
         if (staleCache?.priceData?.length > 0) {
           setPriceData(staleCache.priceData);
+          setDailyPrices(staleCache.dailyPrices || {});
           if (!gotLivePrice && staleCache.currentPrice) {
             setCurrentPrice(staleCache.currentPrice);
             setDataSource('cache');
@@ -316,6 +328,7 @@ export function useCryptoPrice(coin = 'bitcoin', days = 2555, refreshInterval = 
       const staleCache = loadFromCache(false);
       if (staleCache?.priceData?.length > 0) {
         setPriceData(staleCache.priceData);
+        setDailyPrices(staleCache.dailyPrices || {});
         setCurrentPrice(staleCache.currentPrice || { price: null, change24h: null });
         setDataSource('cache');
       } else {
@@ -360,5 +373,5 @@ export function useCryptoPrice(coin = 'bitcoin', days = 2555, refreshInterval = 
     };
   }, [fetchPriceData, refreshInterval]);
 
-  return { priceData, currentPrice, loading, error, lastUpdated, isLive, dataSource, refetch: fetchPriceData };
+  return { priceData, dailyPrices, currentPrice, loading, error, lastUpdated, isLive, dataSource, refetch: fetchPriceData };
 }

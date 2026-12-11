@@ -117,10 +117,26 @@ export default async function handler(req, res) {
       };
     }
 
-    recentMajorHacks = validHacks
-      .filter((h) => h.amountUsd >= 15_000_000)
+    // Combine recent significant hacks (>=$15M) and landmark mega-hacks (>=$150M since 2019)
+    // so both the latest exploits and historic market-moving hacks appear in the impact ledger
+    const recentTop = validHacks
+      .filter((h) => h.month >= '2019-01' && h.amountUsd >= 15_000_000)
       .sort((a, b) => b.dateSec - a.dateSec)
-      .slice(0, 8);
+      .slice(0, 18);
+    const largestTop = validHacks
+      .filter((h) => h.month >= '2019-01' && h.amountUsd >= 150_000_000)
+      .sort((a, b) => b.amountUsd - a.amountUsd)
+      .slice(0, 18);
+
+    const seenHackKeys = new Set();
+    recentMajorHacks = [...recentTop, ...largestTop]
+      .filter((h) => {
+        const key = `${h.name.toLowerCase()}|${h.date}`;
+        if (seenHackKeys.has(key)) return false;
+        seenHackKeys.add(key);
+        return true;
+      })
+      .sort((a, b) => b.dateSec - a.dateSec);
   }
 
   // 3. Process Exchange Statuspages (Coinbase + Kraken)

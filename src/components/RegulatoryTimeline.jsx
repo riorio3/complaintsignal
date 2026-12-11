@@ -33,6 +33,7 @@ function formatDate(dateStr) {
 export function RegulatoryTimeline() {
   const [activeTab, setActiveTab] = useState('enforcement');
   const [selectedAgency, setSelectedAgency] = useState('ALL');
+  const [enfLimit, setEnfLimit] = useState(6);
   const [newsLimit, setNewsLimit] = useState(9);
 
   const { news } = useRegulatoryNews(300000);
@@ -93,7 +94,7 @@ export function RegulatoryTimeline() {
             className={`cs-tab-btn${activeTab === 'enforcement' ? ' active' : ''}`}
             onClick={() => setActiveTab('enforcement')}
           >
-            Enforcement Actions
+            Enforcement Actions ({enforcementFeed.length})
           </button>
           <button
             type="button"
@@ -124,7 +125,10 @@ export function RegulatoryTimeline() {
                 key={ag}
                 type="button"
                 className={`cs-agency-pill${selectedAgency === ag ? ' active' : ''}`}
-                onClick={() => setSelectedAgency(ag)}
+                onClick={() => {
+                  setSelectedAgency(ag);
+                  setEnfLimit(6);
+                }}
               >
                 {ag === 'ALL' ? 'All Agencies' : ag}
               </button>
@@ -132,7 +136,7 @@ export function RegulatoryTimeline() {
           </div>
 
           <div className="cs-news-grid">
-            {filteredEnforcement.slice(0, 6).map((item, idx) => (
+            {filteredEnforcement.slice(0, enfLimit).map((item, idx) => (
               <article key={`${item.url || item.title}-${idx}`} className="cs-news-card">
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
@@ -160,6 +164,16 @@ export function RegulatoryTimeline() {
               </article>
             ))}
           </div>
+
+          {filteredEnforcement.length > enfLimit && (
+            <button
+              type="button"
+              className="cs-show-more-btn"
+              onClick={() => setEnfLimit((prev) => prev + 6)}
+            >
+              Show more ({(filteredEnforcement.length - enfLimit).toLocaleString()} remaining)
+            </button>
+          )}
         </div>
       )}
 

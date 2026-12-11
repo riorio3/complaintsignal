@@ -1146,11 +1146,12 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  min-height: 36px;
+  min-height: 38px;
 }
 
 .cs-corr-card-label {
   font-size: 12px;
+  line-height: 1.3;
   color: var(--ink-muted);
 }
 

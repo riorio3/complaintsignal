@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import aiClassifications from '../data/classifications.json';
 import { formatCompanyDisplay } from '../utils/companyNames';
-import { formatCalendarDate } from '../utils/dataProcessing';
+import { formatCalendarDate, isFraudComplaint } from '../utils/dataProcessing';
 
 const MODAL_PAGE_SIZE = 20;
 
@@ -52,7 +52,7 @@ export function CompanyComparison({ data, rawData = [] }) {
       let previousCount = 0;
 
       for (const c of complaints) {
-        if (aiClassifications[String(c.complaint_id)] === 'fraud') fraudCount += 1;
+        if (isFraudComplaint(c, aiClassifications)) fraudCount += 1;
         if (c.date_received) {
           const t = Date.parse(c.date_received);
           if (t >= thirtyAgo) recentCount += 1;

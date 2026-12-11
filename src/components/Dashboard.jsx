@@ -11,6 +11,7 @@ import {
   formatCalendarDate,
   getUtcMondayKey,
   formatWeekRange,
+  isFraudComplaint,
 } from '../utils/dataProcessing';
 import { getComplaintsWithNarratives } from '../utils/textAnalysis';
 import { formatCompanyDisplay } from '../utils/companyNames';
@@ -23,18 +24,6 @@ import StateHeatmap from './StateHeatmap';
 import { CompanyComparison } from './CompanyComparison';
 import { RegulatoryTimeline } from './RegulatoryTimeline';
 import { OpenDataStack } from './OpenDataStack';
-
-const CFPB_FRAUD_ISSUES = new Set([
-  'Fraud or scam',
-  'Unauthorized transactions or other transaction problem',
-  'Identity theft protection or other monitoring services',
-]);
-
-function isFraudComplaint(c) {
-  const aiCat = aiClassifications[String(c.complaint_id)];
-  if (aiCat) return aiCat === 'fraud';
-  return CFPB_FRAUD_ISSUES.has(c.issue);
-}
 
 function buildSparkPath(values) {
   if (!values || values.length < 2) return 'M2 26 L196 26';
@@ -85,7 +74,7 @@ export function Dashboard() {
   const lookupRef = useRef(null);
 
   const { data, loading, error, totalCount, dateRange } = useComplaints(filters);
-  const { priceData, currentPrice } = useCryptoPrice('bitcoin', 365, 300000);
+  const { priceData, dailyPrices, currentPrice } = useCryptoPrice('bitcoin', 365, 300000);
   const { signals } = useMarketSignals();
 
   // Single synchronized handler shared by Global Filters and BTC Chart Timeframe Adjuster
@@ -175,7 +164,7 @@ export function Dashboard() {
     if (!data || data.length === 0) return 0;
     let fraudCount = 0;
     for (const c of data) {
-      if (isFraudComplaint(c)) fraudCount += 1;
+      if (isFraudComplaint(c, aiClassifications)) fraudCount += 1;
     }
     return Math.round((fraudCount / data.length) * 100);
   }, [data]);
@@ -196,7 +185,7 @@ export function Dashboard() {
       }
       byMonth[mk].total += 1;
       if (c.timely === 'Yes') byMonth[mk].timely += 1;
-      if (isFraudComplaint(c)) byMonth[mk].fraud += 1;
+      if (isFraudComplaint(c, aiClassifications)) byMonth[mk].fraud += 1;
       if (c.complaint_what_happened && c.complaint_what_happened.length > 50) byMonth[mk].narr += 1;
     }
     const months = Object.keys(byMonth).sort().slice(-12);
@@ -488,7 +477,15 @@ export function Dashboard() {
           />
 
           {/* 3B. Correlation & Catalyst Impact Matrix */}
-          <CorrelationMatrix correlation={btcCorrelation} signals={signals} />
+          <CorrelationMatrix
+            correlation={btcCorrelation}
+            signals={signals}
+            rawData={data}
+            priceData={priceData}
+            dailyPrices={dailyPrices}
+            filters={filters}
+            latestDate={latestDate}
+          />
 
           {/* 4. Insights Grid — Issue Patterns & Geographic Hotspots */}
           <section className="cs-insights-grid" aria-label="Issue Patterns and Geographic Hotspots">

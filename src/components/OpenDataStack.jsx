@@ -1,7 +1,7 @@
 const OPEN_DATA_SOURCES = [
   {
     name: 'CFPB Complaint Database',
-    cadence: 'Weekly · JSON',
+    cadence: 'Daily · JSON',
     desc: 'Consumer complaints, narratives, response timelines, company tags, and US state volume.',
     endpoint: 'api.consumerfinance.gov/data/consumer-complaints',
   },
