@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect } from 'react';
 import aiClassifications from '../data/classifications.json';
 import { formatCompanyDisplay } from '../utils/companyNames';
+import { formatCalendarDate } from '../utils/dataProcessing';
 
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -281,11 +282,7 @@ export function IssueInsights({ data, onSummaryComputed }) {
               {displayedComplaints.map((c) => {
                 const { brand } = formatCompanyDisplay(c.company);
                 const dateStr = c.date_received
-                  ? new Date(c.date_received).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })
+                  ? formatCalendarDate(c.date_received)
                   : 'N/A';
                 return (
                   <div key={c.complaint_id} className="cs-complaint-item">

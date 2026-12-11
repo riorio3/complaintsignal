@@ -1895,6 +1895,37 @@ table.cs-leaderboard tbody tr:hover {
   color: var(--ink-muted);
 }
 
+.cs-modal-note {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-subtle);
+}
+
+.cs-week-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.cs-week-prelim-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(149, 185, 232, 0.1);
+  border: 1px solid rgba(149, 185, 232, 0.25);
+  color: var(--data-btc);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.cs-bar-prelim {
+  opacity: 0.55;
+}
+
 .cs-modal-close {
   background: var(--bg-chip);
   border: 1px solid var(--border-chip);

@@ -8,6 +8,9 @@ import {
   calculateMetrics,
   getUniqueIssues,
   getUniqueCompanies,
+  formatCalendarDate,
+  getUtcMondayKey,
+  formatWeekRange,
 } from '../utils/dataProcessing';
 import { getComplaintsWithNarratives } from '../utils/textAnalysis';
 import { formatCompanyDisplay } from '../utils/companyNames';
@@ -20,6 +23,18 @@ import StateHeatmap from './StateHeatmap';
 import { CompanyComparison } from './CompanyComparison';
 import { RegulatoryTimeline } from './RegulatoryTimeline';
 import { OpenDataStack } from './OpenDataStack';
+
+const CFPB_FRAUD_ISSUES = new Set([
+  'Fraud or scam',
+  'Unauthorized transactions or other transaction problem',
+  'Identity theft protection or other monitoring services',
+]);
+
+function isFraudComplaint(c) {
+  const aiCat = aiClassifications[String(c.complaint_id)];
+  if (aiCat) return aiCat === 'fraud';
+  return CFPB_FRAUD_ISSUES.has(c.issue);
+}
 
 function buildSparkPath(values) {
   if (!values || values.length < 2) return 'M2 26 L196 26';
@@ -131,17 +146,23 @@ export function Dashboard() {
   const weeklyHistory = useMemo(() => {
     const weeks = {};
     for (const c of data) {
-      if (!c.date_received) continue;
-      const date = new Date(c.date_received);
-      if (Number.isNaN(date.getTime())) continue;
-      const day = date.getDay();
-      const diff = date.getDate() - day + (day === 0 ? -6 : 1);
-      const monday = new Date(date.setDate(diff));
-      const weekKey = monday.toISOString().slice(0, 10);
+      const weekKey = getUtcMondayKey(c.date_received);
+      if (!weekKey) continue;
       weeks[weekKey] = (weeks[weekKey] || 0) + 1;
     }
     return Object.entries(weeks).sort((a, b) => b[0].localeCompare(a[0]));
   }, [data]);
+
+  const maxWeeklyCount = useMemo(
+    () => (weeklyHistory.length > 0 ? Math.max(...weeklyHistory.map(([, c]) => c), 1) : 1),
+    [weeklyHistory]
+  );
+
+  // Weeks starting within 18 days of the latest filing are still within CFPB's ~15-day publication lag
+  const latestDayMs = useMemo(() => {
+    const ymd = latestDate?.slice(0, 10);
+    return ymd ? Date.parse(`${ymd}T12:00:00Z`) : 0;
+  }, [latestDate]);
 
   const trendData = useMemo(() => groupByMonth(data), [data]);
   const companyData = useMemo(() => groupByCompany(data), [data]);
@@ -154,7 +175,7 @@ export function Dashboard() {
     if (!data || data.length === 0) return 0;
     let fraudCount = 0;
     for (const c of data) {
-      if (aiClassifications[String(c.complaint_id)] === 'fraud') fraudCount += 1;
+      if (isFraudComplaint(c)) fraudCount += 1;
     }
     return Math.round((fraudCount / data.length) * 100);
   }, [data]);
@@ -175,7 +196,7 @@ export function Dashboard() {
       }
       byMonth[mk].total += 1;
       if (c.timely === 'Yes') byMonth[mk].timely += 1;
-      if (aiClassifications[String(c.complaint_id)] === 'fraud') byMonth[mk].fraud += 1;
+      if (isFraudComplaint(c)) byMonth[mk].fraud += 1;
       if (c.complaint_what_happened && c.complaint_what_happened.length > 50) byMonth[mk].narr += 1;
     }
     const months = Object.keys(byMonth).sort().slice(-12);
@@ -223,8 +244,11 @@ export function Dashboard() {
   }
 
   const latestFormatted = latestDate
-    ? new Date(latestDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-    : 'weekly';
+    ? formatCalendarDate(latestDate, { month: 'short', day: 'numeric' })
+    : 'daily';
+  const latestFullFormatted = latestDate
+    ? formatCalendarDate(latestDate, { month: 'short', day: 'numeric', year: 'numeric' })
+    : null;
 
   const rText = btcCorrelation !== null ? `r = ${btcCorrelation.toFixed(2)}` : 'r = 0.69';
   const top2ShareText = issueSummary ? `${issueSummary.top2Share}%` : '68%';
@@ -263,8 +287,8 @@ export function Dashboard() {
           >
             <span className="cs-status-dot" aria-hidden="true" />
             <span>
-              <strong>{(loading ? totalCount : data.length).toLocaleString()}</strong> Complaints · Updated{' '}
-              {latestFormatted} (weekly)
+              <strong>{(loading ? totalCount : data.length).toLocaleString()}</strong> Complaints · Latest{' '}
+              {latestFormatted} (daily sync)
             </span>
           </button>
 
@@ -457,6 +481,7 @@ export function Dashboard() {
             currentPrice={currentPrice}
             signals={signals}
             filters={filters}
+            latestDate={latestDate}
             timeRange={timeRange}
             onTimeRangeChange={handleTimeRangeChange}
             onCorrelationComputed={setBtcCorrelation}
@@ -527,7 +552,11 @@ export function Dashboard() {
               <div>
                 <h3 id="historyModalTitle" className="cs-modal-title">Weekly Complaint History</h3>
                 <div className="cs-modal-sub">
-                  {weeklyHistory.length} weeks tracked · {data.length.toLocaleString()} total complaints
+                  {weeklyHistory.length} Mon–Sun weeks · {data.length.toLocaleString()} total complaints
+                  {latestFullFormatted ? ` · Latest filing ${latestFullFormatted}` : ''}
+                </div>
+                <div className="cs-modal-note">
+                  CFPB publishes new complaints after company review (~15-day lag), so the most recent 2–3 weeks remain preliminary and backfill daily.
                 </div>
               </div>
               <button
@@ -545,23 +574,26 @@ export function Dashboard() {
             <div className="cs-modal-body">
               <div className="cs-state-list">
                 {(historyExpanded ? weeklyHistory : weeklyHistory.slice(0, 18)).map(([week, count]) => {
-                  const maxWeek = Math.max(...weeklyHistory.map(([, c]) => c), 1);
-                  const pct = Math.round((count / maxWeek) * 100);
+                  const pct = Math.max(2, Math.round((count / maxWeeklyCount) * 100));
+                  const weekStartMs = Date.parse(`${week}T12:00:00Z`);
+                  const isPreliminary =
+                    latestDayMs > 0 && latestDayMs - weekStartMs < 18 * 24 * 60 * 60 * 1000;
                   return (
                     <div key={week}>
                       <div className="cs-state-row-head">
-                        <span>
-                          Week of{' '}
-                          {new Date(week).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
+                        <span className="cs-week-label">
+                          {formatWeekRange(week)}
+                          {isPreliminary && (
+                            <span className="cs-week-prelim-badge">CFPB lag</span>
+                          )}
                         </span>
                         <span>{count.toLocaleString()}</span>
                       </div>
                       <div className="cs-bar-track">
-                        <div className="cs-bar-fill-blue" style={{ width: `${pct}%` }} />
+                        <div
+                          className={`cs-bar-fill-blue${isPreliminary ? ' cs-bar-prelim' : ''}`}
+                          style={{ width: `${pct}%` }}
+                        />
                       </div>
                     </div>
                   );
@@ -600,7 +632,7 @@ export function Dashboard() {
                 </h3>
                 <div className="cs-modal-sub">
                   {searchedComplaint.date_received
-                    ? new Date(searchedComplaint.date_received).toLocaleDateString('en-US', {
+                    ? formatCalendarDate(searchedComplaint.date_received, {
                         year: 'numeric',
                         month: 'long',
                         day: 'numeric',

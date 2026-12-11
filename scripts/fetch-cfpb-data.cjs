@@ -16,11 +16,13 @@ const path = require('path');
 // Configuration
 const CONFIG = {
   API_BASE: 'https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/',
-  PAGE_SIZE: 100,
+  PAGE_SIZE: 500,
   OUTPUT_FILE: path.join(__dirname, '..', 'src', 'data', 'complaints.json'),
-  REQUEST_DELAY_MS: 500,
-  MAX_RETRIES: 3,
+  REQUEST_DELAY_MS: 250,
+  REQUEST_TIMEOUT_MS: 20000,
+  MAX_RETRIES: 4,
   RETRY_DELAY_MS: 2000,
+  LOOKBACK_DAYS: 45,
 };
 
 // Pure crypto companies — keep ALL complaints
@@ -101,16 +103,18 @@ function buildUrl(params = {}) {
   url.searchParams.set('size', CONFIG.PAGE_SIZE.toString());
   url.searchParams.set('sort', 'created_date_desc');
 
-  // Date filter for incremental fetching
+  // Date filters for incremental fetching or targeted backfills
   if (params.date_received_min) {
     url.searchParams.set('date_received_min', params.date_received_min);
   }
-
-  if (params.frm) {
-    url.searchParams.set('frm', params.frm.toString());
+  if (params.date_received_max) {
+    url.searchParams.set('date_received_max', params.date_received_max);
   }
+
   if (params.search_after) {
     url.searchParams.set('search_after', params.search_after);
+  } else if (params.frm) {
+    url.searchParams.set('frm', params.frm.toString());
   }
 
   return url.toString();
@@ -124,6 +128,7 @@ async function fetchPage(params = {}) {
       console.log(`  Fetching: frm=${params.frm || 0}, search_after=${params.search_after || 'none'}`);
 
       const response = await fetch(url, {
+        signal: AbortSignal.timeout(CONFIG.REQUEST_TIMEOUT_MS),
         headers: {
           'Accept': 'application/json',
           'User-Agent': 'CryptoComplaintsDashboard/1.0',
@@ -196,8 +201,10 @@ function loadExistingData() {
   }
 }
 
-async function fetchNewComplaints(dateMin) {
-  const mode = dateMin ? `incremental (since ${dateMin})` : 'full';
+async function fetchNewComplaints(dateMin, dateMax = null) {
+  const mode = dateMin
+    ? `incremental (since ${dateMin}${dateMax ? ` until ${dateMax}` : ''})`
+    : 'full';
   console.log(`Starting CFPB complaint data fetch (${mode})...\n`);
   console.log(`Target companies: ${CRYPTO_COMPANIES.length}`);
   console.log(`Page size: ${CONFIG.PAGE_SIZE}\n`);
@@ -215,6 +222,9 @@ async function fetchNewComplaints(dateMin) {
     const params = { frm };
     if (dateMin) {
       params.date_received_min = dateMin;
+    }
+    if (dateMax) {
+      params.date_received_max = dateMax;
     }
     if (searchAfter) {
       params.search_after = searchAfter;
@@ -274,16 +284,22 @@ async function main() {
       console.log(`Latest date in existing data: ${existing.latestDate}`);
     }
 
-    // Fetch new complaints (incremental if we have existing data)
-    // Use a date 7 days before the latest to catch any late-arriving complaints
-    let dateMin = null;
-    if (existing.latestDate) {
+    // Optional CLI overrides: --since=YYYY-MM-DD --until=YYYY-MM-DD
+    const sinceArg = process.argv.find((a) => a.startsWith('--since='));
+    const untilArg = process.argv.find((a) => a.startsWith('--until='));
+
+    // Fetch new and recently updated complaints (incremental if we have existing data).
+    // CFPB publishes complaints after company response or 15+ calendar days, so a 45-day
+    // lookback guarantees late-published complaints and narrative updates are never missed.
+    let dateMin = sinceArg ? sinceArg.slice('--since='.length) : null;
+    const dateMax = untilArg ? untilArg.slice('--until='.length) : null;
+    if (!dateMin && existing.latestDate) {
       const latest = new Date(existing.latestDate);
-      latest.setDate(latest.getDate() - 7);
+      latest.setUTCDate(latest.getUTCDate() - CONFIG.LOOKBACK_DAYS);
       dateMin = latest.toISOString().split('T')[0];
     }
 
-    const newHits = await fetchNewComplaints(dateMin);
+    const newHits = await fetchNewComplaints(dateMin, dateMax);
 
     if (existing.hits.length === 0 && newHits.length === 0) {
       console.error('\nERROR: Fetch returned 0 complaints - API may be down or query failed.');
@@ -298,14 +314,34 @@ async function main() {
       console.log(`Filtered out ${droppedCount} non-crypto complaints from mixed companies`);
     }
 
-    // Merge: deduplicate by _id
+    // Merge: deduplicate by _id and refresh existing records if CFPB updated responses/narratives
+    const indexById = new Map();
+    existing.hits.forEach((h, idx) => indexById.set(h._id, idx));
+
     let addedCount = 0;
+    let updatedCount = 0;
     for (const hit of filteredHits) {
-      if (!existing.ids.has(hit._id)) {
+      if (!indexById.has(hit._id)) {
+        indexById.set(hit._id, existing.hits.length);
         existing.hits.push(hit);
         existing.ids.add(hit._id);
         addedCount++;
+      } else {
+        const idx = indexById.get(hit._id);
+        const prev = existing.hits[idx]?._source || {};
+        const next = hit._source || {};
+        if (
+          prev.company_response !== next.company_response ||
+          prev.timely !== next.timely ||
+          (next.complaint_what_happened && !prev.complaint_what_happened)
+        ) {
+          existing.hits[idx] = hit;
+          updatedCount++;
+        }
       }
+    }
+    if (updatedCount > 0) {
+      console.log(`Refreshed ${updatedCount} existing complaints with updated responses/narratives`);
     }
 
     // Sort by date_received descending

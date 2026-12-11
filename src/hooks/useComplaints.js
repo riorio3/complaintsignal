@@ -46,12 +46,12 @@ export function useComplaints(filters = {}) {
       filtered = filtered.filter(c => c.issue === filters.issue);
     }
 
-    // Filter by date range
+    // Filter by calendar date range (inclusive on YYYY-MM-DD)
     if (filters.dateFrom) {
-      filtered = filtered.filter(c => c.date_received >= filters.dateFrom);
+      filtered = filtered.filter(c => (c.date_received || '').slice(0, 10) >= filters.dateFrom);
     }
     if (filters.dateTo) {
-      filtered = filtered.filter(c => c.date_received <= filters.dateTo);
+      filtered = filtered.filter(c => (c.date_received || '').slice(0, 10) <= filters.dateTo);
     }
 
     // Filter by state

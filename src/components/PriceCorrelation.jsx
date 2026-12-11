@@ -114,6 +114,7 @@ export function PriceCorrelation({
   currentPrice,
   signals,
   filters,
+  latestDate,
   timeRange,
   onTimeRangeChange,
   onCorrelationComputed,
@@ -224,13 +225,19 @@ export function PriceCorrelation({
       .filter((m) => m >= fromMonth && (!toMonth || m <= toMonth))
       .sort();
 
-    // Exclude partial final MTD month (< 25 complaints) from correlation math if we have enough full months
+    const latestYmd = latestDate ? String(latestDate).slice(0, 10) : '';
+    const isTrailingPartial = (m, idx, c) => {
+      if (idx !== displayMonths.length - 1 || displayMonths.length <= 4) return false;
+      if (latestYmd && latestYmd.startsWith(m) && Number(latestYmd.slice(8, 10)) < 25) return true;
+      return c > 0 && c < 25;
+    };
+
+    // Exclude partial final MTD month from correlation math if we have enough full months
     const overlapPairs = [];
     displayMonths.forEach((m, idx) => {
       const p = priceMap.get(m);
       const c = compMap.get(m);
-      const isPartialFinal = idx === displayMonths.length - 1 && c < 25 && displayMonths.length > 4;
-      if (p > 0 && c > 0 && !isPartialFinal) {
+      if (p > 0 && c > 0 && !isTrailingPartial(m, idx, c)) {
         overlapPairs.push([p, c]);
       }
     });
@@ -290,7 +297,7 @@ export function PriceCorrelation({
       const enf = enforcementItems.length;
       const monthEvents = eventsByMonth[mk] || [];
       const cat = catalystByMonth.get(mk) || null;
-      const isPartial = idx === displayMonths.length - 1 && vol > 0 && vol < 25 && displayMonths.length > 4;
+      const isPartial = isTrailingPartial(mk, idx, vol);
 
       hacksSum += hackUsd;
       enfSum += enf;
@@ -332,7 +339,7 @@ export function PriceCorrelation({
       hacksInRangeUsd: hacksSum,
       enfInRangeCount: enfSum,
     };
-  }, [trendData, priceData, signals, enforcementDetailsByMonth, eventsByMonth, filters?.dateFrom, filters?.dateTo]);
+  }, [trendData, priceData, signals, enforcementDetailsByMonth, eventsByMonth, filters?.dateFrom, filters?.dateTo, latestDate]);
 
   useEffect(() => {
     if (onCorrelationComputed) {

@@ -1,9 +1,9 @@
 name: Refresh CFPB Complaint Data
 
 on:
-  # Weekly refresh every Sunday at 6 AM UTC
+  # Daily refresh every day at 7 AM UTC (captures newly published CFPB filings + 60-day backfill)
   schedule:
-    - cron: '0 6 * * 0'
+    - cron: '0 7 * * *'
 
   # Manual trigger also available
   workflow_dispatch:

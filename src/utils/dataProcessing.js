@@ -1,7 +1,59 @@
-import { format, parseISO } from 'date-fns';
+/**
+ * Format an ISO date or timestamp string ("YYYY-MM-DD" or "YYYY-MM-DDTHH:mm:ss...")
+ * strictly by its calendar date without local-timezone day shifting.
+ */
+export function formatCalendarDate(dateStr, options = { month: 'short', day: 'numeric', year: 'numeric' }) {
+  const ymd = String(dateStr || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return 'N/A';
+  const dt = new Date(`${ymd}T12:00:00Z`);
+  if (Number.isNaN(dt.getTime())) return 'N/A';
+  return dt.toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
+}
 
 /**
- * Group complaints by month for trend chart
+ * Map any ISO date or timestamp string to its UTC Monday week key ("YYYY-MM-DD").
+ * Prevents timezone boundary splits between -05:00 and .000Z timestamps.
+ */
+export function getUtcMondayKey(dateStr) {
+  const ymd = String(dateStr || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
+  const [y, m, d] = ymd.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const day = dt.getUTCDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+  const diffToMonday = day === 0 ? -6 : 1 - day;
+  dt.setUTCDate(dt.getUTCDate() + diffToMonday);
+  return dt.toISOString().slice(0, 10);
+}
+
+/**
+ * Format a Monday week key ("YYYY-MM-DD") as a human-readable Mon–Sun date range
+ * (e.g. "Nov 30 – Dec 6, 2026").
+ */
+export function formatWeekRange(mondayKey) {
+  const ymd = String(mondayKey || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return mondayKey;
+  const [y, m, d] = ymd.split('-').map(Number);
+  const start = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  const end = new Date(Date.UTC(y, m - 1, d + 6, 12, 0, 0));
+  const sameYear = start.getUTCFullYear() === end.getUTCFullYear();
+  const sameMonth = sameYear && start.getUTCMonth() === end.getUTCMonth();
+
+  if (sameMonth) {
+    const startStr = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    return `${startStr} – ${end.getUTCDate()}, ${end.getUTCFullYear()}`;
+  }
+  if (sameYear) {
+    const startStr = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    const endStr = end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    return `${startStr} – ${endStr}`;
+  }
+  const startStr = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const endStr = end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  return `${startStr} – ${endStr}`;
+}
+
+/**
+ * Group complaints by calendar month ("YYYY-MM") without local-timezone day shifting.
  */
 export function groupByMonth(complaints) {
   const grouped = {};
@@ -10,7 +62,8 @@ export function groupByMonth(complaints) {
     const date = complaint.date_received;
     if (!date) return;
 
-    const monthKey = format(parseISO(date), 'yyyy-MM');
+    const monthKey = String(date).slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(monthKey)) return;
 
     if (!grouped[monthKey]) {
       grouped[monthKey] = 0;
@@ -22,7 +75,7 @@ export function groupByMonth(complaints) {
   return Object.entries(grouped)
     .map(([month, count]) => ({
       month,
-      label: format(parseISO(`${month}-01`), 'MMM yyyy'),
+      label: formatCalendarDate(`${month}-01`, { month: 'short', year: 'numeric' }),
       count,
     }))
     .sort((a, b) => a.month.localeCompare(b.month));

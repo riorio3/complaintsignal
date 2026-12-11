@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import aiClassifications from '../data/classifications.json';
 import { formatCompanyDisplay } from '../utils/companyNames';
+import { formatCalendarDate } from '../utils/dataProcessing';
 
 const MODAL_PAGE_SIZE = 20;
 
@@ -263,11 +264,7 @@ export function CompanyComparison({ data, rawData = [] }) {
 
               {selectedCompany.complaints.slice(0, visibleComplaints).map((c) => {
                 const dateStr = c.date_received
-                  ? new Date(c.date_received).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })
+                  ? formatCalendarDate(c.date_received)
                   : 'N/A';
                 return (
                   <div key={c.complaint_id} className="cs-complaint-item">
