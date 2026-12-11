@@ -68,6 +68,7 @@ export default async function handler(req, res) {
 
   // 2. Process DeFiLlama Hacks
   const hacksByMonth = {};
+  const hackDetailsByMonth = {};
   let totalHacks12mUsd = 0;
   let recentMajorHacks = [];
   if (Array.isArray(hacksRaw) && hacksRaw.length > 0) {
@@ -87,12 +88,33 @@ export default async function handler(req, res) {
         source: h.source || null,
       }));
 
+    const hackGroupsByMonth = {};
     for (const h of validHacks) {
       if (!h.month) continue;
       hacksByMonth[h.month] = (hacksByMonth[h.month] || 0) + h.amountUsd;
+      if (h.month >= '2019-01') {
+        if (!hackGroupsByMonth[h.month]) hackGroupsByMonth[h.month] = [];
+        hackGroupsByMonth[h.month].push(h);
+      }
       if (h.dateSec >= oneYearAgoSec) {
         totalHacks12mUsd += h.amountUsd;
       }
+    }
+
+    for (const [mk, list] of Object.entries(hackGroupsByMonth)) {
+      list.sort((a, b) => b.amountUsd - a.amountUsd);
+      hackDetailsByMonth[mk] = {
+        count: list.length,
+        totalUsd: Math.round(hacksByMonth[mk] || 0),
+        top: list.slice(0, 3).map((item) => ({
+          name: item.name,
+          amountUsd: Math.round(item.amountUsd),
+          date: item.date,
+          classification: item.classification,
+          technique: item.technique,
+          source: item.source,
+        })),
+      };
     }
 
     recentMajorHacks = validHacks
@@ -132,6 +154,7 @@ export default async function handler(req, res) {
     fearGreedCurrent,
     fearGreedByMonth,
     hacksByMonth,
+    hackDetailsByMonth,
     totalHacks12mUsd: Math.round(totalHacks12mUsd),
     recentMajorHacks,
     recentOutages,

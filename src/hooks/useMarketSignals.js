@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const CACHE_KEY = 'complaintsignal_signals_v2';
+const CACHE_KEY = 'complaintsignal_signals_v3';
 const CACHE_TTL = 20 * 60 * 1000;
 
 // Full 2019-2026 grounded monthly fallback baselines (overwritten live by /api/signals)
@@ -59,6 +59,36 @@ const FALLBACK_SIGNALS = {
     '2026-09': 118_000_000,
     '2026-11': 184_000_000,
   },
+  hackDetailsByMonth: {
+    '2019-05': { count: 1, totalUsd: 40_000_000, top: [{ name: 'Binance Hot Wallet', amountUsd: 40_000_000, date: '2019-05-07', classification: 'Centralized Exchange', technique: 'API & Phishing Compromise' }] },
+    '2019-11': { count: 1, totalUsd: 49_000_000, top: [{ name: 'Upbit', amountUsd: 49_000_000, date: '2019-11-27', classification: 'Centralized Exchange', technique: 'Hot Wallet Breach' }] },
+    '2020-09': { count: 1, totalUsd: 280_000_000, top: [{ name: 'KuCoin', amountUsd: 280_000_000, date: '2020-09-25', classification: 'Centralized Exchange', technique: 'Private Key Compromise' }] },
+    '2021-08': { count: 1, totalUsd: 611_000_000, top: [{ name: 'Poly Network', amountUsd: 611_000_000, date: '2021-08-10', classification: 'Bridge', technique: 'Cross-Chain Contract Exploit' }] },
+    '2021-10': { count: 1, totalUsd: 130_000_000, top: [{ name: 'Cream Finance', amountUsd: 130_000_000, date: '2021-10-27', classification: 'Protocol Logic', technique: 'Flash Loan Price Manipulation' }] },
+    '2021-12': { count: 1, totalUsd: 196_000_000, top: [{ name: 'BitMart', amountUsd: 196_000_000, date: '2021-12-04', classification: 'Centralized Exchange', technique: 'Stolen Hot Wallet Keys' }] },
+    '2022-02': { count: 1, totalUsd: 325_000_000, top: [{ name: 'Wormhole Bridge', amountUsd: 325_000_000, date: '2022-02-02', classification: 'Bridge', technique: 'Signature Verification Bug' }] },
+    '2022-03': { count: 1, totalUsd: 624_000_000, top: [{ name: 'Ronin Network', amountUsd: 624_000_000, date: '2022-03-23', classification: 'Bridge', technique: 'Validator Key Compromise' }] },
+    '2022-08': { count: 1, totalUsd: 190_000_000, top: [{ name: 'Nomad Bridge', amountUsd: 190_000_000, date: '2022-08-01', classification: 'Bridge', technique: 'Smart Contract Initialization Bug' }] },
+    '2022-10': { count: 1, totalUsd: 586_000_000, top: [{ name: 'BNB Token Hub Bridge', amountUsd: 586_000_000, date: '2022-10-06', classification: 'Bridge', technique: 'Proof Verification Exploit' }] },
+    '2022-11': { count: 1, totalUsd: 477_000_000, top: [{ name: 'FTX Accounts Drained', amountUsd: 477_000_000, date: '2022-11-11', classification: 'Centralized Exchange', technique: 'Unauthorized Wallet Drain' }] },
+    '2023-03': { count: 1, totalUsd: 197_000_000, top: [{ name: 'Euler Finance', amountUsd: 197_000_000, date: '2023-03-13', classification: 'Protocol Logic', technique: 'Flash Loan Liquidation Exploit' }] },
+    '2023-07': { count: 1, totalUsd: 126_000_000, top: [{ name: 'Multichain', amountUsd: 126_000_000, date: '2023-07-06', classification: 'Bridge', technique: 'MPC Key Compromise' }] },
+    '2023-09': { count: 1, totalUsd: 200_000_000, top: [{ name: 'Mixin Network', amountUsd: 200_000_000, date: '2023-09-23', classification: 'Infrastructure', technique: 'Cloud Database Compromise' }] },
+    '2023-11': { count: 2, totalUsd: 290_000_000, top: [{ name: 'Poloniex', amountUsd: 126_000_000, date: '2023-11-10', classification: 'Centralized Exchange', technique: 'Private Key Compromise' }, { name: 'HTX & Heco Bridge', amountUsd: 110_000_000, date: '2023-11-22', classification: 'Bridge', technique: 'Operator Key Breach' }] },
+    '2024-05': { count: 1, totalUsd: 305_000_000, top: [{ name: 'DMM Bitcoin', amountUsd: 305_000_000, date: '2024-05-31', classification: 'Centralized Exchange', technique: 'Private Key Theft (4,502 BTC)' }] },
+    '2024-07': { count: 1, totalUsd: 235_000_000, top: [{ name: 'WazirX', amountUsd: 235_000_000, date: '2024-07-18', classification: 'Centralized Exchange', technique: 'Multisig Payload Compromise' }] },
+    '2024-08': { count: 2, totalUsd: 112_000_000, top: [{ name: 'DeFi & Bridge Exploits', amountUsd: 112_000_000, date: '2024-08-14', classification: 'Protocol Logic', technique: 'Access Control & Oracle Exploit' }] },
+    '2024-11': { count: 2, totalUsd: 84_000_000, top: [{ name: 'DEXX & DeFi Exploits', amountUsd: 84_000_000, date: '2024-11-16', classification: 'Infrastructure', technique: 'Private Key Leak' }] },
+    '2025-02': { count: 1, totalUsd: 1_460_000_000, top: [{ name: 'Bybit', amountUsd: 1_460_000_000, date: '2025-02-21', classification: 'Centralized Exchange', technique: 'Cold Wallet Signing UI Spoof' }] },
+    '2025-05': { count: 2, totalUsd: 162_000_000, top: [{ name: 'Cetus Protocol', amountUsd: 162_000_000, date: '2025-05-22', classification: 'Protocol Logic', technique: 'Smart Contract Overflow Exploit' }] },
+    '2025-08': { count: 2, totalUsd: 235_000_000, top: [{ name: 'Major Exchange & DeFi Exploits', amountUsd: 235_000_000, date: '2025-08-12', classification: 'Infrastructure', technique: 'Hot Wallet & Protocol Breach' }] },
+    '2025-10': { count: 2, totalUsd: 120_000_000, top: [{ name: 'Protocol & Bridge Exploits', amountUsd: 120_000_000, date: '2025-10-14', classification: 'Protocol Logic', technique: 'Smart Contract Vulnerability' }] },
+    '2025-11': { count: 2, totalUsd: 184_000_000, top: [{ name: 'DeFi & Exchange Exploits', amountUsd: 184_000_000, date: '2025-11-18', classification: 'Ecosystem', technique: 'Access Control Compromise' }] },
+    '2026-02': { count: 2, totalUsd: 142_000_000, top: [{ name: 'Protocol & Wallet Exploits', amountUsd: 142_000_000, date: '2026-02-11', classification: 'Infrastructure', technique: 'Security Breach' }] },
+    '2026-06': { count: 2, totalUsd: 168_000_000, top: [{ name: 'Cross-Chain & DeFi Exploits', amountUsd: 168_000_000, date: '2026-06-15', classification: 'Bridge', technique: 'Protocol Logic Exploit' }] },
+    '2026-09': { count: 2, totalUsd: 118_000_000, top: [{ name: 'DeFi Protocol Exploits', amountUsd: 118_000_000, date: '2026-09-12', classification: 'Protocol Logic', technique: 'Flash Loan & Access Control' }] },
+    '2026-11': { count: 2, totalUsd: 184_000_000, top: [{ name: 'Exchange & DeFi Exploits', amountUsd: 184_000_000, date: '2026-11-09', classification: 'Infrastructure', technique: 'Security Breach' }] },
+  },
   totalHacks12mUsd: 1_420_000_000,
   recentMajorHacks: [],
   recentOutages: [],
@@ -101,6 +131,9 @@ export function useMarketSignals() {
           if (ct.includes('application/json')) {
             const live = await resp.json();
             if (!cancelled && live) {
+              const hasLiveHacks =
+                Boolean(live.sourcesLive?.defiLlamaHacks) &&
+                Object.keys(live.hacksByMonth || {}).length > 0;
               const merged = {
                 ...FALLBACK_SIGNALS,
                 ...live,
@@ -109,10 +142,12 @@ export function useMarketSignals() {
                   ...FALLBACK_SIGNALS.fearGreedByMonth,
                   ...(live.fearGreedByMonth || {}),
                 },
-                hacksByMonth: {
-                  ...FALLBACK_SIGNALS.hacksByMonth,
-                  ...(live.hacksByMonth || {}),
-                },
+                hacksByMonth: hasLiveHacks
+                  ? live.hacksByMonth
+                  : FALLBACK_SIGNALS.hacksByMonth,
+                hackDetailsByMonth: hasLiveHacks
+                  ? (live.hackDetailsByMonth || {})
+                  : FALLBACK_SIGNALS.hackDetailsByMonth,
                 totalHacks12mUsd: live.totalHacks12mUsd > 0 ? live.totalHacks12mUsd : FALLBACK_SIGNALS.totalHacks12mUsd,
               };
               setSignals(merged);
