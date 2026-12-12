@@ -1,5 +1,133 @@
 [
   {
+    "title": "Muneeb Ali Warns Scientists Won’t Share Crypto Flaws With BTC",
+    "description": "Stacks founder Muneeb Ali urges Bitcoin devs to upgrade security now, not wait for flaw proof.",
+    "date": "2026-12-12 19:30:00",
+    "url": "https://news.bitcoin.com/crypto-news/muneeb-ali-warns-scientists-wont-share-crypto-flaws-with-btc/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error",
+    "description": "Galaxy Digital's Alex Thorn highlighted the event, which occurred amid growing concerns over cryptographic security threats.",
+    "date": "2026-12-12 17:43:48",
+    "url": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "The SEC’s own restrictions could make blockchain stock trading more expensive",
+    "description": "Buying a share in an American public company has looked the same for decades: you open a brokerage account, place an order during weekday business hours, and wait a day for Wall Street's back-office s…",
+    "date": "2026-12-12 17:30:15",
+    "url": "https://cryptoslate.com/24-hour-stock-trading-hidden-costs/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
+    "description": "The attacker netted $5.19 million while Hylo collected $2.68 million in fees, leaving depositors facing a multimillion-dollar shortfall.",
+    "date": "2026-12-12 17:16:39",
+    "url": "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Solana’s Hylo Protocol Hit by $5.19M Flash-Loan Exploit",
+    "description": "Solana-based decentralized finance (DeFi) protocol Hylo suffered a flash-loan exploit on Friday, Dec. 11, resulting in the near-instant destruction of nearly 9.86 million hyUSD tokens, with the attack…",
+    "date": "2026-12-12 17:00:00",
+    "url": "https://news.bitcoin.com/security/solanas-hylo-protocol-hit-by-5-19m-flash-loan-exploit/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo",
+    "description": "Bamboo owned the assets it bought for users, leaving them as unsecured creditors after a service provider went bust.",
+    "date": "2026-12-12 16:55:48",
+    "url": "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds",
+    "description": "About 40 minutes after the attack began, the attacker's wallet posted an onchain message bragging about the exploit: \"gg no re see you on x.com.\"",
+    "date": "2026-12-12 16:12:33",
+    "url": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Two Bitcoin Lightning updates fix flaws that could put pending payments at risk of theft",
+    "description": "Eclair operators can upgrade with channels open, while apps and services that embed affected LDK code need to ship the patched library. Read the full story on CryptoSlate Understand the crypto stories…",
+    "date": "2026-12-12 14:30:29",
+    "url": "https://cryptoslate.com/two-bitcoin-lightning-updates-fix-flaws-that-could-put-pending-payments-at-risk-of-theft/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "Bitcoin’s Cryptographic Future Sparks Revolt Over Sidelining secp256k1",
+    "description": "Bitcoiners challenge proposals sidelining secp256k1 as Gregory Maxwell, James O’Beirne and others debate cryptographic migration.",
+    "date": "2026-12-12 14:15:00",
+    "url": "https://news.bitcoin.com/featured/bitcoins-cryptographic-future-sparks-revolt-over-sidelining-secp256k1/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+    "date": "2026-12-12 13:19:00",
+    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Trump Media Sends Another 150 BTC to Binance as Its Wallet Shrinks by 39%",
+    "description": "Trump Media moved another 150 BTC to Binance on Dec. 11, a week after an identical deposit. Its main wallet has shrunk about 39% since Dec. 3.",
+    "date": "2026-12-12 12:00:00",
+    "url": "https://news.bitcoin.com/crypto-news/trump-media-150-btc-binance-deposit-wallet-down-39-percent/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Arthur Hayes Doubles Down on 4 Altcoins, Saying Fed Has ‘Restarted Money Printing’",
+    "description": "Arthur Hayes doubled his bets on HYPE, UNI, ENA and ZEC after the Fed restarted $10B in bill buying. Lookonchain tracked $1.01M in buys.",
+    "date": "2026-12-12 10:00:00",
+    "url": "https://news.bitcoin.com/price-predictions/arthur-hayes-doubles-down-on-4-altcoins-saying-fed-has-restarted-money-printing/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Bitcoin holders sent 99,000 BTC to exchanges as ETFs bled billions, so who was buying?",
+    "description": "For much of the past two years, anyone trying to understand who was buying Bitcoin could start by looking at the data tracking the daily flows into US spot Bitcoin ETFs. The funds had become such an i…",
+    "date": "2026-12-12 08:30:52",
+    "url": "https://cryptoslate.com/bitcoin-99000-btc-exchange-inflows-etf-outflows-buyers/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "Gates Says AI Can Break Bitcoin’s Cryptography as Musk Feud Boils Over",
+    "description": "Bill Gates told CNBC AI can break Bitcoin's cryptography. Bitgo's Mike Belshe pushed back, and Elon Musk called Gates an \"evil liar.\"",
+    "date": "2026-12-12 08:00:00",
+    "url": "https://news.bitcoin.com/technology/bill-gates-bitcoin/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Ledger confirms Bitcoin app flaw, BitGo CEO on a Satoshi coin dump, and more",
+    "description": "In today's newsletter, Ledger confirms Bitcoin app flaw; BitGo CEO says bitcoin would recover 'pretty fast' from a Satoshi coin dump; and more.",
+    "date": "2026-12-12 05:40:00",
+    "url": "https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Bitcoin treasury firm sold £27.5 million in BTC and is now raising thousands to buy it back",
+    "description": "The 250-share MORE resale adds about £3,000 in annualized dividends at the current variable rate, equal to 13.9% of net proceeds. Read the full story on CryptoSlate Understand the crypto stories that…",
+    "date": "2026-12-12 01:50:03",
+    "url": "https://cryptoslate.com/bitcoin-treasury-firm-sold-27-5-million-in-btc-and-is-now-raising-thousands-to-buy-it-back/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
     "title": "A Dec. 31 rule change in the US Treasury market could reshape Bitcoin trading",
     "description": "",
     "date": "2026-12-11T23:30:24.000Z",
@@ -8,17 +136,9 @@
     "source": "CryptoSlate"
   },
   {
-    "title": "Here’s what happened in crypto today",
-    "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-    "date": "2026-12-11 21:57:21",
-    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
     "title": "US lawmaker moves to block CFTC’s prediction market framework",
-    "description": "",
-    "date": "2026-12-11T21:52:25.000Z",
+    "description": "Rep. Dina Titus is seeking to overturn the CFTC’s entire event contracts rule, arguing that it undermines state and tribal authority over sports betting.",
+    "date": "2026-12-11 21:52:25",
     "url": "https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -169,8 +289,8 @@
   },
   {
     "title": "Ledger says Bitcoin Taproot flaw was patched in November",
-    "description": "Ledger faces questions over its November security update after publicly acknowledging a Bitcoin Taproot vulnerability following reports of stolen funds.",
-    "date": "2026-12-11 11:52:08",
+    "description": "",
+    "date": "2026-12-11T11:52:08.000Z",
     "url": "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph"
@@ -313,8 +433,8 @@
   },
   {
     "title": "Doomberg Says Bitcoin Could Harden Itself Against Quantum Before Banks Do",
-    "description": "Bitcoin Magazine Doomberg Says Bitcoin Could Harden Itself Against Quantum Before Banks Do Doomberg said Thursday that bitcoin could harden against quantum threats before banks do, and called the Fed’…",
-    "date": "2026-12-10 21:03:11",
+    "description": "",
+    "date": "2026-12-10T21:03:11.000Z",
     "url": "https://bitcoinmagazine.com/news/doomberg-says-bitcoin-could-harden",
     "agency": "NEWS",
     "source": "Bitcoin Magazine"
@@ -953,8 +1073,8 @@
   },
   {
     "title": "SEC proposes broker-dealer overhaul to bring crypto, securities under one roof",
-    "description": "The US SEC’s proposed rules could make it easier for traditional financial firms to offer crypto services.",
-    "date": "2026-12-08 16:18:59",
+    "description": "",
+    "date": "2026-12-08T16:18:59.000Z",
     "url": "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -11230,197 +11350,5 @@
     "url": "https://cryptoslate.com/metaplanet-unveils-380-million-share-buyback-after-stock-crashes-nearly-90-from-peak/",
     "agency": "NEWS",
     "source": "CryptoSlate"
-  },
-  {
-    "title": "Kraken Parent Payward Wins Full Dubai License, Plans UAE Launch",
-    "description": "Bitcoin MagazineKraken Parent Payward Wins Full Dubai License, Plans UAE Launch Kraken currently has more than 100 licenses and registrations worldwide. This post Kraken Parent Payward Wins Full Dub…",
-    "date": "2026-10-13 22:52:10",
-    "url": "https://bitcoinmagazine.com/news/kraken-parent-payward-wins-full-dubai-license-plans-uae-launch",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Researchers Build First Working Post-Quantum Defense for Bitcoin’s Lightning Network",
-    "description": "Bitcoin MagazineResearchers Build First Working Post-Quantum Defense for Bitcoin’s Lightning Network Second-layer solutions like Lightning may also need protection from quantum computers. Here’s how…",
-    "date": "2026-10-13 22:49:07",
-    "url": "https://bitcoinmagazine.com/news/quantum-defense-for-bitcoins-lightning",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Lido DAO exposes token flaw and forces a budget review",
-    "description": "...",
-    "date": "2026-10-13T21:50:56.000Z",
-    "url": "https://cryptoslate.com/lido-dao-exposes-token-flaw-and-forces-a-budget-review/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Character.AI Files for Bankruptcy as Disney Bids $20 Million—And Users Get Grief Resources",
-    "description": "...",
-    "date": "2026-10-13T21:16:04.000Z",
-    "url": "https://decrypt.co/380894/character-ai-bankruptcy-disney-users-grief-resources",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Ledger’s crypto wallet implant scare triggers Trezor reseller crackdown as security fears spread",
-    "description": "Trezor is cutting authorized resellers after a hardware-implant attack against rival Ledger exposed vulnerabilities in cryptocurrency wallet distribution. In an Oct. 13 letter, Trezor Chief Commercia…",
-    "date": "2026-10-13 20:40:49",
-    "url": "https://cryptoslate.com/ledgers-crypto-wallet-implant-scare-triggers-trezor-reseller-crackdown-as-security-fears-spread/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Most tokenized stock trading on Solana, BNB Chain occurs outside US market hours",
-    "description": "Tokenized equities have reached nearly $3.3 billion in value as investors embrace round-the-clock access beyond Wall Street hours. ...",
-    "date": "2026-10-13 19:48:06",
-    "url": "https://cointelegraph.com/news/tokenized-stocks-after-hours-trading-solana-bnb-chain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "How the SEC’s lack of leadership could facilitate crypto rulemaking",
-    "description": "...",
-    "date": "2026-10-13T16:51:25.000Z",
-    "url": "https://cointelegraph.com/news/sec-leadership-facilitate-crypto-rulemaking?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph Regulation"
-  },
-  {
-    "title": "Strive Buys More Bitcoin, Crosses 30,000 BTC Mark ",
-    "description": "Bitcoin MagazineStrive Buys More Bitcoin, Crosses 30,000 BTC Mark The bitcoin treasury company is still the fifth biggest in the space. This post Strive Buys More Bitcoin, Crosses 30,000 BTC Mark ...",
-    "date": "2026-10-13 15:48:14",
-    "url": "https://bitcoinmagazine.com/news/strive-buys-more-bitcoin-to-hit-30000-btc",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Sky’s $4.4 billion liquidity disclosure shows why USDS cash-outs need a separate bank route",
-    "description": "Sky’s October 9 PSM disclosure highlights existing conversion liquidity, while borrowing and token migration need not bring matching new dollars into crypto. The post Sky’s $4.4 billion liquidity dis…",
-    "date": "2026-10-13 13:00:58",
-    "url": "https://cryptoslate.com/skys-4-4b-liquidity-disclosure-shows-why-stablecoin-supply-is-not-a-cash-ledger/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Russia clears Sberbank for crypto trading ahead of December launch",
-    "description": "...",
-    "date": "2026-10-13T12:22:24.000Z",
-    "url": "https://cointelegraph.com/news/sberbank-russia-crypto-trading-approval?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph Regulation"
-  },
-  {
-    "title": "UK High Court rules Chinese law governs claims over $5 billion in seized bitcoin",
-    "description": "A UK judge ruled Chinese law applies to victims' claims over 61,000 seized bitcoin, leaving ownership undecided....",
-    "date": "2026-10-13 11:38:19",
-    "url": "https://www.theblock.co/news/regulation/2026-10-13-uk-high-court-rules-chinese-law-governs-claims-over-5-billion-in-seized-bitcoin-418409",
-    "agency": "NEWS",
-    "source": "The Block"
-  },
-  {
-    "title": "UK Moves Closer to Keeping $5B Bitcoin Haul After High Court Ruling",
-    "description": "A judge ruled that Chinese law should govern fraud victims' claims to the 61,000 BTC seized from Zhimin Qian, in a blow to the claimants....",
-    "date": "2026-10-13 10:51:33",
-    "url": "https://decrypt.co/380818/uk-moves-closer-to-keeping-5b-bitcoin-haul-after-high-court-ruling",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Curacao Scraps Hacked Licensing Portal, Misses Its Own Update Deadline",
-    "description": "Curaçao’s gambling regulator says the online portal it uses to license offshore casinos will not return after the hack it disclosed in September. It aimed to give details of interim arrangements by O…",
-    "date": "2026-10-13 10:30:00",
-    "url": "https://news.bitcoin.com/igaming/curacao-scraps-hacked-licensing-portal-misses-its-own-update-deadline/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "South Korea clears way for courts to seize and sell Bitcoin for unpaid debts under new November rules",
-    "description": "The October 12 amendment standardizes court-led debt recovery, with separate procedures for exchange claims and directly held crypto. The post South Korea clears way for courts to seize and sell Bitc…",
-    "date": "2026-10-13 10:00:29",
-    "url": "https://cryptoslate.com/south-korea-clears-way-for-courts-to-seize-and-sell-bitcoin-for-unpaid-debts-under-new-november-rules/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Bitcoin hits $84K resistance as Korean tech rout deepens KOSPI losses",
-    "description": "Bitcoin’s liquidity kept BTC price below $84,000 amid a mounting South Korean tech and semiconductor stock sell-off. ...",
-    "date": "2026-10-13 09:42:00",
-    "url": "https://cointelegraph.com/markets/bitcoin-hits-84k-resistance-as-korea-tech-sell-off-sends-kospi-down-74?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Bitcoin Price Surges Past $83.5K as Kucoin and MEXC Go Dark in Korea",
-    "description": "South Korea has ordered domestic access blocks on 27 unregistered offshore crypto exchange websites, including Kucoin, MEXC and BingX, extending an earlier ban on their mobile apps to the web. What E…",
-    "date": "2026-10-13 09:30:46",
-    "url": "https://news.bitcoin.com/exchanges/south-korea-blocks-27-crypto-exchanges-kucoin-mexc/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "UK court ruling boosts government’s chances of keeping $5 billion in seized bitcoin",
-    "description": "The decision concerns 61,000 BTC seized by the Metropolitan Police in its investigation into Zhimin Qian, who pleaded guilty to defrauding thousands of people in China....",
-    "date": "2026-10-13 09:25:03",
-    "url": "https://www.coindesk.com/policy/2026/10/13/u-k-court-ruling-boosts-government-s-chances-of-keeping-gbp3-8-billion-seized-bitcoin",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Chinese fraud victims lose key court battle over 61,000 Bitcoin",
-    "description": "Chinese fraud victims seeking to recover 61,000 seized Bitcoin face a legal setback after a UK court ruled that Chinese law governs their claims. ...",
-    "date": "2026-10-13 09:03:06",
-    "url": "https://cointelegraph.com/news/uk-court-chinese-law-61k-bitcoin-fraud-victims?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "XRP Price at $1.37 Leaves Evernorth’s $214M XRP Buy 46% Underwater",
-    "description": "Evernorth named former Coinbase Asset Management co-CIO Hugo Jeandesboz to run its 473 million XRP treasury on debut day, and XRPN still closed at $16.91, 68% below its $53 high. The Hire Nobody Was…",
-    "date": "2026-10-13 08:30:11",
-    "url": "https://news.bitcoin.com/market-updates/evernorth-coinbase-veteran-cio-xrpn-68-below-peak/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Solana Treasury Firm SkyAI Plans $201M Share Buyback After SOL Sale",
-    "description": "SkyAI plans to buy back as much as 95% of its outstanding shares and warrants for $3 each, using cash and proceeds from selling solana. The move comes after the company sold roughly half its SOL trea…",
-    "date": "2026-10-13 05:30:06",
-    "url": "https://news.bitcoin.com/finance/solana-treasury-firm-skyai-plans-201m-share-buyback-after-sol-sale/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Once-largest Ethereum NFT marketplace Blur is shutting down after volumes collapse 99%",
-    "description": "Blur will close its website on Nov. 12 after monthly trading fell from about $1.43 billion at its 2023 peak to under $7 million, ten days after sister project Blast announced its own shutdown....",
-    "date": "2026-10-13 04:43:18",
-    "url": "https://www.coindesk.com/tech/2026/10/13/once-largest-ethereum-nft-marketplace-blur-is-shutting-down-after-volumes-collapse-99",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Parlays Push Kalshi Past $3.9 Billion in a Day, Twice in a Weekend",
-    "description": "Kalshi set back-to-back daily volume records over the weekend, at $3.91 billion on Saturday and $3.96 billion on Sunday. Parlay-style combos made up about 70% of both days, most of them long shots pr…",
-    "date": "2026-10-13 03:30:34",
-    "url": "https://news.bitcoin.com/igaming/parlays-push-kalshi-past-3-9-billion-in-a-day-twice-in-a-weekend/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Bybit Brings 1,000+ US Stocks and ETFs Into Crypto Trading Accounts",
-    "description": "Eligible Bybit users can now trade U.S. equities in the accounts they already use for cryptocurrency trading. The service connects stablecoin balances with underlying securities, extending the platfo…",
-    "date": "2026-10-13 02:30:45",
-    "url": "https://news.bitcoin.com/exchanges/bybit-brings-1000-us-stocks-and-etfs-into-crypto-trading-accounts/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Ripple’s RLUSD Gains Standard Chartered Custody on the XRP Ledger",
-    "description": "Eligible institutions can now safeguard Ripple’s RLUSD on the XRP Ledger through Standard Chartered’s digital asset custody service. The launch expands bank-based stablecoin infrastructure, with a pl…",
-    "date": "2026-10-13 01:30:02",
-    "url": "https://news.bitcoin.com/featured/ripples-rlusd-gains-standard-chartered-custody-on-the-xrp-ledger/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
   }
 ]
