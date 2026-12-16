@@ -1,19 +1,139 @@
 [
   {
+    "title": "Stablecoin Supply Lowest Level Since 2025",
+    "description": "Stay Calm and Hyperliquid on Hyperliquid volume contracted sharply after posting a record-high-volume week on November 30th, with more than $108 billion in volume. This week, the exchange processed 56…",
+    "date": "2026-12-16 16:45:04",
+    "url": "https://www.theblock.co/newsletters/data-and-insights/2026-12-16-stablecoin-supply-lowest-level-since-2025-455785",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Initia hit with $3.5 million exploit in third attack in less than two months",
+    "description": "Three exploits on Initia since late October have resulted in roughly $6.8 million in losses.",
+    "date": "2026-12-16 16:07:03",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-in-less-two-months-455821",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Securitize’s tokenized funds can now be used as DeFi collateral on Injective",
+    "description": "Securitize adds Neuberger's HINC, a AAA CLO fund, and Hamilton Lane's SCOPE to Injective, where the tokenized funds can be used as DeFi collateral.",
+    "date": "2026-12-16 14:00:00",
+    "url": "https://www.theblock.co/news/business/2026-12-16-securitize-injective-tokenized-funds-hinc-stac-scope-455710",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+    "date": "2026-12-16 13:44:09",
+    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Turkey makes first known arrests over promotion of crypto prediction markets",
+    "description": "Investigators examined 17 prediction markets handling $185.7 billion in global volume, blocking access to multiple related websites.",
+    "date": "2026-12-16 13:13:29",
+    "url": "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
+    "description": "A proposed classical algorithm offers no practical shortcut to recovering Bitcoin private keys but could challenge long-standing security assumptions.",
+    "date": "2026-12-16 13:05:34",
+    "url": "https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Ether's slump leaves Tether's USDT as crypto's second-largest token",
+    "description": "Your day-ahead look for Dec. 16, 2026",
+    "date": "2026-12-16 12:21:44",
+    "url": "https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "China's 10-year yield hits record low, and Bank of America flags recession risk",
+    "description": "China's 10-year yield has hit a record low, sharply diverging from elevated U.S. yields. But that's not necessarily positive for markets.",
+    "date": "2026-12-16 11:05:11",
+    "url": "https://www.coindesk.com/markets/2026/12/16/china-s-10-year-yield-hits-record-low-and-bank-of-america-flags-recession-risk",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "ZKsync votes to end mandatory tokenholder approval for protocol upgrades",
+    "description": "The proposal is part of a November governance overhaul that removed the ZKsync Guardians and transferred their veto powers to the ZKsync Foundation.",
+    "date": "2026-12-16 10:26:07",
+    "url": "https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Bitcoin got lower inflation and falling Treasury yields but buyers are still missing",
+    "description": "Bitcoin recovered before the US producer-price report, and stronger spot buying plus recurring ETF inflows would make a sustained rebound more convincing. Read the full story on CryptoSlate Understand…",
+    "date": "2026-12-16 10:00:09",
+    "url": "https://cryptoslate.com/bitcoin-got-lower-inflation-and-falling-treasury-yields-but-buyers-are-still-missing/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "Circle Sets Quantum Targets as Swiss Bank Tests Quantum-Safe Arc Transfers",
+    "description": "Taurus and Swissquote execute live post-quantum blockchain transactions as Circle targets March 31, 2027, to harden its critical cryptographic keys.",
+    "date": "2026-12-16 07:30:00",
+    "url": "https://news.bitcoin.com/stablecoins/circle-sets-quantum-targets-as-swiss-bank-tests-quantum-safe-arc-transfers/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Cypherpunk Adds 11,178 ZEC Ahead of Zcash’s Post-Quantum Upgrade",
+    "description": "Cypherpunk Technologies added more than 11,000 ZEC through mining and purchases in November, increasing its treasury to 349,261 ZEC.",
+    "date": "2026-12-16 06:30:00",
+    "url": "https://news.bitcoin.com/finance/cypherpunk-adds-11-178-zec-zcash-post-quantum-upgrade/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Bitcoin losses point to worst bear market since 2015, senators scrutinize WLFI’s bank charter, and more",
+    "description": "In today's newsletter, share of bitcoin supply held at a loss hits 11-year high; senators step up scrutiny of World Liberty Financial's bank charter; and more.",
+    "date": "2026-12-16 05:40:00",
+    "url": "https://www.theblock.co/newsletters/the-daily/2026-12-16-bitcoin-worst-bear-market-since-2015-senators-scrutinize-wlfis-bank-charter-more-crypto-news-455704",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Bitcoin Security Scare Calls for Two-Step Upgrade, Samson Mow Says",
+    "description": "Concerns about Bitcoin's cryptography have led JAN3 CEO Samson Mow to call for a two-step upgrade to the network's transaction signatures.",
+    "date": "2026-12-16 04:30:00",
+    "url": "https://news.bitcoin.com/security/bitcoin-security-scare-calls-for-two-step-upgrade-samson-mow-says/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "US court schedules Jan. 8 oral ruling on Tornado Cash developer Roman Storm’s motion for acquittal",
+    "description": "Last year, a jury convicted Storm of conspiracy to operate an unlicensed money-transmitting business, but failed to decide on other counts.",
+    "date": "2026-12-16 04:23:00",
+    "url": "https://www.theblock.co/news/regulation/2026-12-15-us-court-jan-8-oral-ruling-tornado-cash-roman-storm-455725",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Tether has frozen $7.2 billion in USDT but how much has reached victims?",
+    "description": "Akira seizure records and a separate Maine fraud case show how far authorities got from taking custody of USDT to arranging a return. Read the full story on CryptoSlate Understand the crypto stories t…",
+    "date": "2026-12-16 03:30:51",
+    "url": "https://cryptoslate.com/tether-has-frozen-7-2-billion-in-usdt-but-how-much-has-reached-victims/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
     "title": "Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe",
     "description": "▶ Bitcoin Magazine Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe Yale cryptographer and Espresso Systems CEO Ben Fisch reveals how to make Bitcoin quantum-safe today by addin…",
     "date": "2026-12-15 23:00:52",
     "url": "https://bitcoinmagazine.com/videos/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe",
     "agency": "NEWS",
     "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Here’s what happened in crypto today",
-    "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-    "date": "2026-12-15 22:31:49",
-    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
   },
   {
     "title": "SEC Staff Opens Door to $16T ETF Market Moving Onchain With WisdomTree Letter",
@@ -841,8 +961,8 @@
   },
   {
     "title": "US lawmaker moves to block CFTC’s prediction market framework",
-    "description": "Rep. Dina Titus is seeking to overturn the CFTC’s entire event contracts rule, arguing that it undermines state and tribal authority over sports betting.",
-    "date": "2026-12-11 21:52:25",
+    "description": "",
+    "date": "2026-12-11T21:52:25.000Z",
     "url": "https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -11174,61 +11294,5 @@
     "url": "https://cryptoslate.com/who-handled-your-wallet-before-you-did/",
     "agency": "NEWS",
     "source": "CryptoSlate"
-  },
-  {
-    "title": "Goldman, Wells Fargo, Morgan Stanley see tokenization as a growth play, not a threat",
-    "description": "The largest banks in the world are eyeing new trading opportunities, speeding up payments and a role for advisers as tokenization takes root in Wall Street....",
-    "date": "2026-10-17 17:00:00",
-    "url": "https://www.coindesk.com/business/2026/10/17/goldman-wells-fargo-morgan-stanley-see-tokenization-as-a-growth-play-not-a-threat",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Polygon sees Coinme acquisition as entry to payments sector dominated by Visa, Stripe",
-    "description": "...",
-    "date": "2026-10-17T14:00:00.000Z",
-    "url": "https://www.coindesk.com/business/2026/10/17/polygon-sees-coinme-acquisition-as-entry-to-payments-sector-dominated-by-visa-stripe",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Banks could slow stablecoin growth by paying savers more, BIS paper finds",
-    "description": "...",
-    "date": "2026-10-17T12:00:00.000Z",
-    "url": "https://www.coindesk.com/business/2026/10/14/banks-could-slow-stablecoin-growth-by-paying-savers-more-bis-paper-finds",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Strategy Sinks Nearly 10% on MSCI News But Saylor Is Still $5B Up",
-    "description": "Strategy shares lost 9.6% on Friday in the first full session after MSCI’s index ruling, even though the company’s 848,250 bitcoin still sit about $5 billion above cost. The Breakdown MSCI announced…",
-    "date": "2026-10-17 07:30:22",
-    "url": "https://news.bitcoin.com/market-updates/strategy-mstr-falls-msci-ruling-saylor-bitcoin-5b-profit/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "A North Carolina Woman Won $100,000 on a Scratch-Off. Then She Won It Again on the Exact Same Game",
-    "description": "LuAnn Chico of Lexington, North Carolina, has won a $100,000 prize twice on the same $20 scratch-off game, Ruby Red 7’s, the North Carolina Education Lottery said. She claimed the second $100,000 win…",
-    "date": "2026-10-17 05:30:28",
-    "url": "https://news.bitcoin.com/featured/a-north-carolina-woman-won-100000-on-a-scratch-off-then-she-won-it-again-on-the-exact-same-game-49201/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Cardano shifts $26M to USDCx as bridge controls freeze payouts",
-    "description": "Converted Intersect-administered budgets reduce ADA exposure, while milestone release and stablecoin cash-out conditions still govern access to usable money. Read the full story on CryptoSlate Unders…",
-    "date": "2026-10-17 05:00:24",
-    "url": "https://cryptoslate.com/cardano-shifts-26m-to-usdcx-as-bridge-controls-freeze-payouts/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Nine Blockchain Groups Unite as Quantum Threat Hangs Over Bitcoin",
-    "description": "A new coalition of nine blockchain organizations is tackling a problem that could eventually put roughly 6.4 million bitcoin at risk, including an estimated 1.1 million BTC associated with Satoshi Na…",
-    "date": "2026-10-17 03:50:13",
-    "url": "https://news.bitcoin.com/featured/nine-blockchain-groups-unite-as-quantum-threat-hangs-over-bitcoin/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
   }
 ]
