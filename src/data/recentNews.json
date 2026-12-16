@@ -1,11 +1,315 @@
 [
   {
+    "title": "Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe",
+    "description": "▶ Bitcoin Magazine Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe Yale cryptographer and Espresso Systems CEO Ben Fisch reveals how to make Bitcoin quantum-safe today by addin…",
+    "date": "2026-12-15 23:00:52",
+    "url": "https://bitcoinmagazine.com/videos/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+    "date": "2026-12-15 22:31:49",
+    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "SEC Staff Opens Door to $16T ETF Market Moving Onchain With WisdomTree Letter",
+    "description": "A landmark SEC staff no-action letter to WisdomTree could pave the way for the $16 trillion U.S. ETF industry to issue fund shares directly on blockchain networks.",
+    "date": "2026-12-15 22:30:00",
+    "url": "https://news.bitcoin.com/regulation-and-legal/sec-staff-opens-door-16t-etf-market-moving-onchain-wisdomtree-letter/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "DOJ charges alleged facilitator of multimillion-dollar crypto scam center in Myanmar",
+    "description": "The U.S. also sanctioned Laos Mobile for allegedly providing internet services to crypto scam centers.",
+    "date": "2026-12-15 21:56:53",
+    "url": "https://www.theblock.co/news/regulation/2026-12-15-doj-charges-alleged-facilitator-multimillion-dollar-crypto-scam-center-myanmar-455701",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "WisdomTree secures SEC relief for tokenized ETF shares",
+    "description": "The regulatory relief could open new trading and settlement channels for the $16 trillion US ETF industry without requiring issuers to create separate funds.",
+    "date": "2026-12-15 21:47:40",
+    "url": "https://cointelegraph.com/news/wisdomtree-gets-sec-no-action-letter-for-tokenized-etf-shares?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "U.S. CFTC weighs wider trading hours, hearing from crypto veterans in 24/7 action",
+    "description": "Experts at a roundtable on 24/7 derivatives trading suggested only a limited range of products is likely ready to join the digital assets sector in nonstop activity.",
+    "date": "2026-12-15 21:19:08",
+    "url": "https://www.coindesk.com/policy/2026/12/15/u-s-cftc-weighs-wider-trading-hours-hearing-from-crypto-veterans-in-24-7-action",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Crypto Hack Losses Hit Record $9.6 Billion in 2026, Led by Binance Heist: Certik",
+    "description": "The $6.39 billion Binance hack accounted for two-thirds of crypto security losses in 2026, but Certik found that the broader threat landscape worsened even without the record-breaking theft.",
+    "date": "2026-12-15 21:15:00",
+    "url": "https://news.bitcoin.com/security/crypto-hack-losses-hit-record-9-6-billion-2026-led-binance-heist-certik/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Aave proposal seeks to scale back token borrowing as risks outweigh revenue",
+    "description": "Risk adviser LlamaRisk wants to halt new borrowing of four tokens, including LINK and GNO, across several Aave markets to limit exposure to bad debt.",
+    "date": "2026-12-15 21:10:26",
+    "url": "https://cointelegraph.com/news/aave-proposal-scale-back-token-borrowing-risks-revenue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027",
+    "description": "▶ Bitcoin Magazine StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027 StoneX senior analyst Mark Palmer keeps his $435 Strategy (MSTR) price target intact despite A…",
+    "date": "2026-12-15 21:00:14",
+    "url": "https://bitcoinmagazine.com/videos/stonexs-mark-palmer-mstr-435-buy-rating-intact-sees-significant-rebound-in-2027",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Bank of England lays out final terms for sterling stablecoins",
+    "description": "Stablecoin issuers would gain access to central bank liquidity but face a $51.3 billion issuance cap and restrictions on income from reserves.",
+    "date": "2026-12-15 20:44:48",
+    "url": "https://cointelegraph.com/news/bank-of-england-final-rules-systemic-sterling-stablecoins?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "Nvidia Halts Shipments to China of AI Chips It Is Legally Allowed to Sell",
+    "description": "The chipmaker's retreat puts billions of dollars in potential sales in question, just days before Commerce Secretary Howard Lutnick faces lawmakers over Washington's handling of restrictions on advanc…",
+    "date": "2026-12-15 20:26:28",
+    "url": "https://decrypt.co/385210/nvidia-halts-shipments-china-ai-chips",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "Senators press OCC over World Liberty Financial bank charter after WLFI token fall",
+    "description": "The turbulence of President Donald Trump-backed World Liberty Financial’s token last month resurfaced Tuesday.",
+    "date": "2026-12-15 20:21:25",
+    "url": "https://www.theblock.co/news/regulation/2026-12-15-senators-press-occ-over-world-liberty-financial-bank-charter-after-wlfi-token-fall-455693",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Lyn Alden on Bitcoin &amp; AI Hacking’s Threat to Markets",
+    "description": "▶ Bitcoin Magazine Lyn Alden on Bitcoin &amp; AI Hacking’s Threat to Markets Lyn Alden, founder of Lyn Alden Investment Strategy, says the hacks on Bitcoin are still alleged, while Microsoft and other…",
+    "date": "2026-12-15 20:00:53",
+    "url": "https://bitcoinmagazine.com/videos/lyn-alden-on-bitcoin-ai-hackings-threat-to-markets",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Ethereum faces a potential $2 billion supply overhang as staking withdrawals surge nearly 40-fold",
+    "description": "More than four times as much ETH is waiting to leave staking as to enter, and the withdrawal sweep adds nearly six days after the exit wait. Read the full story on CryptoSlate Understand the crypto st…",
+    "date": "2026-12-15 19:40:16",
+    "url": "https://cryptoslate.com/ethereum-faces-a-potential-2-billion-supply-overhang-as-staking-withdrawals-surge-nearly-40-fold/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "Anthropic Stock Jumps as Claude Maker Secures $1.9 Billion Australian Data Center Deal",
+    "description": "Anthropic shares hit a fresh high after securing a 15-year lease in Sydney, as bullish Wall Street forecasts and growing computing demand fuel the AI company's post-IPO stock rally.",
+    "date": "2026-12-15 19:16:03",
+    "url": "https://decrypt.co/385193/anthropic-stock-jumps-claude-maker-australian-data-center-deal",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "Strategy Executive Admits STRC Overissuance as Bitcoin Losses Hit $26 Billion",
+    "description": "Strategy executive Chaitanya Jain admits STRC overissuance as bitcoin losses reach $26 billion and preferred stock obligations strain company finances.",
+    "date": "2026-12-15 18:54:10",
+    "url": "https://news.bitcoin.com/featured/strategy-executive-admits-strc-overissuance-bitcoin-losses-hit-26-billion/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "The SEC Just Cleared the Way for WisdomTree to Put ETF Shares Directly Onchain",
+    "description": "The first-of-its-kind no-action letter lets a single 1940 Act fund issue shares in both conventional and tokenized form, convertible one-for-one, with the token serving as the actual fund share.",
+    "date": "2026-12-15 18:46:03",
+    "url": "https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "US stablecoin rules could push Circle and SoFi toward Treasurys",
+    "description": "A new 40% reserve concentration limit could steer Circle toward higher-yielding Treasurys while eroding one of SoFi’s competitive advantages as a bank.",
+    "date": "2026-12-15 18:19:39",
+    "url": "https://cointelegraph.com/news/us-stablecoin-rules-could-push-circle-and-sofi-toward-treasurys?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "Saylor's Strategy Admits It Overissued STRC to Fuel Its Bitcoin Buying",
+    "description": "Head of investor relations CJ Jain said on a podcast that Strategy sold too much Stretch preferred stock during early-2026's enthusiasm, a rare admission of error from the Bitcoin treasury giant.",
+    "date": "2026-12-15 18:16:03",
+    "url": "https://decrypt.co/385190/saylos-strategy-admits-overissued-strc-fuel-bitcoin-buying",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "US producer prices fall less than expected as Bitcoin slides to $44K",
+    "description": "Bitcoin fell nearly 4% as US producer prices declined less than expected, keeping a January Fed rate hike in focus.",
+    "date": "2026-12-15 18:03:32",
+    "url": "https://cointelegraph.com/markets/us-producer-prices-fall-inflation-pressures-persist-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "WisdomTree gets SEC relief that could open $16 trillion ETF market for tokenization",
+    "description": "The SEC staff's no-action letter could provide a blueprint for other asset managers looking to issue blockchain-based shares within regulated ETFs.",
+    "date": "2026-12-15 17:43:48",
+    "url": "https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "SEC no-action letter opens the door for WisdomTree’s tokenized 500-company ETF",
+    "description": "On Tuesday, the SEC's Division of Corporation Finance said it would not recommend charges against WisdomTree for its operation of that ETF.",
+    "date": "2026-12-15 17:37:29",
+    "url": "https://www.theblock.co/news/regulation/2026-12-15-sec-no-action-letter-opens-door-wisdomtrees-tokenized-500-company-etf-455657",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "U.S. Senator Warren previews next year, grilling Trump banking chief over World Liberty",
+    "description": "In a hearing, Elizabeth Warren questioned the OCC chief over his agency's decision to give a banking charter to the president's crypto business.",
+    "date": "2026-12-15 17:35:46",
+    "url": "https://www.coindesk.com/policy/2026/12/15/u-s-senator-warren-previews-next-year-grilling-trump-banking-chief-over-world-liberty",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Bitcoin Price Battles to Hold $45K as Bulls Suffer $349 Million Liquidation Blow",
+    "description": "Bitcoin slides below $44,000 as December losses reach 26%, crypto liquidations hit $793 million, and Bitfinex warns of a potential drop to $39,000.",
+    "date": "2026-12-15 17:27:35",
+    "url": "https://news.bitcoin.com/market-updates/bitcoin-price-battles-hold-45k-bulls-suffer-349-million-liquidation-blow/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "US banks are pushing for stricter crypto leverage limits and even 4x may be too high",
+    "description": "The banking group also disputes a CFTC interpretation that could subject some fully paid Bitcoin trades to futures-style rules. Read the full story on CryptoSlate Understand the crypto stories that ma…",
+    "date": "2026-12-15 17:00:59",
+    "url": "https://cryptoslate.com/us-banks-are-pushing-for-stricter-crypto-leverage-limits-and-even-4x-may-be-too-high/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "Strategy (MSTR) Admits It Over-Issued STRC Preferred Stock as Buybacks Top $2.6 Billion",
+    "description": "Bitcoin Magazine Strategy (MSTR) Admits It Over-Issued STRC Preferred Stock as Buybacks Top $2.6 Billion Strategy’s head of investor relations said the company over-issued STRC from February to May, w…",
+    "date": "2026-12-15 16:30:00",
+    "url": "https://bitcoinmagazine.com/news/strategy-mstr-admits-it-over-issued-strc",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps",
+    "description": "The hardware wallet maker said a bias in how its OS generated random numbers could let attackers recover private keys from public signatures.",
+    "date": "2026-12-15 15:54:09",
+    "url": "https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "Bank of England keeps £40 billion cap in final UK stablecoin framework",
+    "description": "The Bank of England retained its £40 billion stablecoin issuance cap, alongside stringent reserve requirements and redemption obligations.",
+    "date": "2026-12-15 15:10:47",
+    "url": "https://www.theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System",
+    "description": "Bitcoin Magazine Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System Ledger published a technical report on the flaw that exposed Bitcoin Taproot keys, tracing it to a rand…",
+    "date": "2026-12-15 14:05:00",
+    "url": "https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
+    "description": "Even excluding Binance, losses rose by a third, CertiK said, as attackers targeted the signing systems and devices surrounding the code.",
+    "date": "2026-12-15 14:01:02",
+    "url": "https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "Treasury's financial surveillance dragnet just hit a wall",
+    "description": "Fighting crime is important, but sacrificing the principles that make this country great is not the way to do it, writes CATO Institute’s Nicholas Anthony.",
+    "date": "2026-12-15 14:00:00",
+    "url": "https://www.coindesk.com/opinion/2026/12/15/treasury-s-financial-surveillance-dragnet-just-hit-a-wall",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Ledger details randomness flaw affecting some Bitcoin Taproot users and multiple wallet apps in postmortem",
+    "description": "Ledger detailed the randomness flaw affecting certain crypto wallet apps that could allow attackers to recover private keys.",
+    "date": "2026-12-15 13:59:32",
+    "url": "https://www.theblock.co/news/business/2026-12-15-ledger-details-randomness-flaw-affecting-some-bitcoin-taproot-users-and-multiple-wallet-apps-in-postmortem-455465",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "RedStone, Securitize test post-quantum signatures for data from BlackRock’s BUIDL and other tokenized funds on Ethereum",
+    "description": "RedStone is testing post-quantum signatures for tokenized fund data on Ethereum, including BlackRock's BUIDL.",
+    "date": "2026-12-15 13:35:02",
+    "url": "https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Bitcoin Price Drops to $43,629 Overnight as Spot Bitcoin ETFs Shed $289 Million Monday",
+    "description": "Bitcoin Magazine Bitcoin Price Drops to $43,629 Overnight as Spot Bitcoin ETFs Shed $289 Million Monday The bitcoin price fell to $43,628.88 at 1:54 a.m. ET Tuesday, its lowest level since Dec. 5, bef…",
+    "date": "2026-12-15 12:49:34",
+    "url": "https://bitcoinmagazine.com/news/bitcoin-price-drops-to-43629-overnight",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Australia sold half its gold, and that makes bitcoin's future at central banks look shakier",
+    "description": "Your day-ahead look for Dec. 15, 2026",
+    "date": "2026-12-15 12:15:00",
+    "url": "https://www.coindesk.com/daybook-us/2026/12/15/australia-sold-half-its-gold-and-that-makes-bitcoin-s-future-at-central-banks-look-shakier",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Perpetuals targets perps trading losses with mandatory stop-loss contracts",
+    "description": "The company’s launch of barrier options in Europe comes amid increased regulatory scrutiny of leveraged crypto trading.",
+    "date": "2026-12-15 11:30:00",
+    "url": "https://cointelegraph.com/news/perpetuals-crypto-trading-losses-with-mandatory-stop-loss-contracts?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "EU regulator urges crypto users to avoid unauthorized providers",
+    "description": "The EU’s securities watchdog is advising crypto users to verify their providers’ MiCA authorization or risk losing access to regulatory protections.",
+    "date": "2026-12-15 10:57:55",
+    "url": "https://cointelegraph.com/news/esma-urge-avoid-unauthorized-providers-mica?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "Nvidia gives Amazon nearly a year to pay for AI chips as shares hit new lows",
+    "description": "Amazon and Meta secured longer payment terms as they develop alternatives to Nvidia’s chips and face pressure over rising AI spending.",
+    "date": "2026-12-15 10:21:44",
+    "url": "https://www.coindesk.com/markets/2026/12/15/nvidia-gives-amazon-nearly-a-year-to-pay-for-ai-chips-as-shares-hit-new-lows",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
     "title": "US states sue to block CFTC’s new prediction market rule",
     "description": "A coalition of 24 US states warns the CFTC’s rule could allow traditional sportsbooks to circumvent state gambling laws by shifting their offerings to prediction markets.",
     "date": "2026-12-15 01:43:07",
-    "url": "https://cointelegraph.com/news/coalition-of-24-us-states-sue-to-block-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "url": "https://cointelegraph.com/news/coalition-of-24-us-states-sue-to-block-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
-    "source": "Cointelegraph"
+    "source": "Cointelegraph Regulation"
   },
   {
     "title": "Strategy Spends $2 Billion on Buybacks, Over 5x Its Bitcoin Purchases",
@@ -17,8 +321,8 @@
   },
   {
     "title": "Etherscan confirms server exploitation as Ethereum users await answers on data exposure",
-    "description": "The Ethereum explorer said it began patching and rotating credentials, and its dashboard later listed the mainnet website and API as operational. Read the full story on CryptoSlate Understand the cryp…",
-    "date": "2026-12-15 00:40:37",
+    "description": "",
+    "date": "2026-12-15T00:40:37.000Z",
     "url": "https://cryptoslate.com/etherscan-confirms-server-exploitation-as-ethereum-users-await-answers-on-data-exposure/",
     "agency": "NEWS",
     "source": "CryptoSlate"
@@ -54,14 +358,6 @@
     "url": "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
     "agency": "NEWS",
     "source": "CoinDesk"
-  },
-  {
-    "title": "Here’s what happened in crypto today",
-    "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-    "date": "2026-12-14 22:52:54",
-    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
   },
   {
     "title": "Looksmaxxing Influencer Clavicular Was About to 'Unmask' Satoshi. Then He Wasn't.",
@@ -593,8 +889,8 @@
   },
   {
     "title": "Bitcoin would recover ‘pretty fast’ if hackers stole and dumped Satoshi’s coins, BitGo CEO says",
-    "description": "Mike Belshe argued that the long-term security of Bitcoin matters more than fighting over the what to do about Satoshi's holdings.",
-    "date": "2026-12-11 18:39:21",
+    "description": "",
+    "date": "2026-12-11T18:39:21.000Z",
     "url": "https://www.theblock.co/news/ecosystems/2026-12-11-bitgo-ceo-says-bitcoin-would-recover-pretty-fast-hackers-stole-dumped-satoshis-coins-454761",
     "agency": "NEWS",
     "source": "The Block"
@@ -753,8 +1049,8 @@
   },
   {
     "title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
-    "description": "Blockchain.com joins Luno and Quidax among the first crypto exchanges to secure full registration from Nigeria’s Securities and Exchange Commission.",
-    "date": "2026-12-11 10:02:35",
+    "description": "",
+    "date": "2026-12-11T10:02:35.000Z",
     "url": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -769,8 +1065,8 @@
   },
   {
     "title": "Washington state judge rules Coinbase staking is not a security",
-    "description": "A Washington judge set aside a proposed $4 million fine against Coinbase, ruling that its staking service does not constitute a securities offering.",
-    "date": "2026-12-11 09:14:53",
+    "description": "",
+    "date": "2026-12-11T09:14:53.000Z",
     "url": "https://cointelegraph.com/news/washington-judge-rules-coinbase-staking-service-not-securities?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -1113,8 +1409,8 @@
   },
   {
     "title": "Hong Kong passes crypto tax break, courting funds and family offices",
-    "description": "The legislation comes as Hong Kong’s single-family office sector has grown 25% in two years to an estimated 3,384 firms.",
-    "date": "2026-12-10 03:03:46",
+    "description": "",
+    "date": "2026-12-10T03:03:46.000Z",
     "url": "https://cointelegraph.com/news/hong-kong-passes-crypto-tax-break-courting-funds-and-family-offices?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -1137,8 +1433,8 @@
   },
   {
     "title": "Lummis says US regulators could use stalled CLARITY Act as regulatory blueprint",
-    "description": "Speaking at the Blockchain Association’s Policy Summit, the Wyoming senator said the bill could still guide federal rules on digital asset classification and disclosure.",
-    "date": "2026-12-09 20:54:53",
+    "description": "",
+    "date": "2026-12-09T20:54:53.000Z",
     "url": "https://cointelegraph.com/news/lummis-us-sec-cftc-stalled-clarity-act-regulatory-blueprint?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -10934,253 +11230,5 @@
     "url": "https://news.bitcoin.com/featured/nine-blockchain-groups-unite-as-quantum-threat-hangs-over-bitcoin/",
     "agency": "NEWS",
     "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Judge Refuses to Erase Gemini’s $5M Settlement Despite CFTC Reversal",
-    "description": "...",
-    "date": "2026-10-17T02:30:18.000Z",
-    "url": "https://news.bitcoin.com/regulation-and-legal/judge-refuses-to-erase-geminis-5m-settlement-despite-cftc-reversal/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Solana Apps Generate $193M in 30 Days Amid Real-World Assets Surge",
-    "description": "Solana generated $193.1 million in application revenue over the past 30 days, nearly twice Hyperliquid’s total, according to Castle Labs research. More importantly, the network’s growth is spreading…",
-    "date": "2026-10-17 01:30:03",
-    "url": "https://news.bitcoin.com/altcoins/solana-apps-generate-193m-30-days-rwas-surge-600/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Wall Street Veterans Unveil DeFi Platform for 77 TradFi Markets",
-    "description": "Decentralized perpetual futures exchange Deepsigma has launched a live paper-trading platform across 77 traditional financial markets, including U.S. equities, indexes, commodities, and Treasury yiel…",
-    "date": "2026-10-16 23:30:29",
-    "url": "https://news.bitcoin.com/finance/wall-street-veterans-unveil-defi-platform-77-tradfi-markets/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Cross River Bank links $2.4B RLUSD to core banking system",
-    "description": "The bank says fintechs can access dollar and RLUSD payments through one API, with availability limited to some US states. Read the full story on CryptoSlate Understand the crypto stories that matter…",
-    "date": "2026-10-16 22:30:17",
-    "url": "https://cryptoslate.com/cross-river-bank-links-2-4b-rlusd-to-core-banking-system/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Cardano governance hits a wall as treasury reaches 91% cap",
-    "description": "Thirty enacted withdrawals have used 457.4 million ADA of the 500 million allowance, which incoming funds and refunds do not replenish. Read the full story on CryptoSlate Understand the crypto storie…",
-    "date": "2026-10-16 21:10:02",
-    "url": "https://cryptoslate.com/cardano-has-42-6-million-ada-left-under-its-current-treasury-spending-limit/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Tesla Roadster Rocket Is the Cool 'Flying' Car You Can’t Have",
-    "description": "Tesla's new Roadster flips through the air, jumps a row of Teslas and lands on SpaceX thrusters. The Rocket version is invite only, not approved for public roads, and not due until 2028....",
-    "date": "2026-10-16 20:16:04",
-    "url": "https://decrypt.co/381184/tesla-roadster-rocket-cool-flying-car-you-cant-have",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "USDC processed $36 trillion in H1 transactions, but Circle kept just 7 cents of every revenue dollar",
-    "description": "Stablecoin issuer Circle spent 93% of its first-half revenue on distribution, operations, and investment as USDC processed more than $36 trillion in transactions. The stablecoin issuer generated abou…",
-    "date": "2026-10-16 19:50:21",
-    "url": "https://cryptoslate.com/usdc-processed-36-trillion-in-h1-transactions-but-circle-kept-just-7-cents-of-every-revenue-dollar/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "BFFS26 Denver: Joseph Kelly on Bitcoin Custody and Credit; Alan Lane on Banking Lessons",
-    "description": "...",
-    "date": "2026-10-16T19:44:29.000Z",
-    "url": "https://bitcoinmagazine.com/press-releases/bffs26-denver-joseph-kelly-on-bitcoin-custody-and-credit-alan-lane-on-banking-lessons",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Bitcoin Treasury Giant Strategy Faces Index Removal Under Finalized MSCI Rules",
-    "description": "...",
-    "date": "2026-10-16T18:16:04.000Z",
-    "url": "https://decrypt.co/381168/bitcoin-treasury-giant-strategy-faces-index-removal-under-finalized-msci-rules",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Stablecoin remittances cost 84% less than traditional transfers, report finds",
-    "description": "Borderless.xyz data shows major savings on cross-border business payments, with stablecoin transfers also settling faster than traditional international bank wires. ...",
-    "date": "2026-10-16 17:21:45",
-    "url": "https://cointelegraph.com/news/stablecoin-remittances-cost-savings-traditional-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "CFTC Wants to Drop Gemini’s $5M Settlement. A Judge Just Said No",
-    "description": "...",
-    "date": "2026-10-16T16:36:04.000Z",
-    "url": "https://decrypt.co/381149/cftc-wants-drop-gemini-5m-settlement-judge-said-no",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Deutsche Bank To Debut Bitcoin Custody Within Weeks: Report",
-    "description": "...",
-    "date": "2026-10-16T16:35:55.000Z",
-    "url": "https://bitcoinmagazine.com/news/deutsche-bank-will-debut-bitcoin-custody",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "MSCI To Move Forward With Proposal That Could Exclude Strategy From Index",
-    "description": "Bitcoin MagazineMSCI To Move Forward With Proposal That Could Exclude Strategy From Index MSCI has adopted new rules that could push Bitcoin treasury Strategy out of its global equity benchmarks. Th…",
-    "date": "2026-10-16 16:32:41",
-    "url": "https://bitcoinmagazine.com/news/msci-could-exclude-strategy-from-index",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "MSCI’s new rules could squeeze Strategy’s Bitcoin buying machine",
-    "description": "MSCI approved rules threatening Strategy's index membership as its shares trade nearly 69% below their peak. On Oct. 15, the global index provider announced that it would adopt a new methodology excl…",
-    "date": "2026-10-16 16:20:08",
-    "url": "https://cryptoslate.com/strategys-mstr-69-decline-exposes-a-bigger-danger-behind-mscis-2-8-billion-selling-threat/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Three Canadian Armed Forces Members Charged in Kidnapping of Crypto Exchange Owner",
-    "description": "...",
-    "date": "2026-10-16T15:43:58.000Z",
-    "url": "https://decrypt.co/381148/three-canadian-armed-forces-members-charged-in-kidnapping-of-crypto-exchange-owner",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Circle details USDC revenue split, says $819 million went to partners and costs in H1 2026",
-    "description": "Circle breaks down its USDC revenue: about $1.4 billion in H1 2026, $819 million to partners and transaction costs, $473 million reinvested....",
-    "date": "2026-10-16 14:58:29",
-    "url": "https://www.theblock.co/news/business/2026-10-16-circle-usdc-revenue-split-partners-418826",
-    "agency": "NEWS",
-    "source": "The Block"
-  },
-  {
-    "title": "Big Tech's AI auditors will only see what they're shown",
-    "description": "If the White House accord's audits are going to be worth anything, auditors should be able to choose what they test, writes Samuel Vance-Law, head of research at the Decentralization Research Center…",
-    "date": "2026-10-16 14:58:22",
-    "url": "https://www.coindesk.com/opinion/2026/10/16/big-tech-s-ai-auditors-will-only-see-what-they-re-shown",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Ledger’s early implant warnings deserved more action, Karpelès says",
-    "description": "Ledger was contacted about tampered hardware wallets risks months before its latest security crisis, with former Mt. Gox CEO Mark Karpelès questioning its response. ...",
-    "date": "2026-10-16 13:51:35",
-    "url": "https://cointelegraph.com/news/ledger-early-implant-warnings-mark-karpeles?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Deutsche Bank prepares German crypto custody launch, eyes Asia: Report",
-    "description": "...",
-    "date": "2026-10-16T13:33:40.000Z",
-    "url": "https://cointelegraph.com/news/deutsche-bank-crypto-custody-expansion-asia-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Math Professor Warns of Threat to Bitcoin from AI Pivot",
-    "description": "Bitcoin MagazineMath Professor Warns of Threat to Bitcoin from AI Pivot Could anyone actually break Bitcoin? Math professor Micah Warren applies game theory to explain why miner incentives and strong…",
-    "date": "2026-10-16 13:25:44",
-    "url": "https://bitcoinmagazine.com/videos/math-professor-warns-of-threat-to-bitcoin-from-ai-pivot",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Ripple opens Wall Street’s door to Hyperliquid’s $59 billion trading market",
-    "description": "...",
-    "date": "2026-10-16T11:00:56.000Z",
-    "url": "https://cryptoslate.com/ripple-opens-wall-streets-door-to-hyperliquids-59-billion-trading-market/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Circle targets 40 new markets as stablecoin demand grows globally",
-    "description": "The stablecoin issuer’s CEO Jerermy Allaire told Reuters demand for digital dollars is growing across Asia, Africa and Latin America as banks and payment firms....",
-    "date": "2026-10-16 10:54:35",
-    "url": "https://www.coindesk.com/business/2026/10/16/circle-targets-40-new-markets-as-stablecoin-demand-grows-globally",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "U.S. judge rejects Gemini’s appeal to void $5 million settlement despite CFTC backing",
-    "description": "...",
-    "date": "2026-10-16T09:36:21.000Z",
-    "url": "https://www.coindesk.com/policy/2026/10/16/u-s-judge-rejects-gemini-s-appeal-to-void-usd5-million-settlement-despite-cftc-backing",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Capital B reports $78M H1 loss driven by Bitcoin impairment charge",
-    "description": "Europe’s second-largest Bitcoin treasury raised $30 million and increased its Bitcoin holdings by 11% in the first half of 2026, despite reporting a $75 million Bitcoin impairment loss. ...",
-    "date": "2026-10-16 07:59:46",
-    "url": "https://cointelegraph.com/news/capital-b-78m-h1-loss-bitcoin-impairment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Judge rejects CFTC, Gemini bid to undo $5M settlement",
-    "description": "...",
-    "date": "2026-10-16T07:43:29.000Z",
-    "url": "https://cointelegraph.com/news/judge-rejects-cftc-gemini-5m-settlement-reversal?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph Regulation"
-  },
-  {
-    "title": "MSCI Just Put Saylor’s Strategy on the Road out of Its Global Indexes",
-    "description": "MSCI has adopted a rule that could push Strategy, the company holding 848,250 BTC, out of its flagship indexes after Nov. 30, and JPMorgan puts the possible forced selling at $2.8 billion. What Did M…",
-    "date": "2026-10-16 07:30:14",
-    "url": "https://news.bitcoin.com/crypto-news/msci-strategy-index-removal-rule-saylor/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "US federal judge denies joint Gemini-CFTC bid to undo $5 million settlement",
-    "description": "...",
-    "date": "2026-10-16T05:44:05.000Z",
-    "url": "https://www.theblock.co/news/regulation/2026-10-16-us-judge-denies-joint-gemini-cftc-bid-418775",
-    "agency": "NEWS",
-    "source": "The Block"
-  },
-  {
-    "title": "Steve Jobs Didn’t Become a Billionaire Thanks to Apple. He Got Rich From a Company He Bought From George Lucas",
-    "description": "...",
-    "date": "2026-10-16T05:30:50.000Z",
-    "url": "https://news.bitcoin.com/featured/steve-jobs-didnt-become-a-billionaire-thanks-to-apple-he-got-rich-from-a-company-he-bought-from-george-lucas-49201/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Balaji’s ‘Singapore of social media’ begins with a wave of bans",
-    "description": "...",
-    "date": "2026-10-16T05:16:11.000Z",
-    "url": "https://cointelegraph.com/news/balajis-singapore-of-social-media-begins-with-a-wave-of-bans?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Crypto market cap leaps $800B in Q3, but spot volume drops 14%",
-    "description": "CoinGecko’s Q3 2026 report shows spot turnover at its top 10 centralized exchanges fell 14.2%, while perpetual open interest ended September above $100 billion. Read the full story on CryptoSlate Und…",
-    "date": "2026-10-16 04:40:20",
-    "url": "https://cryptoslate.com/crypto-market-cap-leaps-800b-in-q3-but-spot-volume-drops-14/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "An OpenAI agent ran out of Ethereum funds, and took from a wallet it did not own",
-    "description": "The research model derived funded Sepolia addresses from public seed phrases, questioned whether using the money was ethical, then called the funds “effectively abandoned” and used them anyway....",
-    "date": "2026-10-16 04:29:19",
-    "url": "https://www.coindesk.com/tech/2026/10/16/an-openai-agent-ran-out-of-ethereum-funds-and-took-from-a-wallet-it-did-not-own",
-    "agency": "NEWS",
-    "source": "CoinDesk"
   }
 ]
