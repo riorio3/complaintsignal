@@ -1,11 +1,155 @@
 [
   {
+    "title": "Coinbase confirms exploit on Christmas, says user funds safe",
+    "description": "Coinbase said a deposit processing bug led to the theft of corporate cash but said the attackers did not gain access to its systems or customer accounts.",
+    "date": "2026-12-25 13:31:41",
+    "url": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Michael Saylor’s Bitcoin security prediction faces a billion-dollar question long before 2140",
+    "description": "",
+    "date": "2026-12-25T13:30:13.000Z",
+    "url": "https://cryptoslate.com/michael-saylors-bitcoin-security-prediction-faces-a-billion-dollar-question-long-before-2140/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
+    "description": "Customers can buy bitcoin and ether with rubles through Sberbank’s Android app and website, with transfers to outside wallets planned for early 2027.",
+    "date": "2026-12-25 12:30:00",
+    "url": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
+    "description": "Ripple expects quantum-resistant signatures to be ready for a validator vote by March 2027, with a full transition targeted for later that year.",
+    "date": "2026-12-25 11:30:00",
+    "url": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Bitcoin’s 5 Best Trading Days of 2026: Short Squeezes, Treasury Buybacks and Quantum Relief",
+    "description": "From massive short squeezes to easing quantum fears, here’s what fueled bitcoin’s five biggest single-day rallies during an otherwise brutal 2026.",
+    "date": "2026-12-25 11:00:00",
+    "url": "https://news.bitcoin.com/featured/bitcoins-5-best-trading-days-2026-short-squeezes-treasury-buybacks-quantum-relief/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "China moves to ban building, selling and even storing bitcoin mining machines",
+    "description": "Draft rules would classify manufacturing, storing and repairing mining machines as mining itself, raising questions for Chinese suppliers whose customers span the globe.",
+    "date": "2026-12-25 06:45:19",
+    "url": "https://www.coindesk.com/tech/2026/12/25/china-moves-to-ban-building-selling-and-even-storing-bitcoin-mining-machines",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+    "date": "2026-12-25 06:00:00",
+    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "6 of the biggest crypto security questions this year",
+    "description": "With over $9 billion in crypto stolen this year, we ask security experts the burning questions on holders’ minds heading into 2027.",
+    "date": "2026-12-25 01:49:00",
+    "url": "https://cointelegraph.com/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "70,725 Dormant Bitcoin Worth $3.3B Move in 12 Months as December Steals the Show",
+    "description": "Dormant bitcoin worth $3.32 billion moved over 12 months, with December 2026 accounting for nearly half of the recorded BTC volume.",
+    "date": "2026-12-25 01:30:00",
+    "url": "https://news.bitcoin.com/featured/70-725-dormant-bitcoin-worth-3-3b-move-in-12-months-as-december-steals-the-show/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Bitcoin’s $9.5 billion Christmas options expiry may be the wrong thing to worry about",
+    "description": "A six-asset study found the same median rise in 12-hour volatility on Fridays with larger and smaller shares of gamma expiring. Read the full story on CryptoSlate Understand the crypto stories that ma…",
+    "date": "2026-12-24 23:50:54",
+    "url": "https://cryptoslate.com/bitcoins-christmas-options-expiry-tops-9-billion-but-history-challenges-fears-of-a-volatility-spike/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "Crypto Stocks in 2026: The Year the Typical Crypto Stock Lost 59%",
+    "description": "Digital asset stocks suffered a brutal 2026 as 93% of tracked companies posted losses, treasury premiums evaporated, and bitcoin miners pivoted toward AI.",
+    "date": "2026-12-24 23:00:00",
+    "url": "https://news.bitcoin.com/featured/crypto-stocks-2026-year-typical-crypto-stock-lost-59-percent/",
+    "agency": "NEWS",
+    "source": "Bitcoin.com News"
+  },
+  {
+    "title": "AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan",
+    "description": "AI advances are pushing banks to upgrade their security systems years earlier than expected, according to Etherealize co-founder Danny Ryan.",
+    "date": "2026-12-24 18:00:00",
+    "url": "https://cointelegraph.com/magazine/ai-advances-banks-quantum-security-plans-2027-fast-track-danny-ryan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
+    "description": "A smart contract exploit involving Butter Network has drained an estimated $3.2 million from crypto wallets.",
+    "date": "2026-12-24 17:31:54",
+    "url": "https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "One Token Is a Third of Tokenized Commodities",
+    "description": "One Share, Two Formats SEC staff opened a path last week for the same security to exist as both a traditional share and a token, with investors free to switch between the two. The first letter came on…",
+    "date": "2026-12-24 17:00:00",
+    "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-24-one-token-third-of-tokenized-commodities-456598",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Evernode plans to shut down after hack and warns against buying EVR",
+    "description": "Evernode says changing its contracts takes more than five days, and fewer voters could help an attacker divert remaining EVR. Read the full story on CryptoSlate Understand the crypto stories that matt…",
+    "date": "2026-12-24 17:00:00",
+    "url": "https://cryptoslate.com/evernode-plans-to-shut-down-after-hack-and-warns-against-buying-evr/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
+    "title": "Decrypt's Top 10 WTF Moments in Crypto and Tech 2026",
+    "description": "From an international affair scandal that shook Wall Street to AI agents finding religion and a $43 billion Bitcoin giveaway, 2026 was anything but a normal year in tech.",
+    "date": "2026-12-24 16:01:02",
+    "url": "https://decrypt.co/385282/top-10-wtf-moments-crypto-tech-2026",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "Bitcoin miners could earn nearly 6% more BTC on the same power bill",
+    "description": "A second difficulty cut around Dec. 26 would give miners a better chance of winning the fixed 3.125 BTC subsidy. Read the full story on CryptoSlate Understand the crypto stories that matter and what t…",
+    "date": "2026-12-24 14:40:34",
+    "url": "https://cryptoslate.com/bitcoin-miners-could-earn-nearly-6-more-btc-on-the-same-power-bill/",
+    "agency": "NEWS",
+    "source": "CryptoSlate"
+  },
+  {
     "title": "Asia’s crypto regulation enters new phase of maturity in 2026 as stablecoins take center stage",
     "description": "Regulatory progress in major Asian markets helped pave the way for broader institutional adoption, experts said.",
     "date": "2026-12-24 14:01:02",
     "url": "https://www.theblock.co/news/regulation/2026-12-24-asias-crypto-regulation-enters-new-phase-of-maturity-in-2026-as-stablecoins-take-center-stage-455121",
     "agency": "NEWS",
     "source": "The Block"
+  },
+  {
+    "title": "Live updates: Bitcoin fails to reach $50,000 after earlier push",
+    "description": "Bitmine Chairman Tom Lee got grilled over his $188 million pay package after his company has, to date, lost about $11 billion on its ether bet.",
+    "date": "2026-12-24 13:17:43",
+    "url": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000",
+    "agency": "NEWS",
+    "source": "CoinDesk"
   },
   {
     "title": "Russia’s largest bank Sberbank rolls out crypto trading",
@@ -27,9 +171,9 @@
     "title": "US Treasury finalizes rules for state oversight of stablecoins",
     "description": "Eligible state-licensed stablecoin issuers can continue operating for up to 12 months while federal regulators review state regulatory frameworks.",
     "date": "2026-12-24 10:56:22",
-    "url": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "url": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
-    "source": "Cointelegraph"
+    "source": "Cointelegraph Regulation"
   },
   {
     "title": "Ripple brings forward XRP’s quantum security plans by a year",
@@ -62,14 +206,6 @@
     "url": "https://news.bitcoin.com/defi/uniswap-trades-690b-tops-all-crypto-exchanges-except-binance-2026/",
     "agency": "NEWS",
     "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Here’s what happened in crypto today",
-    "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-    "date": "2026-12-24 06:00:00",
-    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph Regulation"
   },
   {
     "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
@@ -289,8 +425,8 @@
   },
   {
     "title": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
-    "description": "US House leaders warned of heightened risks facing financial institutions amid accelerating AI development.",
-    "date": "2026-12-23 07:31:47",
+    "description": "",
+    "date": "2026-12-23T07:31:47.000Z",
     "url": "https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632",
     "agency": "NEWS",
     "source": "The Block"
@@ -369,8 +505,8 @@
   },
   {
     "title": "Nomad Exploiter Pleads Guilty to Laundering $2.89 Million, Including Wrapped Bitcoin",
-    "description": "Bitcoin Magazine Nomad Exploiter Pleads Guilty to Laundering $2.89 Million, Including Wrapped Bitcoin Gurevich pleaded guilty to three counts of money laundering tied to 103 WBTC and 300 WETH stolen f…",
-    "date": "2026-12-22 22:30:00",
+    "description": "",
+    "date": "2026-12-22T22:30:00.000Z",
     "url": "https://bitcoinmagazine.com/news/nomad-exploiter-pleads-guilty-laundering",
     "agency": "NEWS",
     "source": "Bitcoin Magazine"
@@ -393,8 +529,8 @@
   },
   {
     "title": "Stripe’s Bridge Wins Final OCC Approval for National Trust Bank to Issue Stablecoins",
-    "description": "Bitcoin Magazine Stripe’s Bridge Wins Final OCC Approval for National Trust Bank to Issue Stablecoins Bridge National Trust Bank won final approval from the OCC to issue dollar-backed stablecoins and…",
-    "date": "2026-12-22 20:24:03",
+    "description": "",
+    "date": "2026-12-22T20:24:03.000Z",
     "url": "https://bitcoinmagazine.com/news/stripes-bridge-wins-final-occ-approval-for-national-trust-bank-to-issue-stablecoins",
     "agency": "NEWS",
     "source": "Bitcoin Magazine"
@@ -609,8 +745,8 @@
   },
   {
     "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
-    "description": "A Delaware judge rejected Galaxy’s argument that BitGo’s financial statements failed to comply with SEC accounting guidance.",
-    "date": "2026-12-22 03:36:21",
+    "description": "",
+    "date": "2026-12-22T03:36:21.000Z",
     "url": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
     "agency": "NEWS",
     "source": "Cointelegraph Regulation"
@@ -11812,94 +11948,6 @@
     "description": "...",
     "date": "2026-10-26T15:45:51.000Z",
     "url": "https://www.coindesk.com/policy/2026/10/26/occ-calls-on-community-banks-to-enter-the-stablecoin-payments-market",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "PHP flaw shows AI ‘vulnerability apocalypse’ is on schedule: Immunefi CEO",
-    "description": "...",
-    "date": "2026-10-26T14:25:22.000Z",
-    "url": "https://cointelegraph.com/news/php-flaw-ai-vulnerability-apocalypse-immunefi-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Canada opens consultation on draft stablecoin rules, maintains ban on yields",
-    "description": "...",
-    "date": "2026-10-26T14:23:41.000Z",
-    "url": "https://www.coindesk.com/policy/2026/10/26/canada-opens-consultation-on-draft-stablecoin-rules-maintains-ban-on-yields",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Strive closes in on second-largest corporate bitcoin treasury with $511 million purchase",
-    "description": "...",
-    "date": "2026-10-26T13:19:08.000Z",
-    "url": "https://www.theblock.co/news/business/2026-10-26-strive-closes-in-second-largest-corporate-bitcoin-treasury-511-million-purchase-431729",
-    "agency": "NEWS",
-    "source": "The Block"
-  },
-  {
-    "title": "Bitcoin Treasury Analyst: MSTR, ASST & Metaplanet Digital Credit Outlook",
-    "description": "...",
-    "date": "2026-10-26T13:16:07.000Z",
-    "url": "https://bitcoinmagazine.com/videos/bitcoin-treasury-analyst-mstr-asst-metaplanet-digital-credit-outlook",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Bitcoin hacking challenge finally falls as researcher proves critical PHP flaw is exploitable",
-    "description": "...",
-    "date": "2026-10-26T12:30:03.000Z",
-    "url": "https://cryptoslate.com/bitcoin-hacking-challenge-finally-falls-as-researcher-proves-critical-php-flaw-is-exploitable/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Strive Buys 6,182 Bitcoin For $511 Million, Lines Up $1 Billion ATM To Buy More",
-    "description": "...",
-    "date": "2026-10-26T12:24:27.000Z",
-    "url": "https://bitcoinmagazine.com/news/strive-asst-buys-6182-bitcoin",
-    "agency": "NEWS",
-    "source": "Bitcoin Magazine"
-  },
-  {
-    "title": "Aviva Investors, Ripple launch tokenized share class of $29 billion sterling fund on XRP Ledger",
-    "description": "...",
-    "date": "2026-10-26T11:34:12.000Z",
-    "url": "https://www.theblock.co/news/business/2026-10-26-aviva-investors-ripple-tokenized-share-class-sterling-fund-xrp-ledger-431712",
-    "agency": "NEWS",
-    "source": "The Block"
-  },
-  {
-    "title": "Israel's Central Bank Rebukes Netanyahu Plan to Use Crypto to Dodge Sanctions",
-    "description": "...",
-    "date": "2026-10-26T11:34:08.000Z",
-    "url": "https://decrypt.co/381789/israels-central-bank-rebukes-netanyahu-plan-to-use-crypto-to-dodge-sanctions",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Securitize’s tokenized stock value halves as Circle widens lead",
-    "description": "...",
-    "date": "2026-10-26T10:25:01.000Z",
-    "url": "https://cointelegraph.com/markets/securitizes-tokenized-stock-circle-lead?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "A 10.8-Billion-Year-Old Radio Burst Is Pointing to a Surprising Home",
-    "description": "...",
-    "date": "2026-10-26T06:30:43.000Z",
-    "url": "https://news.bitcoin.com/technology/a-10-8-billion-year-old-radio-burst-is-pointing-to-a-surprising-home-49201/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Elon Musk issues a warning for 'AI neoclouds' as SpaceX borrows $40 billion for chips",
-    "description": "...",
-    "date": "2026-10-26T03:11:39.000Z",
-    "url": "https://www.coindesk.com/markets/2026/10/26/elon-musk-confirms-usd40-billion-spacex-debt-deal-for-ai-chips-warns-of-neocloud-shakeout",
     "agency": "NEWS",
     "source": "CoinDesk"
   }
