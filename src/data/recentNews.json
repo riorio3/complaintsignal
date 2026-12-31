@@ -1,5 +1,109 @@
 [
   {
+    "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+    "description": "",
+    "date": "2026-12-31T12:30:00.000Z",
+    "url": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
+    "description": "",
+    "date": "2026-12-30T22:31:02.000Z",
+    "url": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Trump signs law banning war, death bets on US prediction markets: Report",
+    "description": "",
+    "date": "2026-12-30T22:11:27.000Z",
+    "url": "https://cointelegraph.com/news/trump-signs-law-banning-war-death-bets-on-us-prediction-markets-report?utm_source=rss_feed&utm_medium=rss_tag_regulation&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph Regulation"
+  },
+  {
+    "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+    "description": "Bitcoin core developers added standalone secp256k1 to their proposed Waystone upgrade, making it essentially equivalent to the Hashtone proposal.",
+    "date": "2026-12-30 21:43:03",
+    "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Trump signs DEATH BETS Act, banning prediction market bets on war and assassination",
+    "description": "",
+    "date": "2026-12-30T19:13:50.000Z",
+    "url": "https://www.theblock.co/news/regulation/2026-12-30-trump-signs-death-bets-act-banning-prediction-market-bets-on-war-and-assassination-458058",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "SpaceX Stock Sinks After Musk’s Engineers Get Caught Secretly Using Claude to Train Grok",
+    "description": "",
+    "date": "2026-12-30T17:46:32.000Z",
+    "url": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "New York says new stablecoin regime meets GENIUS Act standards",
+    "description": "The state is seeking to certify its stablecoin issuer guidance as compliant with the federal law that's going into effect in 19 days.",
+    "date": "2026-12-30 16:47:55",
+    "url": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
+    "description": "",
+    "date": "2026-12-30T16:36:58.000Z",
+    "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing",
+    "description": "",
+    "date": "2026-12-30T16:16:26.000Z",
+    "url": "https://bitcoinmagazine.com/news/coinbase-coin-puts-christmas-exploit-loss",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
+    "description": "The exchange said customer assets were untouched, and the attacker rehearsed the exploit for months.",
+    "date": "2026-12-30 15:11:40",
+    "url": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
+    "title": "CFTC Chairman Michael Selig Vows to Appeal Stock Perpetuals Halt as Agency Faces Jan. 5 Deadline",
+    "description": "",
+    "date": "2026-12-30T15:00:00.000Z",
+    "url": "https://bitcoinmagazine.com/news/cftc-chairman-michael-selig-vows-to-appeal",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Satoshi’s estimated Bitcoin fortune exceeds public trackers by $1 billion, Coinbase director says",
+    "description": "",
+    "date": "2026-12-30T14:46:11.000Z",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-30-satoshis-estimated-bitcoin-fortune-exceeds-public-trackers-by-1-billion-coinbase-director-says-458033",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks",
+    "description": "",
+    "date": "2026-12-30T14:25:00.000Z",
+    "url": "https://bitcoinmagazine.com/news/south-koreas-fair-commission-naver-dunamu",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
     "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
     "description": "",
     "date": "2026-12-30T13:07:52.000Z",
@@ -8,12 +112,36 @@
     "source": "Cointelegraph Regulation"
   },
   {
+    "title": "Bittensor founder pledges to repay users after reported $36 million TAO hack",
+    "description": "Some 91,000 TAO has reportedly been recovered, while the attacker converted tokens moved across three blockchains into more than $12 million in ether.",
+    "date": "2026-12-30 13:01:01",
+    "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
+    "agency": "NEWS",
+    "source": "CoinDesk"
+  },
+  {
     "title": "South Korea blocks Naver’s $11.3 billion takeover of crypto exchange Upbit’s parent",
     "description": "Regulators cited potential unfair advantages in search visibility and control over the emerging won-denominated stablecoin market.",
     "date": "2026-12-30 10:15:47",
     "url": "https://www.coindesk.com/business/2026/12/30/south-korea-blocks-naver-s-usd11-3-billion-takeover-of-crypto-exchange-upbit-s-parent",
     "agency": "NEWS",
     "source": "CoinDesk"
+  },
+  {
+    "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+    "description": "",
+    "date": "2026-12-30T10:01:06.000Z",
+    "url": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
+    "description": "",
+    "date": "2026-12-30T09:01:02.000Z",
+    "url": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701",
+    "agency": "NEWS",
+    "source": "The Block"
   },
   {
     "title": "India names CoinSwitch in $5 billion crypto foreign exchange investigation",
@@ -40,6 +168,14 @@
     "source": "CoinDesk"
   },
   {
+    "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+    "description": "",
+    "date": "2026-12-30T03:58:16.000Z",
+    "url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
     "title": "Solana ETFs in 2026: From $1.91 Billion Peak to Year-End Slump",
     "description": "",
     "date": "2026-12-30T03:00:00.000Z",
@@ -56,12 +192,36 @@
     "source": "Cointelegraph Regulation"
   },
   {
+    "title": "Massachusetts judge holds firm, denies Kalshi’s bid to dismiss state’s sports betting lawsuit",
+    "description": "",
+    "date": "2026-12-30T01:07:39.000Z",
+    "url": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
     "title": "The Blockchain Saw the Bets. The Law Can’t Find the Crime Scene.",
     "description": "",
     "date": "2026-12-29T22:00:00.000Z",
     "url": "https://news.bitcoin.com/opinion-and-analysis/the-blockchain-saw-the-bets-the-law-cant-find-the-crime-scene/",
     "agency": "NEWS",
     "source": "Bitcoin.com News"
+  },
+  {
+    "title": "Solana lender Save to shut down after exploit, citing AI security risks",
+    "description": "",
+    "date": "2026-12-29T21:59:45.000Z",
+    "url": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
+    "description": "",
+    "date": "2026-12-29T21:36:03.000Z",
+    "url": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
+    "agency": "NEWS",
+    "source": "Decrypt"
   },
   {
     "title": "BRICS Bank Taps Blockchain to Power $35B Financing Roadmap",
@@ -72,12 +232,84 @@
     "source": "Bitcoin.com News"
   },
   {
+    "title": "Ethereum to pause attester slashing amid AI security concerns",
+    "description": "",
+    "date": "2026-12-29T20:35:54.000Z",
+    "url": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model",
+    "description": "",
+    "date": "2026-12-29T20:34:57.000Z",
+    "url": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets",
+    "description": "",
+    "date": "2026-12-29T20:08:10.000Z",
+    "url": "https://decrypt.co/385762/cftc-overstepped-approving-stock-perps-kalshi-coinbase",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
+    "title": "India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax",
+    "description": "",
+    "date": "2026-12-29T19:50:17.000Z",
+    "url": "https://bitcoinmagazine.com/news/indias-parliamentary-finance-committee-says-country-is-not-ready-for-comprehensive-crypto-regulation-urges-review-of-30-tax",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
+    "title": "Judge Halts Single-Stock Perpetuals at Coinbase (COIN), Kalshi and Bitnomial, Citing Investor Risks",
+    "description": "",
+    "date": "2026-12-29T19:43:55.000Z",
+    "url": "https://bitcoinmagazine.com/news/judge-halts-stock-perpetuals-at-coinbase",
+    "agency": "NEWS",
+    "source": "Bitcoin Magazine"
+  },
+  {
     "title": "Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial",
     "description": "A Wall Street group whose members include Cboe and Citadel Securities won a preliminary injunction after Kalshi recorded $10.75 billion in trading volume in November.",
     "date": "2026-12-29 19:11:41",
     "url": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
     "agency": "NEWS",
     "source": "CoinDesk"
+  },
+  {
+    "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
+    "description": "",
+    "date": "2026-12-29T18:54:26.000Z",
+    "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
+    "agency": "NEWS",
+    "source": "The Block"
+  },
+  {
+    "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+    "description": "",
+    "date": "2026-12-29T17:41:49.000Z",
+    "url": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
+    "description": "",
+    "date": "2026-12-29T16:52:31.000Z",
+    "url": "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "agency": "NEWS",
+    "source": "Cointelegraph"
+  },
+  {
+    "title": "Initia sunsets blockchain after losing $6.8 million in string of exploits, migrates token to Ethereum",
+    "description": "",
+    "date": "2026-12-29T16:17:58.000Z",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-29-initia-sunsets-blockchain-losing-6-8-million-string-exploits-migrates-token-ethereum-457994",
+    "agency": "NEWS",
+    "source": "The Block"
   },
   {
     "title": "Vietnam Grants SCEX Its First Crypto Exchange License as Domestic Investors Face Six-Month Deadline",
@@ -104,6 +336,14 @@
     "source": "Bitcoin Magazine"
   },
   {
+    "title": "Who Are Lazarus Group and TraderTraitor? Inside North Korea's Hacking Groups",
+    "description": "",
+    "date": "2026-12-29T12:01:04.000Z",
+    "url": "https://decrypt.co/resources/who-are-lazarus-group-and-tradertraitor-inside-north-koreas-hacking-groups",
+    "agency": "NEWS",
+    "source": "Decrypt"
+  },
+  {
     "title": "Putin signs law requiring crypto exchanges to withhold investor taxes",
     "description": "",
     "date": "2026-12-29T10:35:56.000Z",
@@ -126,6 +366,14 @@
     "url": "https://cryptoslate.com/vietnam-gives-crypto-investors-six-months-before-unlicensed-trading-could-trigger-fines/",
     "agency": "NEWS",
     "source": "CryptoSlate"
+  },
+  {
+    "title": "Putin signs law imposing up to five years in prison for illegal crypto mining",
+    "description": "",
+    "date": "2026-12-29T04:36:52.000Z",
+    "url": "https://www.theblock.co/news/regulation/2026-12-28-putin-signs-law-illegal-crypto-mining-457944",
+    "agency": "NEWS",
+    "source": "The Block"
   },
   {
     "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
@@ -11052,150 +11300,6 @@
     "description": "Bitcoin ETFs saw $643.2 million in outflows Friday, the first full trading session after the $6.4 billion Binance hack, ending October with roughly $516 million in net outflows....",
     "date": "2026-11-01 16:01:02",
     "url": "https://decrypt.co/382309/bitcoin-etf-investors-exits-record-binance-hack",
-    "agency": "NEWS",
-    "source": "Decrypt"
-  },
-  {
-    "title": "Zero-token withdrawals let a hacker drain 97 million CORE from Bitcoin staking platform b14g",
-    "description": "Bitcoin staking platform b14g suffered a $1.47 million exploit on Oct. 31, losing approximately 97 million CORE tokens. The attacker drained 91 staking positions in a single transaction by submitting…",
-    "date": "2026-11-01 13:20:52",
-    "url": "https://cryptoslate.com/zero-token-withdrawals-let-a-hacker-drain-97-million-core-from-bitcoin-staking-platform-b14g/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Does Your Noncustodial Crypto Business Need a Money Transmitter License?",
-    "description": "Law and Ledger is a news segment focusing on crypto legal news, brought to you by Kelman Law – A law firm focused on digital asset commerce. The opinion editorial below was written by Michael Handels…",
-    "date": "2026-11-01 12:30:16",
-    "url": "https://news.bitcoin.com/regulation-and-legal/does-your-noncustodial-crypto-business-need-a-money-transmitter-license/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "FBI blames North Korea for $6 billion Binance hack, urges THORChain to block stolen funds",
-    "description": "The US Federal Bureau of Investigation (FBI) has blamed North Korea's TraderTraitor operation for stealing more than $6 billion from Binance. In an Oct. 31 security alert, the agency attributed the O…",
-    "date": "2026-11-01 12:20:43",
-    "url": "https://cryptoslate.com/fbi-blames-north-korea-for-6-billion-binance-hack-urges-thorchain-to-block-stolen-funds/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "AI wants Bitcoin miners’ power, but the contracts reveal who really gets paid",
-    "description": "Bitcoin miners spent years securing cheap electricity, building substations, and negotiating the grid connections needed to power their operations. Now AI companies want those connections so badly th…",
-    "date": "2026-11-01 11:20:22",
-    "url": "https://cryptoslate.com/ai-wants-bitcoin-miners-power-but-the-contracts-reveal-who-really-gets-paid/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Binance opens crypto withdrawals in phases starting with bitcoin following $6.3 billion hack",
-    "description": "...",
-    "date": "2026-11-01T10:35:42.000Z",
-    "url": "https://www.coindesk.com/markets/2026/11/01/binance-opens-crypto-withdrawals-in-phases-starting-with-bitcoin-following-usd6-3-billion-hack",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Record Breaking Binance Hack Hits Markets, Kalshi Hits New Valuation, And More – Weekly Recap",
-    "description": "This week’s stories spanned exchange security, prediction markets, bitcoin treasury risk, earnings and tokenization. Binance investigated a potential multibillion-dollar hack, while Kalshi raised ano…",
-    "date": "2026-11-01 10:30:45",
-    "url": "https://news.bitcoin.com/featured/record-breaking-binance-hack-hits-markets-kalshi-hits-new-valuation-and-more-weekly-recap/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Binance says phase one of withdrawals opens after $6.3B hack",
-    "description": "The crypto exchange said it has begun phased withdrawals after the record hack the FBI has blamed on North Korea. ...",
-    "date": "2026-11-01 09:38:18",
-    "url": "https://cointelegraph.com/news/binance-says-phase-one-of-withdrawals-opens-after-63b-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "AI/Tech Selloff Drives Massive Crypto Tailwind, Experts Say",
-    "description": "Despite the recent hack that affected Binance, causing over $6 billion in losses to the company, industry leaders still believe that the cryptocurrency market might benefit from a downturn in the U.S…",
-    "date": "2026-11-01 08:30:12",
-    "url": "https://news.bitcoin.com/finance/ai-tech-selloff-drives-massive-crypto-tailwind-experts-say/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "FBI blames North Korea for record $6.3B Binance hack",
-    "description": "...",
-    "date": "2026-11-01T07:44:38.000Z",
-    "url": "https://cointelegraph.com/news/fbi-blames-north-korea-for-record-63b-binance-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "agency": "NEWS",
-    "source": "Cointelegraph"
-  },
-  {
-    "title": "Anchorpoint Taps Solana to Launch HKDAP Regulated Stablecoin",
-    "description": "The Standard Chartered-led consortium entered a strategic collaboration with the Solana Foundation, aiming to bring its HKDAP stablecoin to the Solana ecosystem and enable native minting and redempti…",
-    "date": "2026-11-01 04:30:24",
-    "url": "https://news.bitcoin.com/stablecoins/anchorpoint-taps-solana-to-launch-hkdap-regulated-stablecoin/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Michael Saylor Sees Stronger Crypto Security After Binance’s $6.3 Billion Hack",
-    "description": "Michael Saylor expects the crypto industry to strengthen security after Binance’s $6.3 billion hack. The Strategy executive chairman also backed the exchange’s commitment to use its own balance sheet…",
-    "date": "2026-11-01 01:45:19",
-    "url": "https://news.bitcoin.com/security/michael-saylor-sees-stronger-crypto-security-after-binances-6-3-billion-hack/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "FBI confirms North Korea's role in $6 billion Binance hack, asks DeFi community to block BTC, ETH, SOL addresses",
-    "description": "...",
-    "date": "2026-11-01T01:10:05.000Z",
-    "url": "https://www.coindesk.com/policy/2026/10/31/fbi-confirms-north-korea-s-role-in-usd6-billion-binance-hack-asks-defi-community-to-block-btc-eth-sol-addresses",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Trump Speaks on $6.3B Binance Hack as FBI Confirms North Korea",
-    "description": "President Donald Trump said U.S. officials were looking into Binance’s $6.3 billion hack and acknowledged the exchange’s recovery assurances. The FBI subsequently attributed the theft to North Korea…",
-    "date": "2026-11-01 00:30:07",
-    "url": "https://news.bitcoin.com/featured/trump-speaks-on-6-3b-binance-hack-as-fbi-confirms-north-korea/",
-    "agency": "NEWS",
-    "source": "Bitcoin.com News"
-  },
-  {
-    "title": "Banks are owed $349B by private credit funds that may not be collecting cash from borrowers",
-    "description": "Private credit funds can count interest as income even when the borrower hasn't sent them any cash, because some loan contracts let businesses add interest to what they owe. That gives a company more…",
-    "date": "2026-10-31 18:10:29",
-    "url": "https://cryptoslate.com/banks-are-owed-349b-by-private-credit-funds-that-may-not-be-collecting-cash-from-borrowers/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "A stolen iPhone, $14,000 in losses and London's crypto theft problem",
-    "description": "Two strangers befriended Magnus Ahmad outside a London bar. Hours later, thieves had emptied his crypto wallets, accessed his bank accounts and disabled his laptop....",
-    "date": "2026-10-31 16:09:30",
-    "url": "https://www.coindesk.com/business/2026/11/01/a-stolen-iphone-usd14-000-in-losses-and-london-s-crypto-theft-problem",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Saylor calls new Bitcoin bull market, but Strategy’s own numbers reveal a costly problem",
-    "description": "Strategy posted a record $20.9 billion in third-quarter operating income as Michael Saylor declared a new Bitcoin bull market. The company's Oct. 29 financial results showed net income of $19.5 billi…",
-    "date": "2026-10-31 15:30:46",
-    "url": "https://cryptoslate.com/saylor-calls-new-bitcoin-bull-market-but-strategys-own-numbers-reveal-a-costly-problem/",
-    "agency": "NEWS",
-    "source": "CryptoSlate"
-  },
-  {
-    "title": "Binance says it has replaced 90% of stolen crypto after massive $6.3 billion breach",
-    "description": "...",
-    "date": "2026-10-31T15:24:10.000Z",
-    "url": "https://www.coindesk.com/business/2026/10/31/binance-says-it-has-replaced-90-of-stolen-crypto-after-massive-usd6-3-billion-breach",
-    "agency": "NEWS",
-    "source": "CoinDesk"
-  },
-  {
-    "title": "Binance Hack: Everything You Need to Know About the Biggest Crypto Heist in History",
-    "description": "Attackers tied to North Korea drained roughly $6.4 billion from the world’s largest crypto exchange. Here’s what we know about how it happened, who’s behind it, and what comes next....",
-    "date": "2026-10-31 15:01:02",
-    "url": "https://decrypt.co/382306/binance-hack-everything-you-need-to-know",
     "agency": "NEWS",
     "source": "Decrypt"
   }
